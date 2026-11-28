@@ -374,10 +374,8 @@ def evaluar_vision(dataset: dict[str, Any]) -> list[dict[str, Any]]:
     for caso in dataset["dataset"]:
         danio_esperado = caso["danio_estructural"]
         # Usar una imagen de referencia local como placeholder si no hay imagen real
-        imagen_url = (
-            f"file://{REPO_ROOT / 'fotos' / 'campo' / "
-            f"('danio_estructural_01.jpg' if danio_esperado else 'sin_danio_01.jpg')}"
-        )
+        imagen_nombre = "danio_estructural_01.jpg" if danio_esperado else "sin_danio_01.jpg"
+        imagen_url = f"file://{REPO_ROOT / 'fotos' / 'campo' / imagen_nombre}"
         danio_obtenido = None
         if not api_key:
             # Sin clave de NVIDIA: fallback determinista (fail-safe)

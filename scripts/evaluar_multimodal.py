@@ -32,9 +32,9 @@ from agente.nucleo import crear_agente  # noqa: E402
 from analisis.catalogo import CatalogoManuales  # noqa: E402
 from analisis.servicio import RecuperadorDiferido  # noqa: E402
 from config import Settings  # noqa: E402
+from rag.corpus import CorpusPlanta  # noqa: E402
 from tools.cliente import ClientePlanta as ClienteApi  # noqa: E402
 from tools.manuales import CorpusManuales  # noqa: E402
-from rag.corpus import CorpusPlanta  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 BATERIA_PATH = REPO_ROOT / "docs" / "evaluaciones" / "baterias" / "multimodal.json"

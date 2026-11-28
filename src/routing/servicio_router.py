@@ -25,7 +25,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from typing import Any
 
 from .capacidad import CAPACIDADES, capacidad_filtrada
-from .cascada import C_ECONOMICO as C_ECONOMICO, C_GENERALISTA as C_GENERALISTA
+from .cascada import C_ECONOMICO as C_ECONOMICO
+from .cascada import C_GENERALISTA as C_GENERALISTA
 from .clasificador import etiquetar_complejidad, modelo_por_complejidad
 from .costos import tabla_costos
 from .latency import HistorialLatencia, proveedor_por_latencia
@@ -33,7 +34,6 @@ from .metricas import registro_metricas_router
 from .metricas_tokens import registrar_metrica_tokens
 from .pedido import Pedido
 from .router import MODELO_LLM, MODELO_VISION, PREFERENCIA_DEFECTO, Router
-from .validador import valida_json
 
 #: Claves de modelo de la lista cerrada usadas por el servicio.
 MODELO_ECONOMICO_SVC = "economico"  # Qwen2.5-0.5B-Instruct
