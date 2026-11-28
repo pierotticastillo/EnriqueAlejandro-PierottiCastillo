@@ -55,7 +55,8 @@ class ColaFalsa:
         self.encolados: list[tuple[str, str, dict[str, Any]]] = []
 
     def encolar_outbox(
-        self, tipo: str, payload: dict[str, Any], topico: str = "sistema/tablet"
+        self, tipo: str, payload: dict[str, Any], topico: str = "sistema/tablet",
+        conexion: Any | None = None,
     ) -> str:
         self.encolados.append((tipo, topico, payload))
         return f"out-{len(self.encolados)}"
