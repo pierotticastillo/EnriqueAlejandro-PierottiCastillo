@@ -12,7 +12,9 @@ Guarda los resultados medidos en cada dataset JSON para reemplazar
 los valores estimados por valores reales.
 
 Uso:
-    python scripts/evaluar_entrega3.py [--tarea TODAS|transcripcion|extraccion_parte|interpretacion_respuestas|alerta|analisis|vision|cierre] [--salida DIR]
+    python scripts/evaluar_entrega3.py [
+        --tarea TODAS|transcripcion|extraccion_parte|interpretacion_respuestas|alerta|analisis|vision|cierre
+    ] [--salida DIR]
 
 Requiere:
     - Entorno de la planta levantado (docker compose up)
