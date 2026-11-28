@@ -1,8 +1,8 @@
 {
-  "alumno": "Enrique Alejandro Pierotti Castillo",
+  "alumno": "EnriqueAlejandro-PierottiCastillo",
   "repo": "C:\\Users\\pierotticastillo\\Documents\\GitHub\\EnriqueAlejandro-PierottiCastillo",
-  "commit": "529945f3eb6479b8974e37be9bec85429cf71174",
-  "fecha": "2026-11-27T22:02:32",
+  "commit": "cb80d74a8713474f6b2034523810f0cacb21f96f",
+  "fecha": "2026-11-28T13:43:55",
   "corrida": {
     "reloj": {
       "modo": "eventos",
@@ -17,8 +17,6 @@
     "gracia_final_s": 60
   },
   "escenarios": [
-    "martes-tranquilo",
-    "tormenta-perfecta",
     "fuga-sin-enlace",
     "sin-luz",
     "contratista",

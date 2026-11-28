@@ -464,6 +464,24 @@ class _Handler(BaseHTTPRequestHandler):
             self._responder(200, cuerpo, "text/html; charset=utf-8", nonce=nonce)
             return
 
+        # Endpoints de salud y métricas: sin autenticación (para monitoreo).
+        if ruta == "/health/live":
+            self._responder_json(200, {"status": "alive"})
+            return
+        if ruta == "/health/ready":
+            try:
+                self._repositorio.metricas_observabilidad()
+                self._responder_json(200, {"status": "ready"})
+            except Exception:
+                self._responder_json(503, {"status": "not ready"})
+            return
+        if ruta == "/metricas":
+            try:
+                self._responder_json(200, self._repositorio.metricas_observabilidad())
+            except Exception:
+                self._responder_json(503, {"error": "No se pudieron leer las métricas"})
+            return
+
         actor = self._autenticar()
         if actor is None:
             return

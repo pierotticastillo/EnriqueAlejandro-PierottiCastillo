@@ -898,11 +898,29 @@ class ServicioParteVoz:
                     unidad=unidad,
                     tendencia=tendencia,
                 )
-            try:
-                self._repo.registrar_evento(evento, nota_id=nota_id, correlation_id=correlation_id)
-            except TypeError:
-                # RepositorioFalso en tests no acepta correlation_id; se ignora
-                self._repo.registrar_evento(evento, nota_id=nota_id)
+            # Outbox transaccional (P1-03): guardar el evento y encolar su
+            # mensaje de salida en la misma transacción de PostgreSQL. Si el
+            # proceso cae entre guardar y encolar, la transacción se revierte
+            # y el evento queda pendiente para reintentarlo.
+            if self._engine is not None:
+                with self._engine.begin() as conexion:
+                    self._repo.registrar_evento(
+                        evento,
+                        nota_id=nota_id,
+                        correlation_id=correlation_id,
+                        conexion=conexion,
+                    )
+                    self._cliente.publicar_evento(evento, conexion_db=conexion)
+            else:
+                # Sin engine (tests): comportamiento sin transacción envolvente.
+                try:
+                    self._repo.registrar_evento(
+                        evento, nota_id=nota_id, correlation_id=correlation_id
+                    )
+                except TypeError:
+                    # RepositorioFalso en tests no acepta correlation_id; se ignora
+                    self._repo.registrar_evento(evento, nota_id=nota_id)
+                self._cliente.publicar_evento(evento)
             self._checkpoint.registrar_efecto(
                 correlation_id=correlation_id,
                 clave_idempotencia=f"evento:{evento.id}",
@@ -913,7 +931,6 @@ class ServicioParteVoz:
                     "tipo_evento": str(evento.tipo.value),
                 },
             )
-            self._cliente.publicar_evento(evento)
             if evento.tipo is TipoEvento.escalado:
                 # Un escalado abre una orden de trabajo: el análisis del manual
                 # dice qué falla es, qué tarea la resuelve y si la orden se

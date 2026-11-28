@@ -411,11 +411,13 @@ def main() -> None:
     )
     cliente_ref["cliente"] = cliente
     # El drenador publica por el mismo cliente: lo que quedó en la cola sale
-    # por el bus, en orden, sin duplicarse.
+    # por el bus, en orden, sin duplicarse. Con PUBACK (P1-04): espera la
+    # confirmación de entrega del broker antes de marcar como enviado.
     drenador = DrenadorCola(
         repositorio,
         cliente,
         enlace_ok_fn=lambda: comprobar_enlace(settings),
+        esperar_puback=True,
     )
     referencia["drenador"] = drenador
 

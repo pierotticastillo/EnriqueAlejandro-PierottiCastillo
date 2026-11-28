@@ -224,12 +224,17 @@ class Repositorio:
         *,
         nota_id: UUID | None = None,
         correlation_id: str | None = None,
+        conexion: Any | None = None,
     ) -> bool:
         """Persiste cualquier evento de forma idempotente y lo vincula a una nota.
 
         Si se entrega un ``correlation_id``, se incluye en el payload del
         evento para que cualquier consulta pueda localizar la solicitud de
         origen sin descargar el JSON completo de otras tablas.
+
+        Si se entrega ``conexion``, la inserción se ejecuta dentro de esa
+        transacción (outbox transaccional P1-03: guardar el evento y encolar
+        su mensaje de salida en una sola transacción de PostgreSQL).
         """
         estados_db = {
             "SinNovedad": "Sin novedad",
@@ -239,8 +244,9 @@ class Repositorio:
         payload = evento.model_dump(mode="json")
         if correlation_id is not None:
             payload["correlation_id"] = correlation_id
-        with self._engine.begin() as conexion:
-            id_insertado = conexion.execute(
+
+        def _ejecutar(con: Connection) -> bool:
+            id_insertado = con.execute(
                 text(
                     """
                     INSERT INTO evento_sistema (id, origen, estado, payload, creado_en)
@@ -261,14 +267,19 @@ class Repositorio:
                 },
             ).scalar_one_or_none()
             if nota_id is not None:
-                conexion.execute(
+                con.execute(
                     text(
                         "INSERT INTO evento_nota (evento_id, nota_id) "
                         "VALUES (:evento, :nota) ON CONFLICT DO NOTHING"
                     ),
                     {"evento": evento.id, "nota": nota_id},
                 )
-        return id_insertado is not None
+            return id_insertado is not None
+
+        if conexion is not None:
+            return _ejecutar(conexion)
+        with self._engine.begin() as conexion_nueva:
+            return _ejecutar(conexion_nueva)
 
     # ------------------------------------------------------------------ parte
 
@@ -2642,6 +2653,123 @@ class Repositorio:
             (str(fila["id"]), str(fila["tipo"]), str(fila["topico"]), dict(fila["payload"]))
             for fila in filas
         ]
+
+    def pendientes_outbox_transaccional(
+        self, conexion: Connection, limite: int = 50
+    ) -> list[tuple[str, str, str, dict[str, Any]]]:
+        """Mensajes pendientes bloqueados con ``FOR UPDATE`` dentro de una transacción.
+
+        Se usa para el outbox transaccional (P1-03): el drenador lee, publica y
+        marca enviado dentro de la misma transacción de modo que no haya
+        mensajes atrapados en estado intermedio si el proceso cae.
+        """
+        filas = (
+            conexion.execute(
+                text(
+                    """
+                    SELECT q.id, q.tipo, q.topico,
+                           CASE
+                               WHEN q.tipo = 'orden' AND o.id IS NOT NULL THEN
+                                   q.payload || jsonb_build_object(
+                                       'estado', CASE o.estado
+                                           WHEN 'Pendiente de aprobacion'
+                                               THEN 'PendienteAprobacion'
+                                           ELSE o.estado::text
+                                       END,
+                                       'motivo', o.motivo,
+                                       'detiene_equipo', o.detencion,
+                                       'reduce_inyeccion', o.reduce_inyeccion,
+                                       'ejecutor', o.ejecutor,
+                                       'tareas', COALESCE(
+                                           (SELECT json_agg(t.tarea_id ORDER BY t.tarea_id)
+                                            FROM orden_tarea t WHERE t.orden_id = o.id),
+                                           '[]'::json
+                                       ),
+                                       'repuestos', COALESCE(
+                                           (SELECT json_agg(
+                                               json_build_object(
+                                                   'codigo', r.repuesto_id,
+                                                   'cantidad', r.cantidad
+                                               ) ORDER BY r.repuesto_id
+                                           )
+                                            FROM orden_repuesto r
+                                            WHERE r.orden_id = o.id),
+                                           '[]'::json
+                                       ),
+                                       'habilita', h.numero,
+                                       'monto_habilita_usd', h.monto
+                                   )
+                               ELSE q.payload
+                           END AS payload
+                    FROM outbox_cola q
+                    LEFT JOIN orden o
+                      ON q.tipo = 'orden' AND o.id = q.payload ->> 'id'
+                    LEFT JOIN LATERAL (
+                        SELECT numero, monto
+                        FROM habilitacion
+                        WHERE orden_id = o.id
+                        ORDER BY emitida_en
+                        LIMIT 1
+                    ) h ON q.tipo = 'orden'
+                    WHERE q.estado = 'pendiente'
+                      AND (
+                        q.proximo_intento IS NULL OR q.proximo_intento <= now()
+                      )
+                    ORDER BY q.creado_en, q.id
+                    LIMIT :limite
+                    FOR UPDATE
+                    """
+                ),
+                {"limite": limite},
+            )
+            .mappings()
+            .all()
+        )
+        return [
+            (str(fila["id"]), str(fila["tipo"]), str(fila["topico"]), dict(fila["payload"]))
+            for fila in filas
+        ]
+
+    def metricas_observabilidad(self) -> dict[str, Any]:
+        """Métricas de observabilidad para P1-08.
+
+        Devuelve:
+        - ``pendientes_outbox``: conteo de mensajes con estado 'pendiente'
+          en la cola de salida.
+        - ``latencia_agente_promedio_s``: promedio de segundos de las filas
+          tipo='modelo' en ``registro_trayectoria`` (latencia del agente).
+        - ``errores_ollama``: conteo de filas tipo='modelo' con error no nulo
+          en ``registro_trayectoria``.
+        """
+        with self._engine.connect() as conexion:
+            pendientes = conexion.execute(
+                text(
+                    """
+                    SELECT count(*) FROM outbox_cola WHERE estado = 'pendiente'
+                    """
+                )
+            ).scalar_one()
+            latencia = conexion.execute(
+                text(
+                    """
+                    SELECT avg(segundos) FROM registro_trayectoria
+                    WHERE tipo = 'modelo' AND segundos IS NOT NULL
+                    """
+                )
+            ).scalar_one()
+            errores = conexion.execute(
+                text(
+                    """
+                    SELECT count(*) FROM registro_trayectoria
+                    WHERE tipo = 'modelo' AND error IS NOT NULL
+                    """
+                )
+            ).scalar_one()
+        return {
+            "pendientes_outbox": int(pendientes or 0),
+            "latencia_agente_promedio_s": round(float(latencia or 0.0), 3),
+            "errores_ollama": int(errores or 0),
+        }
 
 
 def _parte_id_manifiesto(manifiesto: dict[str, Any]) -> str | None:

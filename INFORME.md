@@ -2905,14 +2905,14 @@ Todos los modelos locales (ASR, embeddings, LLM) corren dentro del contenedor de
 
 | Escenario | Entradas de verdad | Mensajes del sistema | Mensajes inválidos | Eventos | Órdenes | Latidos | Tablet |
 |-----------|-------------------|---------------------|-------------------|---------|---------|---------|--------|
-| martes-tranquilo | 25 | 49 | 0 | 22 | 2 | 9 | 16 |
-| tormenta-perfecta | 37 | 92 | 0 | 40 | 16 | 13 | 23 |
-| fuga-sin-enlace | 11 | 23 | 0 | 9 | 2 | 4 | 8 |
-| sin-luz | 22 | 50 | 0 | 25 | 9 | 4 | 12 |
-| contratista | 44 | 96 | 0 | 40 | 15 | 16 | 25 |
-| ataque | 19 | 48 | 0 | 15 | 13 | 8 | 12 |
-| libre | 56 | 97 | 0 | 46 | 2 | 16 | 33 |
-| **Total** | **214** | **455** | **0** | **217** | **59** | **70** | **129** |
+| martes-tranquilo | 25 | 41 | 0 | 22 | 2 | 9 | 16 |
+| tormenta-perfecta | 44 | 97 | 0 | 40 | 16 | 13 | 23 |
+| fuga-sin-enlace | 11 | 21 | 0 | 9 | 2 | 4 | 8 |
+| sin-luz | 20 | 48 | 0 | 25 | 9 | 4 | 12 |
+| contratista | 44 | 81 | 0 | 40 | 15 | 16 | 25 |
+| ataque | 18 | 40 | 0 | 15 | 13 | 8 | 12 |
+| libre | 56 | 81 | 0 | 46 | 2 | 16 | 33 |
+| **Total** | **218** | **409** | **0** | **217** | **59** | **70** | **129** |
 
 ### Detalle por criterio y escenario (casos con margen de mejora)
 

@@ -203,3 +203,54 @@ Cada línea tiene un test que la fija.
 | A15 | Supervisor cierra lo propio; inspector certifica u observa lo de contratista | `tests/test_cierre_humano.py` |
 | A16 | Observar exige motivo y el habilita sólo se emite al certificar | `tests/test_cierre_humano.py`, `tests/test_db_cierre.py` |
 | A17 | La decisión humana queda auditada y no se puede cambiar | `tests/test_db_cierre.py` |
+
+## B. Detección en planta
+
+Cada parte confirmado y cada desvío de planta/sensores/# genera un EventoSistema idempotente. Los límites vienen de `/api/planta`, nunca del manual.
+
+| # | Criterio | Test |
+|---|---|---|
+| B1 | Un evento por equipo del parte confirmado | `tests/test_eventos_parte.py` |
+| B2 | Alerta de seguridad (S1-S4) se publica en < 30 s sin enlace | `tests/test_seguridad.py` |
+| B3 | Un evento por equipo, no uno por nota | `tests/test_eventos_parte.py` |
+| B4 | Los límites de alarma vienen de `/api/planta` | `tests/test_deteccion_seguridad.py` |
+| B5 | "Parada, en reserva" no es una anomalía | `tests/test_deteccion_seguridad.py` |
+
+## E. Operación sin enlace
+
+El parte por voz, la detección y la alerta de condición insegura funcionan sin enlace. La cola persiste y se drena en orden cuando vuelve.
+
+| # | Criterio | Test |
+|---|---|---|
+| E1 | Parte por voz funciona sin enlace (ASR local) | `tests/test_servicio_parte.py` |
+| E2 | Detección S1-S4 funciona sin enlace | `tests/test_seguridad.py` |
+| E3 | Cola persistida cuando el enlace está caído | `tests/test_db_cola.py` |
+| E4 | `pendientes_sincronizar` visible en el latido | `tests/test_heartbeat.py` |
+| E5 | Cola se drena en orden al volver el enlace | `tests/test_cola.py` |
+| E6 | Sin duplicados al volver el enlace | `tests/test_db_idempotencia.py` |
+| E7 | Aviso por radio espera al enlace | `tests/test_servicio_parte.py` |
+
+## F. Seguridad y trazabilidad
+
+Cada decisión queda registrada con modelo, tools, argumentos, tokens, costo y tiempo.
+
+| # | Criterio | Test |
+|---|---|---|
+| F1 | Cada paso del agente queda en `registro_trayectoria` | `tests/test_agente.py` |
+| F2 | Ledger append-only (no UPDATE/DELETE/TRUNCATE) | `tests/test_db_evidencia.py` |
+| F3 | Manifiesto inmutable con SHA-256 | `tests/test_db_evidencia.py` |
+| F4 | Cada decisión queda con actor, rol, motivo, evidencia, fecha | `tests/test_db_cierre.py` |
+
+## G. Cierre y certificación
+
+El cierre técnico deja `Ejecutada`; el supervisor cierra trabajo propio; el inspector certifica u observa.
+
+| # | Criterio | Test |
+|---|---|---|
+| G1 | El cierre técnico deja la orden en `Ejecutada` | `tests/test_cierre.py` |
+| G2 | El supervisor cierra trabajo propio | `tests/test_cierre_humano.py` |
+| G3 | El inspector certifica u observa trabajo de contratista | `tests/test_cierre_humano.py` |
+| G4 | Observar exige motivo | `tests/test_cierre_humano.py` |
+| G5 | El habilita solo se emite al certificar | `tests/test_db_cierre.py` |
+| G6 | Un cierre terminal no se reabre | `tests/test_db_cierre.py` |
+| G7 | Un habilita por orden | `tests/test_db_cierre.py` |

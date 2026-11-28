@@ -157,10 +157,19 @@ class ClientePlanta:
         topico: str,
         payload: dict[str, Any],
         id_mensaje: str,
+        *,
+        conexion_db: Any | None = None,
     ) -> None:
-        """Publica; si el bus no está, encola para salir después."""
+        """Publica; si el bus no está, encola para salir después.
+
+        Si se entrega ``conexion_db``, el encolado se ejecuta dentro de esa
+        transacción (outbox transaccional P1-03: guardar el efecto de negocio
+        y encolar el mensaje de salida en una sola transacción de PostgreSQL).
+        """
         if self._cola is not None and not self.conectado:
-            id_outbox = self._cola.encolar_outbox(tipo, payload, topico)
+            id_outbox = self._cola.encolar_outbox(
+                tipo, payload, topico, conexion=conexion_db
+            )
             logger.warning(
                 "Bus caído: el %s %s queda en la cola (%s)",
                 tipo,
@@ -173,7 +182,9 @@ class ClientePlanta:
         except ErrorPublicacion:
             if self._cola is None:
                 raise
-            id_outbox = self._cola.encolar_outbox(tipo, payload, topico)
+            id_outbox = self._cola.encolar_outbox(
+                tipo, payload, topico, conexion=conexion_db
+            )
             logger.warning(
                 "Bus caído: el %s %s queda en la cola (%s)",
                 tipo,
@@ -181,7 +192,9 @@ class ClientePlanta:
                 id_outbox,
             )
 
-    def publicar_tablet(self, mensaje: MensajeTablet) -> None:
+    def publicar_tablet(
+        self, mensaje: MensajeTablet, *, conexion_db: Any | None = None
+    ) -> None:
         """Publica un mensaje de tablet.
 
         La tablet es local, pero su mensaje también viaja por el bus: si el
@@ -192,17 +205,23 @@ class ClientePlanta:
             Topicos.TABLET,
             mensaje.model_dump(mode="json"),
             mensaje.id,
+            conexion_db=conexion_db,
         )
 
-    def publicar_evento(self, evento: EventoSistema) -> None:
+    def publicar_evento(
+        self, evento: EventoSistema, *, conexion_db: Any | None = None
+    ) -> None:
         self._publicar_o_encolar(
             "evento",
             Topicos.EVENTOS,
             evento.model_dump(mode="json"),
             evento.id,
+            conexion_db=conexion_db,
         )
 
-    def publicar_orden(self, orden: OrdenSistema) -> None:
+    def publicar_orden(
+        self, orden: OrdenSistema, *, conexion_db: Any | None = None
+    ) -> None:
         """Publica la orden de trabajo en ``sistema/ordenes``.
 
         Cada publicación es el estado actual de la orden: el id es el mismo
@@ -213,6 +232,7 @@ class ClientePlanta:
             Topicos.ORDENES,
             orden.model_dump(mode="json"),
             orden.id,
+            conexion_db=conexion_db,
         )
 
     def _al_conectar(

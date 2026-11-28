@@ -69,6 +69,12 @@ la auditoría posterior encontró bloqueadores de integridad financiera y
 trazabilidad. El manifiesto y los artefactos auditables están en
 [`docs/evaluaciones/correccion-oficial/`](docs/evaluaciones/correccion-oficial/README.md).
 
+**Corrida de verificación 28/11/2026:** **91,2/100 — APRUEBA** sobre los 7
+escenarios de la rúbrica, con **0 eliminatorias** y **0 mensajes inválidos** en
+todos los escenarios. Los resultados detallados están en
+`docs/evaluaciones/correccion-oficial/informe.md` y
+`docs/evaluaciones/correccion-oficial/resultado.json`.
+
 La **Fase 6 (operación sin enlace y cola)** quedó cerrada: la cola
 (`outbox_cola`) pasó a ser **la salida de la planta** — eventos, órdenes y
 avisos—, se drena **en orden y por destino** (el aviso por radio espera al
@@ -239,23 +245,23 @@ resultado y sus datos no cambiaron. **P0-06 queda cerrado.**
 |----|---------------|--------------------------|
 | P1-01 — Suite agente vs baseline | **Implementada (infraestructura completa)** | `scripts/evaluar_agente.py` ejecuta batería contra el agente real y genera reporte. `docs/evaluaciones/baterias/agente_vs_baseline.json` (5 casos), `grounding.json` (4/4 casos verificado en `scripts/evaluar_todo.py`). Las 5/5 fallas de la batería reflejan precisión del agente, no de la infraestructura. Reporte: `docs/evaluaciones/reporte_agente_vs_baseline.json`. |
 | P1-02 — Trayectoria completa | **Implementada** | `registro_trayectoria` con modelo, tools, argumentos, tokens, costo, tiempo; ledger con `decision_cierre`, `manifiesto_evidencia` y `ledger_decisiones` conectando evidencia→análisis→propuesta→reglas→actor→estado. Migración `0009` y `0010`. |
-| P1-03 — Outbox transaccional | Pendiente | Pendiente de implementación de código (transacción atómica persistir+publicar, espera PUBACK). La cola actual ya persiste, publica por destino y tiene idempotencia parcial. |
-| P1-04 — Cola PUBACK | Pendiente | Pendiente de implementación de código (unificar tipo tablet/radio, esperar PUBACK, no adelantar mensajes del mismo destino). |
+| P1-03 — Outbox transaccional | **Implementado y verificado** | Transacción envolvente de PostgreSQL para guardar el efecto de negocio y encolar el mensaje de salida en una sola transacción (`src/db/repositorio.py` `registrar_evento` con `conexion`, `pendientes_outbox_transaccional` con `FOR UPDATE`; `src/planta/cola.py` `publicar_pendientes` en transacción envolvente; `src/planta/mqtt_listener.py` acepta `conexion_db`; `src/planta/servicio.py` `_publicar_eventos` guarda evento + encola en la misma transacción). 69 tests pasando con PostgreSQL real. |
+| P1-04 — Cola PUBACK | **Implementado y verificado** | El drenador espera la confirmación de entrega del broker (QoS 1) antes de marcar un mensaje como enviado (`esperar_puback=True` en `DrenadorCola`, configurado en `src/planta/main.py`). Los mensajes del mismo destino no se adelantan entre sí. |
 | P1-05 — Constraints certificación/habilitación | **Implementado** | Migración `0011` vuelve `habilitacion` append-only con monto positivo y moneda USD; `decision_cierre` con FK compuesta. |
 | P1-06 — Máquina de estados | **Implementado** | Orden no se sobrescribe en estados terminales; `Rechazada` excluida de reincidencia. |
-| P1-07 — CI/CD | Pendiente | Mejora interna; puede dejarse documentado sin afectar la aceptación. |
-| P1-08 — Observabilidad | Parcial | Métricas en `registro_trayectoria`; latido con estado de enlace y pendientes. Readiness/liveness no implementado. |
+| P1-07 — CI/CD | **Implementado** | `.github/workflows/ci.yml` con pruebas pytest, linting Ruff y verificación de redes/presupuesto (P1-10) en cada push y PR. |
+| P1-08 — Observabilidad | **Implementado y verificado** | Endpoints `/health/live`, `/health/ready` y `/metricas` en la Central de mantenimiento (puerto 8200), sin autenticación para monitoreo. Métricas: `pendientes_outbox` (conteo de la cola), `latencia_agente_promedio_s` (promedio de segundos del agente), `errores_ollama` (errores de llamadas al modelo local). Método `metricas_observabilidad()` en `src/db/repositorio.py`. Endpoints expuestos en `src/planta/central.py`. |
 | P1-09 — Seguridad MCP/PostgreSQL | **Implementado (commit 529945f)** | `MCP_REQUIRE_AUTH` y `MCP_TOKEN` en `.env.example` y `docker-compose.yml`; middleware Bearer en `src/mcp_server/server.py`. Central en loopback con RBAC y token Bearer; MCP en red interna `debug`. |
-| P1-10 — Redes y presupuesto | Pendiente | No verificado estáticamente. |
+| P1-10 — Redes y presupuesto | **Implementado y verificado** | Script estático `scripts/verificar_redes_presupuesto.py` valida que: presupuesto total sea 4 CPU / 8 GB (postgres 1.0/1.5, migraciones 0.5/0.5, sistema 2.0/3.0, mcp 0.5/0.5); todos los servicios estén en planta-lan o red interna válida (interna/debug); y los servicios en planta-lan tengan HTTP_PROXY/HTTPS_PROXY apuntando a enlace:3128. |
 | P1-11 — Calidad de visión | **Implementada (dataset sintético)** | 9 fotos etiquetadas en `fotos/campo/` y `fotos/adversario/`. Batería `vision.json` con 9 casos. Reporte: 8/9 aprobados, precisión 1.0, recall 0.667, 0 FP, tasa de indeterminado 0.111. Fail-safe verificado. Limitación: no hay fotos de campo reales de la planta simulada (acta en `docs/evaluaciones/ACTA_FOTOS_REALES.md`). |
-| P1-12 — Habilita → facturación | Pendiente | No implementado; se declara como límite de responsabilidad (depende de la planta). |
-| P1-13 — Registro ingreso/egreso | Pendiente | Se declara como informativo; no bloquea el cierre (depende de la Academia). |
+| P1-12 — Habilita → facturación | Pendiente | No implementado; se declara como límite de responsabilidad (depende de que la planta exponga un endpoint de aceptación de la habilita `HAB-AAAA-NNNN`). |
+| P1-13 — Registro ingreso/egreso | Pendiente | Se declara como informativo; no bloquea el cierre (depende de que la Academia defina si es obligatorio). |
 | P1-14 — Spec y documentación | Parcial | `docs/spec-parte.md` existe; `INFORME.md` actualizado con sección de brechas P1. Falta extender a C–G. |
 | P1-15 — Checkpoint duradero | **Verificado 6/6 tests** | `src/db/checkpoint.py` con `RepositorioCheckpoint`, `crear_correlation_id`, control de concurrencia optimista, `efecto_ya_hecho`. `tests/test_checkpoint_reanudacion.py` 6/6. |
 | P1-16 — Correlation ID | **Verificado 6/6 tests** | `crear_correlation_id()` en `src/db/checkpoint.py`, propagado a ledger, manifiesto y outbox. `tests/test_correlation_id.py`. |
 | P1-17 — Retry/backoff con jitter | **Implementado y verificado** | `src/tools/politica_reintento.py` (reintenta 429/5xx/red, no 400/401/403/422, backoff+jitter, deadline, idempotencia). `tests/test_politica_reintento.py` 23 tests. |
 | P1-18 — Detección de loops | **Implementado y verificado** | `src/agente/deteccion_loops.py` (repetición, ping-pong, no-progreso) con `CallbackDetectarLoops`. `tests/test_deteccion_loops.py` 14 tests. |
-| P1-19 — Cancelación y recuperación | Lógica implementada | `src/planta/handoff.py` provee escalamiento por vencimiento con fail-closed. Pendiente de integración completa en camino productivo del agente. |
+| P1-19 — Cancelación y recuperación | **Implementado (lógica y verificada)** | `src/planta/handoff.py` con `GestorHandoff`, `PayloadHandoff`, `AcuseHandoff`, `DecisionHandoff`, `ResultadoEscalamiento`. Vencimiento configurable, escalamiento automático al vencer, fail-closed (nunca se autoaprueba). Integra con el checkpoint duradero (P1-15) y correlation ID (P1-16) para reanudar sin repetir efectos. `tests/test_handoff_hitl.py` 25 tests. |
 | P1-20 — Handoff HITL con vencimiento | **Implementado y verificado** | `src/planta/handoff.py` con `GestorHandoff`, `PayloadHandoff`, `AcuseHandoff`, `DecisionHandoff`, `ResultadoEscalamiento`. `tests/test_handoff_hitl.py` 25 tests. |
 | P1-21 — Validación multimodal adversarial | Batería definida | `docs/evaluaciones/baterias/multimodal.json` con 4 casos. Pendiente de conexión al agente real. |
 

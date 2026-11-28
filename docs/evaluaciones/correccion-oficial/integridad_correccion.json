@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "generado_en": "2026-11-27T22:01:57-03:00",
+  "generado_en": "2026-11-28T09:50:06-03:00",
   "correccion_repo": "C:\\Users\\pierotticastillo\\Documents\\GitHub\\academia2026-tp",
-  "correccion_commit": "d361e2d13c64fb1c76e83a1bad54b6003af4f58e",
+  "correccion_commit": "",
   "correccion_status": "",
   "solucion_repo": "C:\\Users\\pierotticastillo\\Documents\\GitHub\\EnriqueAlejandro-PierottiCastillo",
-  "solucion_commit": "529945f3eb6479b8974e37be9bec85429cf71174",
-  "solucion_status": "M docs/estado_de_implementacion.md",
+  "solucion_commit": "",
+  "solucion_status": "",
   "verificacion_ancla": {
-    "commit": "529945f3eb6479b8974e37be9bec85429cf71174",
+    "commit": "cb80d74a8713474f6b2034523810f0cacb21f96f",
     "arbol_limpio": false,
     "alembic_version": "0012"
   },

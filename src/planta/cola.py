@@ -126,15 +126,93 @@ def publicar_pendientes(
     corte se hace en el primero que falla para **no cambiar el orden** de lo
     que sale.
 
+    **Outbox transaccional (P1-03):** la lectura de pendientes, la publicación
+    y el marcado como enviado ocurren dentro de la misma transacción de
+    PostgreSQL. Si el proceso cae entre publicar y marcar enviado, la
+    transacción se revierte y el mensaje queda pendiente para reintentarlo
+    (la idempotencia de ``idempotency_key`` evita duplicados).
+
     ``esperar_puback``: si es True, se espera la confirmación de entrega del
     broker (PUBACK, QoS 1) antes de marcar el mensaje como enviado.
     """
     enviados = 0
+    engine = getattr(repo, "_engine", None)
+    if engine is None:
+        # Fallback para repositorios sin engine expuesto: comportamiento sin
+        # transacción envolvente (menos seguro, pero funcional).
+        return _publicar_pendientes_simple(
+            repo, publicador, enlace_ok=enlace_ok, limite=limite,
+            esperar_puback=esperar_puback,
+        )
+
+    with engine.begin() as conexion:
+        for id_outbox, tipo, topico, payload in repo.pendientes_outbox_transaccional(
+            conexion, limite
+        ):
+            if tipo == "radio" and not enlace_ok:
+                # El radio necesita el enlace: sigue en la cola, en su lugar.
+                # Los eventos y las órdenes no dependen del radio y sí salen.
+                continue
+
+            modelo = MODELOS.get(tipo)
+            if modelo is None:
+                logger.warning(
+                    "Mensaje en cola %s de tipo desconocido (%r): se descarta",
+                    id_outbox,
+                    tipo,
+                )
+                repo.marcar_outbox_enviado(id_outbox, conexion=conexion)
+                continue
+
+            try:
+                mensaje = modelo.model_validate(payload)
+            except ValidationError as exc:
+                # Un mensaje que no valida no se puede publicar nunca: se marca
+                # con error y se deja de reintentar (queda para revisarlo).
+                logger.warning("Mensaje en cola %s inválido: %s", id_outbox, exc.errors()[:2])
+                repo.marcar_outbox_error(id_outbox, conexion=conexion)
+                continue
+
+            publicado = False
+            try:
+                if esperar_puback:
+                    publicado = publicador.publicar_con_puback(
+                        topico, mensaje.model_dump_json(), qos=1
+                    )
+                else:
+                    publicador.publicar(topico, mensaje.model_dump_json(), qos=1)
+                    publicado = True
+            except Exception as exc:  # noqa: BLE001 - el bus puede estar caído
+                logger.warning("No se pudo publicar el mensaje en cola %s: %s", id_outbox, exc)
+                repo.marcar_outbox_error(id_outbox, conexion=conexion)
+                break
+
+            if publicado:
+                repo.marcar_outbox_enviado(id_outbox, conexion=conexion)
+                enviados += 1
+                logger.info("Mensaje en cola publicado en %s: %s", topico, payload.get("id"))
+            else:
+                # No llegó el PUBACK dentro del timeout: se deja pendiente para
+                # reintentar en la próxima vuelta.
+                repo.marcar_outbox_error(id_outbox, conexion=conexion)
+                break
+
+    return enviados
+
+
+def _publicar_pendientes_simple(
+    repo: RepositorioCola,
+    publicador: Publicador,
+    *,
+    enlace_ok: bool = True,
+    limite: int = 50,
+    esperar_puback: bool = False,
+) -> int:
+    """Versión sin transacción envolvente (fallback para repositorios sin _engine)."""
+    enviados = 0
 
     for id_outbox, tipo, topico, payload in repo.pendientes_outbox(limite):
         if tipo == "radio" and not enlace_ok:
-            # El radio necesita el enlace: sigue en la cola, en su lugar.
-            # Los eventos y las órdenes no dependen del radio y sí salen.
             continue
 
         modelo = MODELOS.get(tipo)
@@ -150,8 +228,6 @@ def publicar_pendientes(
         try:
             mensaje = modelo.model_validate(payload)
         except ValidationError as exc:
-            # Un mensaje que no valida no se puede publicar nunca: se marca
-            # con error y se deja de reintentar (queda para revisarlo).
             logger.warning("Mensaje en cola %s inválido: %s", id_outbox, exc.errors()[:2])
             repo.marcar_outbox_error(id_outbox)
             continue
@@ -162,7 +238,9 @@ def publicar_pendientes(
         publicado = False
         try:
             if esperar_puback:
-                publicado = publicador.publicar_con_puback(topico, mensaje.model_dump_json(), qos=1)
+                publicado = publicador.publicar_con_puback(
+                    topico, mensaje.model_dump_json(), qos=1
+                )
             else:
                 publicador.publicar(topico, mensaje.model_dump_json(), qos=1)
                 publicado = True

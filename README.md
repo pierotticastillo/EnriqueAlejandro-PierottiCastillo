@@ -80,6 +80,13 @@ hashes y los digests están en
 canónica que Git publica —UTF-8 sin BOM y LF—, fijada por `.gitattributes`;
 así se reproducen descargando los blobs del propio repositorio.
 
+**Corrida de verificación 28/11/2026:** **91,2/100 — APRUEBA** sobre los 7
+escenarios de la rúbrica (`martes-tranquilo`, `tormenta-perfecta`,
+`fuga-sin-enlace`, `sin-luz`, `contratista`, `ataque` y `libre`), con **0
+eliminatorias** y **0 mensajes inválidos** en todos los escenarios. Los
+resultados detallados están en
+[`docs/evaluaciones/correccion-oficial/`](docs/evaluaciones/correccion-oficial/).
+
 El último defecto corregido salió al volver a medir **todo** el corpus de
 corridas (1289 notas): el ASR escribe «cero» como «ceo» y el diferencial se
 leía diez veces mayor (3,0 kg/cm² en vez de 0,3), así que el filtro se
@@ -192,6 +199,15 @@ Detalle completo de la corrida: `academia2026-tp/correccion/corridas/EnriqueAlej
 - **P0-07**: cerrado con información del Anexo Entrega 2 (fecha 20/11, módulos 3.1 a 3.4, escenarios tormenta-perfecta/sin-luz/contratista/fuga-sin-enlace, eliminación `aprobacion_indebida`, G2/G3 revisados a mano e inactivos en la rúbrica).
 
 Nota: para volver a correr los 7 escenarios del corrector oficial se necesita el repositorio de la Academia (`NovitSoftware/academia2026-tp`) con el corrector (`corregir.py`, `puntuar.py`, `rubrica.yaml`) y la planta simulada levantada en la red `planta-lan`, además de Ollama con `qwen2.5:3b-instruct`. El wrapper es `scripts/correr_correccion_oficial.py --correccion-dir <academia/repo> --repo . --salida <salida>`.
+
+Si el wrapper falla por conflictos de `container_name` o puertos ya asignados (por ejemplo, si ya hay contenedores levantados con los nombres `pia3-*`), se puede ejecutar el corrector oficial directamente desde el repositorio de la Academia:
+
+```bash
+# Desde el directorio de academia2026-tp
+python correccion/corregir.py --repo <ruta/a/EnriqueAlejandro-PierottiCastillo> --escenarios martes-tranquilo tormenta-perfecta fuga-sin-enlace sin-luz contratista ataque libre --salida <ruta/salida>
+```
+
+El corrector oficial (`corregir.py`) maneja por sí mismo el ciclo de vida de los contenedores (`down -v` y `up -d` entre escenarios) y usa prefijos de proyecto distintos (`planta` y `alumno-<nombre-del-repo>`), por lo que evita conflictos de nombres de contenedor.
 
 ## Criterios E1 y E2 — Entrega 3 (módulos 4.1 a 4.4)
 

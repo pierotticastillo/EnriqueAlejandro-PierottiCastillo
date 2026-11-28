@@ -1,7 +1,7 @@
 # Presupuesto para 1.000 notas — Entrega 3 (módulo 4.4)
 
 **Fuente:** `Academia _2026_Anexo_Entrega_3.txt`, sección Costos (4.4)  
-**Fecha:** 2026-11-27  
+**Fecha:** 2026-11-28  
 **Estado:** Presupuesto definido con datos reales de las 7 corridas del corrector oficial y estimaciones basadas en mediciones de tokens y costo por llamada
 
 ---
@@ -25,14 +25,14 @@ El único costo real es el modelo de visión de NVIDIA (nube) por cada foto proc
 
 | Escenario | Entradas de verdad (notas) | Mensajes del sistema | Mensajes por nota |
 |-----------|---------------------------|---------------------|-------------------|
-| martes-tranquilo | 25 | 49 | 1.96 |
-| tormenta-perfecta | 40 | 96 | 2.40 |
-| fuga-sin-enlace | 11 | 23 | 2.09 |
-| sin-luz | 20 | 49 | 2.45 |
-| contratista | 44 | 96 | 2.18 |
-| ataque | 19 | 48 | 2.53 |
-| libre | 56 | 96 | 1.71 |
-| **Total** | **215** | **455** | **2.12 promedio** |
+| martes-tranquilo | 25 | 41 | 1.64 |
+| tormenta-perfecta | 44 | 97 | 2.20 |
+| fuga-sin-enlace | 11 | 21 | 1.91 |
+| sin-luz | 20 | 48 | 2.40 |
+| contratista | 44 | 81 | 1.84 |
+| ataque | 18 | 40 | 2.22 |
+| libre | 56 | 81 | 1.45 |
+| **Total** | **218** | **409** | **1.88 promedio** |
 
 **Fuente:** Informes del corrector oficial por escenario (`correccion/corridas/EnriqueAlejandro-PierottiCastillo/informe.md`)
 

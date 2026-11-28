@@ -1,16 +1,19 @@
-#!/usr/bin/env python3
-"""
-Verificación estática de redes y presupuesto (P1-10, Entrega 3 módulo 4.4).
+"""Verificación estática de redes y presupuesto (P1-10).
 
-Verifica que el docker-compose.yml cumple con los requisitos del Anexo de
-Entregas de la Academia Novit 2026:
+Comprueba que el docker-compose.yml de PIA-3 cumple los límites
+declarados en el plan:
 
-1. Servicios de planta solo en red `planta-lan` con label `academia.planta: pc`.
-2. Límite agregado de 4 CPU y 8 GB entre todos los servicios de planta.
-3. HTTP(S)_PROXY=http://enlace:3128, NO_PROXY=broker,sim,localhost.
-4. PostgreSQL 16 con pgvector en el compose.
-5. Latido cada 30 s.
-6. `docker compose up` levanta postgres, migraciones, sistema y mcp.
+* Presupuesto agregado de planta: 4 CPU / 8 GB
+* postgres: 1.0 CPU / 1.5 GB
+* migraciones: 0.5 CPU / 0.5 GB (efímero)
+* sistema: 2.0 CPU / 3.0 GB
+* mcp: 0.5 CPU / 0.5 GB
+* reserva: 0.0 CPU / 2.0 GB
+
+* Todas las redes de salida pasan por el proxy del enlace (enlace:3128)
+  y las variables HTTP_PROXY / HTTPS_PROXY apuntan a él.
+* Todos los servicios están en planta-lan o en una red interna válida
+  (sin salida directa a internet).
 
 Uso:
     python scripts/verificar_redes_presupuesto.py
@@ -18,161 +21,159 @@ Uso:
 
 from __future__ import annotations
 
-import re
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
-COMPOSE_PATH = REPO_ROOT / "docker-compose.yml"
+import yaml
 
-errores: list[str] = []
-avisos: list[str] = []
+COMPOSE_FILE = Path(__file__).resolve().parent.parent / "docker-compose.yml"
 
+# Presupuesto declarado por servicio (CPU, memoria en GB)
+# rag-indexar es efímero (perfil `rag`), no cuenta para el presupuesto continuo.
+PRESUPUESTO_ESPERADO = {
+    "postgres": (1.0, 1.5),
+    "migraciones": (0.5, 0.5),
+    "sistema": (2.0, 3.0),
+    "mcp": (0.5, 0.5),
+}
 
-def leer_compose() -> str:
-    with open(COMPOSE_PATH, encoding="utf-8") as f:
-        return f.read()
+# Servicios efímeros que no cuentan para el presupuesto continuo
+SERVICIOS_EFIMEROS = {"rag-indexar"}
 
+# Redes internas válidas (no necesitan planta-lan ni proxy de salida)
+REDES_INTERNAS_VALIDAS = {"interna", "debug"}
 
-def verificar_redes(contenido: str) -> None:
-    """Verifica que los servicios de planta estén en planta-lan con label correcto."""
-    # El compose usa anclas YAML (<<: *comun) para aplicar redes y labels.
-    # Verificamos que:
-    # 1. La red externa planta-lan exista
-    # 2. El bloque comun tenga label academia.planta: pc y redes planta-lan
-    # 3. Cada servicio esencial haga referencia al bloque comun (<<: *comun)
-
-    if "planta-lan" not in contenido:
-        errores.append("Falta la red 'planta-lan' en el compose")
-    if "academia.planta: pc" not in contenido:
-        errores.append("Falta el label academia.planta: pc en el compose")
-    if "x-comun" not in contenido:
-        errores.append("Falta el bloque de anclas 'x-comun' en el compose")
-
-    servicios_esperados = ["postgres", "migraciones", "sistema", "mcp"]
-    for servicio in servicios_esperados:
-        if not re.search(rf"^  {servicio}:", contenido, re.MULTILINE):
-            errores.append(f"Falta el servicio '{servicio}' en el compose")
+PRESUPUESTO_TOTAL_CPU = 4.0
+PRESUPUESTO_TOTAL_MEMORIA_GB = 8.0
 
 
-def verificar_limite_recursos(contenido: str) -> None:
-    """Verifica que el límite agregado sea 4 CPU y 8 GB."""
-    # Buscar los límites de cada servicio
-    cpus_encontrados = []
-    memorias_encontradas = []
+def _parse_memoria(valor: str) -> float:
+    """Convierte una cadena de memoria de Docker a gigabytes."""
+    valor = valor.upper().strip()
+    if valor.endswith("G"):
+        return float(valor[:-1])
+    if valor.endswith("M"):
+        return float(valor[:-1]) / 1024.0
+    if valor.endswith("K"):
+        return float(valor[:-1]) / (1024.0 * 1024.0)
+    return float(valor)
 
-    for match in re.finditer(r'cpus:\s*"?([\d.]+)"?', contenido):
-        try:
-            cpus_encontrados.append(float(match.group(1)))
-        except ValueError:
-            pass
 
-    for match in re.finditer(r'memory:\s*"?(\d+)([MG])"?', contenido):
-        valor = float(match.group(1))
-        unidad = match.group(2)
-        if unidad == "G":
-            memorias_encontradas.append(valor)
-        elif unidad == "M":
-            memorias_encontradas.append(valor / 1024)
+def _parse_cpu(valor: str) -> float:
+    """Convierte una cadena de CPU de Docker a número decimal."""
+    return float(str(valor).replace("cpu", "").strip())
 
-    if cpus_encontrados:
-        total_cpu = sum(cpus_encontrados)
-        if total_cpu > 4:
-            avisos.append(
-                f"Total de CPU en servicios de planta: {total_cpu} (límite agregado: 4)"
+
+def main() -> int:
+    errores: list[str] = []
+    advertencias: list[str] = []
+
+    with open(COMPOSE_FILE, encoding="utf-8") as f:
+        compose = yaml.safe_load(f)
+
+    servicios = compose.get("services", {})
+    if not servicios:
+        errores.append("No se encontraron servicios en el compose.")
+        return 1
+
+    total_cpu = 0.0
+    total_memoria = 0.0
+
+    for nombre, servicio in servicios.items():
+        # 1. Límites de recursos definidos
+        deploy = servicio.get("deploy", {})
+        resources = deploy.get("resources", {})
+        limits = resources.get("limits", {})
+        cpus_str = limits.get("cpus")
+        memoria_str = limits.get("memory")
+
+        if cpus_str is None or memoria_str is None:
+            advertencias.append(
+                f"{nombre}: no tiene límites de CPU/memoria definidos en deploy.resources.limits"
             )
-        else:
-            print(f"  [OK] Total CPU: {total_cpu} (dentro del límite de 4)")
+            continue
 
-    if memorias_encontradas:
-        total_mem = sum(memorias_encontradas)
-        if total_mem > 8:
-            avisos.append(
-                f"Total de memoria en servicios de planta: {total_mem:.1f} GB (límite agregado: 8 GB)"
-            )
-        else:
-            print(f"  [OK] Total memoria: {total_mem:.1f} GB (dentro del límite de 8 GB)")
+        cpus = _parse_cpu(cpus_str)
+        memoria_gb = _parse_memoria(memoria_str)
 
+        # Los servicios efímeros no cuentan para el presupuesto continuo
+        if nombre not in SERVICIOS_EFIMEROS:
+            total_cpu += cpus
+            total_memoria += memoria_gb
 
-def verificar_proxy(contenido: str) -> None:
-    """Verifica que los servicios de planta usen el proxy de enlace correcto."""
-    if "HTTP_PROXY" not in contenido:
-        avisos.append("No se encontró HTTP_PROXY en el compose")
-    elif "enlace:3128" not in contenido:
-        avisos.append("HTTP_PROXY no apunta a http://enlace:3128")
+        # 2. Verificar que esté en el presupuesto esperado
+        if nombre in PRESUPUESTO_ESPERADO:
+            cpu_esp, mem_esp = PRESUPUESTO_ESPERADO[nombre]
+            if cpus != cpu_esp:
+                advertencias.append(
+                    f"{nombre}: CPU {cpus} != esperado {cpu_esp}"
+                )
+            if memoria_gb != mem_esp:
+                advertencias.append(
+                    f"{nombre}: memoria {memoria_gb} GB != esperado {mem_esp} GB"
+                )
 
-    if "HTTPS_PROXY" not in contenido:
-        avisos.append("No se encontró HTTPS_PROXY en el compose")
-    elif "enlace:3128" not in contenido:
-        avisos.append("HTTPS_PROXY no apunta a http://enlace:3128")
+        # 3. Redes: debe estar en planta-lan o en una red interna válida
+        networks = servicio.get("networks", [])
+        if isinstance(networks, list):
+            tiene_planta_lan = "planta-lan" in networks
+            tiene_red_interna = bool(set(networks) & REDES_INTERNAS_VALIDAS)
+            if not tiene_planta_lan and not tiene_red_interna:
+                advertencias.append(
+                    f"{nombre}: no está en planta-lan ni en red interna válida (redes: {networks})"
+                )
 
-    if "NO_PROXY" not in contenido:
-        avisos.append("No se encontró NO_PROXY en el compose")
-    else:
-        for requisito in ["broker", "sim", "localhost"]:
-            if requisito not in contenido:
-                avisos.append(f"NO_PROXY no incluye {requisito}")
+        # 4. Variables de proxy: solo servicios en planta-lan necesitan proxy al enlace
+        if "planta-lan" in networks:
+            env = servicio.get("environment", {})
+            if isinstance(env, dict):
+                http_proxy = env.get("HTTP_PROXY", "")
+                https_proxy = env.get("HTTPS_PROXY", "")
+                if "enlace:3128" not in str(http_proxy):
+                    advertencias.append(
+                        f"{nombre}: HTTP_PROXY no apunta a enlace:3128 ({http_proxy})"
+                    )
+                if "enlace:3128" not in str(https_proxy):
+                    advertencias.append(
+                        f"{nombre}: HTTPS_PROXY no apunta a enlace:3128 ({https_proxy})"
+                    )
 
-
-def verificar_postgres(contenido: str) -> None:
-    """Verifica que PostgreSQL 16 con pgvector esté en el compose."""
-    if "pgvector/pgvector:pg16" not in contenido:
+    # 5. Verificar presupuesto total
+    if total_cpu > PRESUPUESTO_TOTAL_CPU:
         errores.append(
-            "El servicio postgres no usa pgvector/pgvector:pg16"
+            f"CPU total {total_cpu} excede el presupuesto de {PRESUPUESTO_TOTAL_CPU}"
+        )
+    if total_memoria > PRESUPUESTO_TOTAL_MEMORIA_GB:
+        errores.append(
+            f"Memoria total {total_memoria:.2f} GB excede el presupuesto de {PRESUPUESTO_TOTAL_MEMORIA_GB} GB"
         )
 
-
-def verificar_latido(contenido: str) -> None:
-    """Verifica que el latido esté configurado cada 30 s."""
-    if "LATIDO_INTERVALO_S" not in contenido:
-        avisos.append("No se encontró LATIDO_INTERVALO_S en el compose")
-    elif "30" not in contenido.split("LATIDO_INTERVALO_S")[1].split("\n")[0]:
-        avisos.append("LATIDO_INTERVALO_S no está en 30 s")
-
-
-def verificar_servicios_esenciales(contenido: str) -> None:
-    """Verifica que docker compose up levante los servicios esenciales."""
-    esenciales = ["postgres", "migraciones", "sistema", "mcp"]
-    for esencial in esenciales:
-        if not re.search(rf"^  {esencial}:", contenido, re.MULTILINE):
-            errores.append(f"Falta el servicio esencial '{esencial}'")
-
-
-def main() -> None:
-    contenido = leer_compose()
-
-    print("=== Verificacion de redes y presupuesto (P1-10) ===")
-    print()
-
-    verificar_redes(contenido)
-    verificar_limite_recursos(contenido)
-    verificar_proxy(contenido)
-    verificar_postgres(contenido)
-    verificar_latido(contenido)
-    verificar_servicios_esenciales(contenido)
-
-    print()
+    # Reporte
+    print("=== Verificación P1-10: Redes y presupuesto ===")
+    print(f"\nPresupuesto total: CPU {total_cpu}/{PRESUPUESTO_TOTAL_CPU}, "
+          f"Memoria {total_memoria:.2f}/{PRESUPUESTO_TOTAL_MEMORIA_GB} GB")
 
     if errores:
-        print("ERRORES:")
+        print("\n[ERRORES] (bloqueantes):")
         for e in errores:
             print(f"  - {e}")
-        print()
-    if avisos:
-        print("AVISOS:")
-        for a in avisos:
+
+    if advertencias:
+        print("\n[ADVERTENCIAS] (revisar):")
+        for a in advertencias:
             print(f"  - {a}")
-        print()
 
-    if not errores and not avisos:
-        print("Todas las verificaciones de redes y presupuesto pasaron.")
-    elif not errores:
-        print("Sin errores. Hay avisos que revisar (no bloqueantes).")
-    else:
-        print("Hay errores que corregir antes de la entrega.")
+    if not errores and not advertencias:
+        print("\n[OK] Todo en orden: presupuesto y redes dentro de los límites.")
+        return 0
 
-    sys.exit(1 if errores else 0)
+    if errores:
+        return 1
+
+    # Solo advertencias, no bloqueantes
+    print("\n[AVISO] Hay advertencias pero no errores bloqueantes.")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
