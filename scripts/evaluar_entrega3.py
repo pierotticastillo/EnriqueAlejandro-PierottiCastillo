@@ -13,9 +13,9 @@ los valores estimados por valores reales.
 
 Uso:
     python scripts/evaluar_entrega3.py [
-        --tarea TODAS|transcripcion|extraccion_parte|interpretacion_respuestas|alerta|analisis|vision|cierre
+        "--tarea TODAS|transcripcion|extraccion_parte|"
+        "interpretacion_respuestas|alerta|analisis|vision|cierre"
     ] [--salida DIR]
-
 Requiere:
     - Entorno de la planta levantado (docker compose up)
     - Ollama con qwen2.5:0.5b-instruct y qwen2.5:3b-instruct
