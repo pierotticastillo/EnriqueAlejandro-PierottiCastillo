@@ -156,7 +156,11 @@ def main() -> None:
         app = _app_con_auth(servidor)
         import uvicorn
 
-        uvicorn.run(app, host=os.environ.get("MCP_HOST", "0.0.0.0"), port=int(os.environ.get("MCP_PUERTO", "8000")))
+        uvicorn.run(
+            app,
+            host=os.environ.get("MCP_HOST", "0.0.0.0"),
+            port=int(os.environ.get("MCP_PUERTO", "8000")),
+        )
     else:
         servidor.run(transport="stdio")
 

@@ -21,19 +21,19 @@ import argparse
 import json
 import os
 import time
-from http.server import HTTPServer, BaseHTTPRequestHandler
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from typing import Any
 
-from .router import Router, MODELO_LLM, MODELO_VISION, PREFERENCIA_DEFECTO
-from .pedido import Pedido
-from .capacidad import capacidad_filtrada, CAPACIDADES, MODELO_ECONOMICO
+from .capacidad import CAPACIDADES, capacidad_filtrada
+from .cascada import C_ECONOMICO as C_ECONOMICO, C_GENERALISTA as C_GENERALISTA
 from .clasificador import etiquetar_complejidad, modelo_por_complejidad
+from .costos import tabla_costos
 from .latency import HistorialLatencia, proveedor_por_latencia
-from .cascada import Cascada, ResultadoCascada, MODELO_ECONOMICO as C_ECONOMICO, MODELO_GENERALISTA as C_GENERALISTA
-from .costos import tabla_costos, PrecioModelo
-from .metricas import registro_metricas_router, MedicionRouter
+from .metricas import registro_metricas_router
 from .metricas_tokens import registrar_metrica_tokens
-from .validador import valida_no_vacio, valida_json
+from .pedido import Pedido
+from .router import MODELO_LLM, MODELO_VISION, PREFERENCIA_DEFECTO, Router
+from .validador import valida_json
 
 #: Claves de modelo de la lista cerrada usadas por el servicio.
 MODELO_ECONOMICO_SVC = "economico"  # Qwen2.5-0.5B-Instruct
@@ -59,7 +59,11 @@ _router = Router(usar_clasificador=True, usar_latencia=True, historial=_historia
 _cascada = None  # Se inicializa en main()
 
 
-def _consultar_ollama(modelo: str, prompt: str, timeout_s: int = 120) -> tuple[str, float, int, int]:
+def _consultar_ollama(
+    modelo: str,
+    prompt: str,
+    timeout_s: int = 120,
+) -> tuple[str, float, int, int]:
     """Llama a Ollama y devuelve (respuesta, segundos, tokens_entrada, tokens_salida)."""
     import httpx
 
@@ -93,7 +97,12 @@ def _consultar_ollama(modelo: str, prompt: str, timeout_s: int = 120) -> tuple[s
         return f"ERROR: {exc}", segundos, 0, 0
 
 
-def _consultar_nvidia_vision(modelo: str, imagen_url: str, prompt: str, timeout_s: int = 30) -> tuple[str, float, int, int]:
+def _consultar_nvidia_vision(
+    modelo: str,
+    imagen_url: str,
+    prompt: str,
+    timeout_s: int = 30,
+) -> tuple[str, float, int, int]:
     """Llama a la API de NVIDIA para visión."""
     import httpx
 
@@ -152,7 +161,12 @@ def _resolver_modelo(pedido: Pedido, enlace_disponible: bool = ENLACE_DISPONIBLE
 
     # 2. Si no hay enlace, solo modelos locales (planta).
     if not enlace_disponible:
-        locales = [m for m in aptos if CAPACIDADES[m].get("ubicacion") == "planta" or m in (MODELO_LLM, MODELO_ECONOMICO_SVC)]
+        locales = [
+            m
+            for m in aptos
+            if CAPACIDADES[m].get("ubicacion") == "planta"
+            or m in (MODELO_LLM, MODELO_ECONOMICO_SVC)
+        ]
         if locales:
             return locales[0]
         return MODELO_LLM
@@ -218,9 +232,13 @@ def _atender_pedido(pedido: Pedido, datos: Any, imagen_url: str | None = None) -
             prompt = datos if isinstance(datos, str) else json.dumps(datos, ensure_ascii=False)
             # Mapear clave de routing a nombre real de Ollama
             nombre_ollama = (
-                "qwen2.5:0.5b-instruct" if modelo_elegido == MODELO_ECONOMICO_SVC else "qwen2.5:3b-instruct"
+                "qwen2.5:0.5b-instruct"
+                if modelo_elegido == MODELO_ECONOMICO_SVC
+                else "qwen2.5:3b-instruct"
             )
-            respuesta, segundos, tokens_entrada, tokens_salida = _consultar_ollama(nombre_ollama, prompt)
+            respuesta, segundos, tokens_entrada, tokens_salida = (
+                _consultar_ollama(nombre_ollama, prompt)
+            )
             exito = not respuesta.startswith("ERROR")
             motivo = f"llm local ({nombre_ollama})"
             estrategia = "reglas"
@@ -320,12 +338,22 @@ class Handler(BaseHTTPRequestHandler):
         """Devuelve métricas del router y endpoints de salud."""
         if self.path == "/metricas":
             resumen = registro_metricas_router.resumen()
-            velocidad = metricas_tokens.resumen_velocidad() if (metricas_tokens := __import__("src.routing.metricas_tokens", fromlist=["resumen_velocidad"])) else {}
+            metricas_tokens_mod = __import__(
+                "src.routing.metricas_tokens", fromlist=["resumen_velocidad"]
+            )
+            velocidad = (
+                metricas_tokens_mod.resumen_velocidad()
+                if metricas_tokens_mod
+                else {}
+            )
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.end_headers()
             self.wfile.write(
-                json.dumps({"router": resumen, "velocidad": velocidad}, ensure_ascii=False).encode("utf-8")
+                json.dumps(
+                    {"router": resumen, "velocidad": velocidad},
+                    ensure_ascii=False,
+                ).encode("utf-8")
             )
         elif self.path == "/health/live":
             # Liveness: el proceso está vivo.
@@ -339,7 +367,10 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Type", "application/json")
             self.end_headers()
             self.wfile.write(
-                json.dumps({"status": "ready", "enlace": ENLACE_DISPONIBLE}, ensure_ascii=False).encode("utf-8")
+                json.dumps(
+                    {"status": "ready", "enlace": ENLACE_DISPONIBLE},
+                    ensure_ascii=False,
+                ).encode("utf-8")
             )
         else:
             self.send_response(404)
@@ -354,9 +385,15 @@ def main() -> None:
 
     servidor = HTTPServer((args.host, args.puerto), Handler)
     print(f"Servicio de router escuchando en {args.host}:{args.puerto}")
-    print(f"Modelo económico: qwen2.5:0.5b-instruct (planta)")
-    print(f"Modelo generalista: qwen2.5:3b-instruct (planta)")
-    print(f"Modelo de visión: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning (nube, {'disponible' if ENLACE_DISPONIBLE else 'sin clave'})")
+    print("Modelo económico: qwen2.5:0.5b-instruct (planta)")
+    print("Modelo generalista: qwen2.5:3b-instruct (planta)")
+    estado_vision = (
+        "disponible" if ENLACE_DISPONIBLE else "sin clave"
+    )
+    print(
+        f"Modelo de visión: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning "
+        f"(nube, {estado_vision})"
+    )
     servidor.serve_forever()
 
 

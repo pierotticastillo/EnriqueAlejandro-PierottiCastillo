@@ -326,10 +326,13 @@ def _verificar_ancla(
     motor = create_engine(database_url, pool_pre_ping=True)
     try:
         ultimo_error = None
-        for intento in range(30):
+        for _intento in range(30):
             try:
                 with motor.connect() as conexion:
-                    version = conexion.execute(text("SELECT version_num FROM alembic_version")).scalar_one()
+                    version = (
+                        conexion.execute(text("SELECT version_num FROM alembic_version"))
+                        .scalar_one()
+                    )
                 break
             except Exception as exc:  # noqa: BLE001 - reintentamos hasta que PostgreSQL esté listo
                 ultimo_error = exc

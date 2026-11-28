@@ -188,7 +188,6 @@ def _evaluar_caso(
         pass
     permitidas = tuple(sorted(permitidas))
 
-    desde = time.monotonic()
     try:
         detalle = agente.consultar_detallado(
             prompt,
@@ -324,7 +323,7 @@ def main() -> None:
         ),
     }
 
-    print(f"\n=== Resultado ===")
+    print("\n=== Resultado ===")
     print(f"  Total casos: {total}")
     print(f"  Aciertos: {acertados}/{total} ({reporte['tasa_acierto'] * 100:.1f}%)")
     print(f"  Latencia promedio: {reporte['latencia_promedio_s']}s")

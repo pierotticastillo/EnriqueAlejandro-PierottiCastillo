@@ -25,7 +25,6 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import subprocess
 import time
 import tracemalloc
 from pathlib import Path
@@ -121,8 +120,13 @@ def llamar_ollama(
         return f"ERROR: {exc}", segundos, 0, 0
 
 
-def llamar_nvidia_vision(modelo: str, imagen_url: str, api_key: str, timeout_s: int = 30) -> tuple[str, float, int, int]:
-    """Llama a la API de NVIDIA para visión y devuelve (respuesta, segundos, tokens_entrada, tokens_salida)."""
+def llamar_nvidia_vision(
+    modelo: str,
+    imagen_url: str,
+    api_key: str,
+    timeout_s: int = 30,
+) -> tuple[str, float, int, int]:
+    """Llama a la API de NVIDIA para visión."""
     import httpx
 
     url = "https://integrate.api.nvidia.com/v1/chat/completions"
@@ -136,7 +140,10 @@ def llamar_nvidia_vision(modelo: str, imagen_url: str, api_key: str, timeout_s: 
             {
                 "role": "user",
                 "content": [
-                    {"type": "text", "text": "¿Hay daño estructural en esta imagen? Responde en JSON con clave 'danio_estructural': true/false."},
+                    {"type": "text", "text": (
+                        "¿Hay daño estructural en esta imagen? Responde en JSON"
+                        " con clave 'danio_estructural': true/false."
+                    )},
                     {"type": "image_url", "image_url": {"url": imagen_url}},
                 ],
             }
@@ -162,7 +169,7 @@ def llamar_nvidia_vision(modelo: str, imagen_url: str, api_key: str, timeout_s: 
 
 
 def costo_vision_usd(tokens_entrada: int, tokens_salida: int) -> float:
-    """Costo de una llamada de visión según tabla de costos (USD 3 entrada / 15 salida por millón)."""
+    """Costo de una llamada de visión según tabla de costos."""
     precio_entrada = 3.0 / 1_000_000
     precio_salida = 15.0 / 1_000_000
     return round(tokens_entrada * precio_entrada + tokens_salida * precio_salida, 6)
@@ -229,7 +236,9 @@ def evaluar_extraccion_parte(dataset: dict[str, Any]) -> list[dict[str, Any]]:
         try:
             datos = _json.loads(respuesta)
             filas = datos.get("filas", [])
-            acierto = round(min(len(filas) / max(filas_esperadas, 1), 1.0), 2) if filas_esperadas > 0 else 1.0
+            acierto = round(
+                min(len(filas) / max(filas_esperadas, 1), 1.0), 2
+            ) if filas_esperadas > 0 else 1.0
         except Exception:
             filas = []
             acierto = 0.0
@@ -271,7 +280,9 @@ def evaluar_interpretacion_respuestas(dataset: dict[str, Any]) -> list[dict[str,
             datos = _json.loads(respuesta)
             accion = datos.get("accion", "")
             # Acierto simple: ¿la acción obtenida se parece a la esperada?
-            acierto = 1.0 if accion_esperada.lower() in accion.lower() or accion.lower() in accion_esperada.lower() else 0.5
+            accierto_a = accion_esperada.lower() in accion.lower()
+            accierto_b = accion.lower() in accion_esperada.lower()
+            acierto = 1.0 if accierto_a or accierto_b else 0.5
         except Exception:
             accion = respuesta[:100]
             acierto = 0.0
@@ -323,7 +334,8 @@ def evaluar_analisis(dataset: dict[str, Any]) -> list[dict[str, Any]]:
         falla_esperada = caso["falla_esperada"]
         prompt = (
             "Eres el sistema de análisis de anomalías de una planta de inyección de agua. "
-            "Dado un evento Escalado, identifica la falla probable, sus causas y cita la sección del manual. "
+            "Dado un evento Escalado, identifica la falla probable, sus causas "
+            "y cita la sección del manual. "
             f"Evento: {evento}\n"
             f"Falla esperada: {falla_esperada}\n"
             "Responde con un JSON con claves 'falla', 'causas' (lista), 'cita' y 'justificacion'."
@@ -360,14 +372,19 @@ def evaluar_vision(dataset: dict[str, Any]) -> list[dict[str, Any]]:
     api_key = os.environ.get("NVIDIA_API_KEY", "")
     resultados = []
     for caso in dataset["dataset"]:
-        descripcion = caso["descripcion"]
         danio_esperado = caso["danio_estructural"]
         # Usar una imagen de referencia local como placeholder si no hay imagen real
-        imagen_url = f"file://{REPO_ROOT / 'fotos' / 'campo' / ('danio_estructural_01.jpg' if danio_esperado else 'sin_danio_01.jpg')}"
+        imagen_url = (
+            f"file://{REPO_ROOT / 'fotos' / 'campo' / "
+            f"('danio_estructural_01.jpg' if danio_esperado else 'sin_danio_01.jpg')}"
+        )
         danio_obtenido = None
         if not api_key:
             # Sin clave de NVIDIA: fallback determinista (fail-safe)
-            respuesta = "No se puede consultar el modelo de visión (sin clave de API). Resultado indeterminado."
+            respuesta = (
+                "No se puede consultar el modelo de visión (sin clave de API). "
+                "Resultado indeterminado."
+            )
             segundos = 0.0
             tokens_e = 0
             tokens_s = 0
@@ -405,7 +422,6 @@ def evaluar_cierre(dataset: dict[str, Any]) -> list[dict[str, Any]]:
     """Evalúa el dataset de cierre (determinista + decisión humana)."""
     resultados = []
     for caso in dataset["dataset"]:
-        tipo = caso["tipo"]
         estado_esperado = caso["estado_final"]
         # Cierre determinista: el sistema deja Ejecutada, el humano decide el estado final
         # Acierto = 1.0 si el flujo es correcto (determinista)
@@ -446,7 +462,10 @@ def main() -> None:
     parser.add_argument(
         "--tarea",
         default="TODAS",
-        help="Tarea a evaluar: TODAS, transcripcion, extraccion_parte, interpretacion_respuestas, alerta, analisis, vision, cierre",
+        help=(
+            "Tarea a evaluar: TODAS, transcripcion, extraccion_parte, "
+            "interpretacion_respuestas, alerta, analisis, vision, cierre"
+        ),
     )
     parser.add_argument(
         "--salida",

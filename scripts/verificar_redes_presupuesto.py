@@ -145,7 +145,8 @@ def main() -> int:
         )
     if total_memoria > PRESUPUESTO_TOTAL_MEMORIA_GB:
         errores.append(
-            f"Memoria total {total_memoria:.2f} GB excede el presupuesto de {PRESUPUESTO_TOTAL_MEMORIA_GB} GB"
+            f"Memoria total {total_memoria:.2f} GB excede el presupuesto de "
+            f"{PRESUPUESTO_TOTAL_MEMORIA_GB} GB"
         )
 
     # Reporte
