@@ -68,12 +68,12 @@ def test_instalacion_limpia_y_ciclo_de_migraciones(base_temporal, monkeypatch) -
     command.upgrade(config, "0010")
     assert _version(base_temporal) == "0010"
     command.upgrade(config, "head")
-    assert _version(base_temporal) == "0011"
+    assert _version(base_temporal) == "0012"
 
     command.downgrade(config, "0010")
     assert _version(base_temporal) == "0010"
     command.upgrade(config, "head")
-    assert _version(base_temporal) == "0011"
+    assert _version(base_temporal) == "0012"
 
     motor = create_engine(base_temporal)
     try:
