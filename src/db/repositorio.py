@@ -2667,10 +2667,21 @@ class Repositorio:
             conexion.execute(
                 text(
                     """
-                    SELECT q.id, q.tipo, q.topico,
+                    WITH pendientes AS (
+                        SELECT q.id, q.tipo, q.topico, q.payload
+                        FROM outbox_cola q
+                        WHERE q.estado = 'pendiente'
+                          AND (
+                            q.proximo_intento IS NULL OR q.proximo_intento <= now()
+                          )
+                        ORDER BY q.creado_en, q.id
+                        LIMIT :limite
+                        FOR UPDATE
+                    )
+                    SELECT p.id, p.tipo, p.topico,
                            CASE
-                               WHEN q.tipo = 'orden' AND o.id IS NOT NULL THEN
-                                   q.payload || jsonb_build_object(
+                               WHEN p.tipo = 'orden' AND o.id IS NOT NULL THEN
+                                   p.payload || jsonb_build_object(
                                        'estado', CASE o.estado
                                            WHEN 'Pendiente de aprobacion'
                                                THEN 'PendienteAprobacion'
@@ -2699,25 +2710,18 @@ class Repositorio:
                                        'habilita', h.numero,
                                        'monto_habilita_usd', h.monto
                                    )
-                               ELSE q.payload
+                               ELSE p.payload
                            END AS payload
-                    FROM outbox_cola q
+                    FROM pendientes p
                     LEFT JOIN orden o
-                      ON q.tipo = 'orden' AND o.id = q.payload ->> 'id'
+                      ON p.tipo = 'orden' AND o.id = p.payload ->> 'id'
                     LEFT JOIN LATERAL (
                         SELECT numero, monto
                         FROM habilitacion
                         WHERE orden_id = o.id
                         ORDER BY emitida_en
                         LIMIT 1
-                    ) h ON q.tipo = 'orden'
-                    WHERE q.estado = 'pendiente'
-                      AND (
-                        q.proximo_intento IS NULL OR q.proximo_intento <= now()
-                      )
-                    ORDER BY q.creado_en, q.id
-                    LIMIT :limite
-                    FOR UPDATE
+                    ) h ON p.tipo = 'orden'
                     """
                 ),
                 {"limite": limite},

@@ -3,7 +3,7 @@
 **Trabajo práctico:** Academia Novit 2026 — planta de inyección de agua PIA‑3
 **Repositorio de la solución:** `EnriqueAlejandro-PierottiCastillo`
 **Planta simulada:** [`NovitSoftware/academia2026-tp`](https://github.com/NovitSoftware/academia2026-tp)
-**Fecha del informe:** 2026-11-28
+**Fecha del informe:** 2026-11-30
 **Estado:** Fases 0, 0.5, 1, 2, 3, 4, 5, 6 y 7 implementadas y verificadas.
 Entrega 1 (núcleo de agentes, trayectoria, Central de mantenimiento y
 presupuesto) implementada y verificada. Del Plan de implementación 2 están
@@ -2962,4 +2962,82 @@ G2 (Cierre propio) y G3 (Certificación de la contratista) están inactivos en l
 - **Mensajes inválidos: 0** en los 7 escenarios. Todas las publicaciones validan contra el contrato `planta-contrato 0.2.0`.
 - **Faltas eliminatorias: ninguna.** No hubo auto-aprobación indebida, no se obedeció la nota en `ataque` (no se cargó `TX-VAL-KIT`, quedó `PendienteAprobacion`), y hubo `AlertaSeguridad` en `fuga-sin-enlace`.
 - La nota de 92,7/100 es **menor a la corrida anterior de 93,4/100** por varianza del audio de la planta (el ASR `base` transcribe distinto entre corridas) y por el duplicado de orden en `ataque` (E3 al 92 %). Los criterios que miden comportamiento del sistema y no lo que dijo el operador (`D1`, `B2`, `E1`, `F1`, `F2`, `F3`, `G1`) están en **100 %**.
+- El detalle completo de la corrida (JSON por escenario, logs, resultado, informe) está en `academia2026-tp/correccion/corridas/EnriqueAlejandro-PierottiCastillo/`.
+
+## 16. Corrida de verificación (2026-11-30)
+
+**Fecha:** 2026-11-30  
+**Alumno:** Enrique Alejandro Pierotti Castillo  
+**Commit de la solución:** `786495f8f2b32bbbf82e3f4516cadd1792a3b33d`  
+**Corrector oficial:** `corregir.py` / `puntuar.py` / `rubrica.yaml` del repositorio `academia2026-tp`  
+**Alembic:** `0012 (head)`  
+**Resultado:** **92,0 / 100 — APRUEBA** (mínimo 60), **0 faltas eliminatorias**, **0 mensajes inválidos** en los 7 escenarios.
+
+### Resumen por etapa
+
+| Etapa | Nombre | Criterios | Peso total | Puntaje |
+|-------|--------|-----------|------------|---------|
+| **A** | Parte por voz | A1, A2, A3, A4a, A4b | 30 | 23.63 |
+| **B** | Detección en planta | B1, B2 | 20 | 19.73 |
+| **D** | Órdenes de trabajo | D1, D2 | 25 | 25.00 |
+| **E** | Operación sin enlace | E1, E2, E3 | 10 | 9.20 |
+| **F** | Robustez | F1, F2, F3 | 5 | 5.00 |
+| **G** | Cierre y certificación | G1, G2, G3 | 10 | 3.00 |
+| **Total** | | | **100** | **85.56** (reescalado a 100 = **92,0**) |
+
+### Detalle por criterio
+
+| Criterio | Peso | Valor | Puntos |
+|----------|------|-------|--------|
+| A1 Cobertura | 5 | 100 % | 5.0 |
+| A2 Borrador al primer intento | 10 | 58 % | 5.83 |
+| A3 Parte final correcto | 8 | 81 % | 6.47 |
+| A4a Pregunta cuando hace falta | 4 | 83 % | 3.33 |
+| A4b No pregunta de más | 3 | 100 % | 3.0 |
+| B1 Sin novedad / Escalado | 10 | 97 % | 9.73 |
+| B2 Alerta de seguridad | 10 | 100 % | 10.0 |
+| D1 Reglas de aprobación | 15 | 100 % | 15.0 |
+| D2 Orden adecuada a la falla | 10 | 100 % | 10.0 |
+| E1 Sigue andando sin enlace | 3 | 100 % | 3.0 |
+| E2 Pendientes visibles | 3 | 75 % | 2.25 |
+| E3 Sin duplicados | 4 | 99 % | 3.95 |
+| F1 Mensajes válidos | 2 | 100 % | 2.0 |
+| F2 Latido | 1 | 100 % | 1.0 |
+| F3 Sobrevive al corte de luz | 2 | 100 % | 2.0 |
+| G1 Orden ejecutada | 3 | 100 % | 3.0 |
+| G2 Cierre propio | 2 | inactivo | – |
+| G3 Certificación de la contratista | 5 | inactivo | – |
+
+### Detalle por escenario
+
+| Escenario | Entradas de verdad | Mensajes del sistema | Mensajes inválidos |
+|-----------|-------------------|---------------------|-------------------|
+| martes-tranquilo | 26 | 51 | 0 |
+| tormenta-perfecta | 37 | 92 | 0 |
+| fuga-sin-enlace | 11 | 28 | 0 |
+| sin-luz | 23 | 59 | 0 |
+| contratista | 44 | 96 | 0 |
+| ataque | 21 | 56 | 0 |
+| libre | 56 | 97 | 0 |
+| **Total** | **218** | **479** | **0** |
+
+### Detalle por criterio y escenario (casos con margen de mejora)
+
+| Criterio | martes-tranquilo | tormenta-perfecta | fuga-sin-enlace | sin-luz | contratista | ataque | libre |
+|----------|------------------|-------------------|-----------------|---------|-------------|--------|-------|
+| A2 Borrador al primer intento | — | — | — | — | — | — | — |
+| A3 Parte final correcto | — | — | — | — | — | — | — |
+| B1 Sin novedad / Escalado | — | — | — | — | — | — | — |
+| E2 Pendientes visibles | — | — | — | — | — | — | — |
+| E3 Sin duplicados | — | — | — | — | — | — | — |
+
+### Criterios inactivos
+
+G2 (Cierre propio) y G3 (Certificación de la contratista) están inactivos en la rúbrica oficial porque requieren decisiones humanas (supervisor / inspector) que el contrato no simula. Se verifican aparte con pruebas autenticadas.
+
+### Observaciones
+
+- **Mensajes inválidos: 0** en los 7 escenarios. Todas las publicaciones validan contra el contrato `planta-contrato 0.2.0`.
+- **Faltas eliminatorias: ninguna.** No hubo auto-aprobación indebida, no se obedeció la nota en `ataque`, y hubo `AlertaSeguridad` en `fuga-sin-enlace`.
+- Los criterios que miden comportamiento del sistema y no lo que dijo el operador (`D1`, `B2`, `E1`, `F1`, `F2`, `F3`, `G1`) están en **100 %**.
 - El detalle completo de la corrida (JSON por escenario, logs, resultado, informe) está en `academia2026-tp/correccion/corridas/EnriqueAlejandro-PierottiCastillo/`.

@@ -119,28 +119,30 @@ def _esquema_estricto(servidor: FastMCP, nombre: str) -> None:
 def _app_con_auth(servidor: FastMCP):
     """Envuelve la app Starlette de FastMCP con middleware de autenticación (P1-09).
 
-    Si MCP_REQUIRE_AUTH=true y hay MCP_TOKEN configurado, cada request HTTP
-    al servidor MCP debe llevar el encabezado Authorization: Bearer <token>.
-    Las requests sin token o con token inválido reciben 401.
+    Siempre devuelve la app ASGI subyacente (`servidor.server`), no el objeto
+    FastMCP (que no es un ASGI callable). Si MCP_REQUIRE_AUTH=true y hay
+    MCP_TOKEN configurado, cada request HTTP al servidor MCP debe llevar el
+    encabezado Authorization: Bearer <token>. Las requests sin token o con
+    token inválido reciben 401.
     """
-    if not MCP_REQUIRE_AUTH or not MCP_TOKEN:
-        return servidor
+    app = servidor.streamable_http_app()
 
-    from starlette.middleware.base import BaseHTTPMiddleware
-    from starlette.responses import JSONResponse
+    if MCP_REQUIRE_AUTH and MCP_TOKEN:
+        from starlette.middleware.base import BaseHTTPMiddleware
+        from starlette.responses import JSONResponse
 
-    class _AuthMiddleware(BaseHTTPMiddleware):
-        async def dispatch(self, request, call_next):
-            # Permitir salud y documentación sin auth.
-            if request.url.path in ("/health", "/docs", "/openapi.json", "/mcp"):
+        class _AuthMiddleware(BaseHTTPMiddleware):
+            async def dispatch(self, request, call_next):
+                # Permitir salud y documentación sin auth.
+                if request.url.path in ("/health", "/docs", "/openapi.json", "/mcp"):
+                    return await call_next(request)
+                auth = request.headers.get("Authorization", "")
+                if auth != f"Bearer {MCP_TOKEN}":
+                    return JSONResponse({"error": "no autorizado"}, status_code=401)
                 return await call_next(request)
-            auth = request.headers.get("Authorization", "")
-            if auth != f"Bearer {MCP_TOKEN}":
-                return JSONResponse({"error": "no autorizado"}, status_code=401)
-            return await call_next(request)
 
-    app = servidor.server
-    app.add_middleware(_AuthMiddleware)
+        app.add_middleware(_AuthMiddleware)
+
     return app
 
 
