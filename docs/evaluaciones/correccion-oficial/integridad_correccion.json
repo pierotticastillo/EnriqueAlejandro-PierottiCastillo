@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "generado_en": "2026-11-28T09:50:06-03:00",
+  "generado_en": "2026-11-30T16:18:53-03:00",
   "correccion_repo": "C:\\Users\\pierotticastillo\\Documents\\GitHub\\academia2026-tp",
-  "correccion_commit": "",
-  "correccion_status": "",
+  "correccion_commit": "d361e2d13c64fb1c76e83a1bad54b6003af4f58e",
+  "correccion_status": "M docker-compose.yml",
   "solucion_repo": "C:\\Users\\pierotticastillo\\Documents\\GitHub\\EnriqueAlejandro-PierottiCastillo",
-  "solucion_commit": "",
-  "solucion_status": "",
+  "solucion_commit": "786495f8f2b32bbbf82e3f4516cadd1792a3b33d",
+  "solucion_status": "M docs/evaluaciones/correccion-oficial/integridad_correccion.json\n M src/db/repositorio.py",
   "verificacion_ancla": {
-    "commit": "cb80d74a8713474f6b2034523810f0cacb21f96f",
+    "commit": "786495f8f2b32bbbf82e3f4516cadd1792a3b33d",
     "arbol_limpio": false,
     "alembic_version": "0012"
   },
