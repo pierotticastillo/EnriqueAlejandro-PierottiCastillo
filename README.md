@@ -244,6 +244,8 @@ El corrector oficial (`corregir.py`) maneja por sí mismo el ciclo de vida de lo
 | `fuga-sin-enlace` | Sí — Implementado (Fase 6: ASR local, detección S1–S4 local, alerta < 30 s, cola outbox) | Sí — Implementado (cola se drena en orden, sin duplicados, pendientes_sincronizar visible en latido) | 111.5 s promedio (mín 111.14 s, máx 111.99 s, 3 iteraciones) | USD 0.09–0.18 (escenario realista, 30% con foto) |
 | `sin-luz` | Sí — Implementado (Fase 6: ASR local, detección S1–S4 local, alerta < 30 s, cola outbox) | Sí — Implementado (cola se drena en orden, sin duplicados, pendientes_sincronizar visible en latido) | 111.5 s promedio (mín 111.14 s, máx 111.99 s, 3 iteraciones) | USD 0.09–0.18 (escenario realista, 30% con foto) |
 
+**Presupuesto detallado:** [`docs/evaluaciones/entrega3/presupuesto_1000_notas_entrega3.md`](docs/evaluaciones/entrega3/presupuesto_1000_notas_entrega3.md) — incluye datos reales de las 7 corridas del corrector oficial, estimación de costo por nota (USD 0,09–0,60 según escenario), presupuesto de tokens y estrategias de caching y reducción de contexto.
+
 ### Archivos de evaluación (Entrega 3)
 
 | Tarea | Dataset | Modelo | Métricas |
