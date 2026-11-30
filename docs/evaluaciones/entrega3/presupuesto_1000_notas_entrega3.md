@@ -19,6 +19,14 @@ Costo total = (Costo por nota de procesamiento local) × 1.000
 Todos los modelos locales tienen costo USD 0 (ejecutan en la PC de planta).  
 El único costo real es el modelo de visión de NVIDIA (nube) por cada foto procesada.
 
+### Resumen ejecutivo
+
+| Escenario | Notas con foto | Costo visión | Costo total estimado |
+|-----------|---------------|--------------|---------------------|
+| Conservador (todas con foto) | 1.000 | USD 0.30–0.60 | **USD 0.30–0.60** |
+| Realista (30% con foto) | 300 | USD 0.09–0.18 | **USD 0.09–0.18** |
+| Optimista (ninguna con foto) | 0 | USD 0.00 | **USD 0.00** |
+
 ---
 
 ## 2. Datos reales de las 7 corridas del corrector oficial
@@ -62,7 +70,7 @@ El único costo real es el modelo de visión de NVIDIA (nube) por cada foto proc
 | Extracción del parte | 197 | 127 entrada + 70 salida, `Qwen2.5-0.5B-Instruct`, medido en `scripts/evaluar_entrega3.py` |
 | Interpretación de respuestas | 179 | 118 entrada + 61 salida, `Qwen2.5-3B-Instruct`, medido en `scripts/evaluar_entrega3.py` |
 | Análisis de anomalía | ~300 | `Qwen2.5-3B-Instruct` + RAG, estimado (medición parcial en este entorno) |
-| Visión (por nota con foto) | 1.052 | 861 entrada + 191 salida, medido en `README.md` §9.8 |
+| Visión (por nota con foto) | 1.052 | 861 entrada + 191 salida, medido en `../../README.md` §9.8 |
 
 **Total medido por nota:** ~676 tokens (sin visión) / ~1.728 tokens (con visión)
 
@@ -70,9 +78,9 @@ El único costo real es el modelo de visión de NVIDIA (nube) por cada foto proc
 
 | Concepto | Valor | Fuente |
 |---|---|---|
-| Tokens de entrada por llamada de visión | 861 | `README.md`, §Qué corre en planta y nube |
-| Tokens de salida por llamada de visión | ~191 | `README.md`, §Qué corre en planta y nube |
-| Costo por llamada de visión | USD 0.0003–0.0006 | `README.md`, §9.8 (tarifas NVIDIA NIM) |
+| Tokens de entrada por llamada de visión | 861 | `../../README.md`, §Qué corre en planta y nube |
+| Tokens de salida por llamada de visión | ~191 | `../../README.md`, §Qué corre en planta y nube |
+| Costo por llamada de visión | USD 0.0003–0.0006 | `../../README.md` §9.8 (tarifas NVIDIA NIM) |
 | Notas con foto (estimado) | ~30% de las notas | Hipótesis de operación |
 
 ---
@@ -166,7 +174,7 @@ with engine.connect() as c:
 | Archivo | Descripción |
 |---|---|
 | `dataset_entrega3_*.json` | 7 datasets de evaluación por tarea |
-| `docs/evaluaciones/datasets_entrega3_indice.md` | Índice maestro de datasets |
+| `docs/evaluaciones/entrega3/datasets_entrega3_indice.md` | Índice maestro de los 7 datasets de Entrega 3 |
 | `scripts/medir_arranque_corte_luz.py` | Medición de tiempo de arranque (completado: 120.34 s promedio) |
 | `medicion_arranque_corte_luz.json` | Resultado de la medición de arranque |
 | `README.md` §9.8 | Costo medido de llamada de visión (861 entrada + 191 salida tokens) |
