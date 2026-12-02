@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "generado_en": "2026-11-27T16:34:43-03:00",
+  "generado_en": "2026-12-02T15:54:40-03:00",
   "correccion_repo": "C:\\Users\\pierotticastillo\\Documents\\GitHub\\academia2026-tp",
-  "correccion_commit": "d361e2d13c64fb1c76e83a1bad54b6003af4f58e",
+  "correccion_commit": "",
   "correccion_status": "",
   "solucion_repo": "C:\\Users\\pierotticastillo\\Documents\\GitHub\\EnriqueAlejandro-PierottiCastillo",
-  "solucion_commit": "85abd7419027087bdff82c8384ba8275869001f9",
-  "solucion_status": "M README.md\n?? docs/evaluaciones/caching_reduccion_contexto_entrega3.md\n?? docs/evaluaciones/dataset_entrega3_alerta.json\n?? docs/evaluaciones/dataset_entrega3_analisis.json\n?? docs/evaluaciones/dataset_entrega3_cierre.json\n?? docs/evaluaciones/dataset_entrega3_extraccion_parte.json\n?? docs/evaluaciones/dataset_entrega3_interpretacion_respuestas.json\n?? docs/evaluaciones/dataset_entrega3_transcripcion.json\n?? docs/evaluaciones/dataset_entrega3_vision.json\n?? docs/evaluaciones/datasets_entrega3_indice.md\n?? docs/evaluaciones/presupuesto_1000_notas_entrega3.md\n?? scripts/medir_arranque_corte_luz.py",
+  "solucion_commit": "",
+  "solucion_status": "",
   "verificacion_ancla": {
-    "commit": "85abd7419027087bdff82c8384ba8275869001f9",
+    "commit": "9d736c8c73a6692fcc58d611f893eb3d7b7cc78c",
     "arbol_limpio": false,
     "alembic_version": "0012"
   },

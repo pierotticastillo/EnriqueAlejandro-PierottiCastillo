@@ -17,7 +17,7 @@ from agente.nucleo import crear_agente
 from agente.trayectoria import RegistradorTrayectoria
 from analisis.catalogo import CatalogoManuales
 from analisis.estado import EstadoBombas
-from src.correlation_id import CorrelationIdFilter
+from correlation_id import CorrelationIdFilter
 from analisis.llm import crear_modelo
 from analisis.servicio import RecuperadorDiferido, ServicioAnalisis
 from analisis.vision import crear_cliente_vision
@@ -230,12 +230,32 @@ def _verificar_lista_cerrada(settings: Settings) -> None:
     )
 
 
+class _SafeFormatter(logging.Formatter):
+    """Formatter que garantiza que correlation_id exista en cada record.
+
+    Algunos loggers (por ejemplo el interno de httpx) no pasan por el
+    CorrelationIdFilter del logger raíz, por lo que el campo podría faltar
+    y romper el formato %(correlation_id)s.
+    """
+
+    def format(self, record: logging.LogRecord) -> str:
+        if not hasattr(record, "correlation_id"):
+            record.correlation_id = ""
+        return super().format(record)
+
+
 def main() -> None:
     settings = Settings()
     logging.basicConfig(
         level=settings.log_level.upper(),
         format="%(asctime)s %(levelname)s %(name)s [cid=%(correlation_id)s] %(message)s",
     )
+    # Aplicar el formatter seguro a todos los handlers del raíz para que
+    # ningún logger rompa el formato si correlation_id falta.
+    for handler in logging.getLogger().handlers:
+        handler.setFormatter(
+            _SafeFormatter("%(asctime)s %(levelname)s %(name)s [cid=%(correlation_id)s] %(message)s")
+        )
     # Inyectar correlation_id en todos los logs para correlacionar trazas,
     # métricas y logs por un único ID (Semana 6: tres señales unidas por IDs
     # compartidos). El campo queda vacío cuando no hay correlation_id activo.

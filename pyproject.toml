@@ -48,7 +48,7 @@ pia3-latido = "planta.heartbeat:main"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
-py-modules = ["config", "modelos_lista", "verificacion_modelos"]
+py-modules = ["config", "correlation_id", "modelos_lista", "privacidad", "verificacion_modelos"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
