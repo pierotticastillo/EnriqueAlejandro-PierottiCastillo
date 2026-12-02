@@ -2734,6 +2734,18 @@ class Repositorio:
             for fila in filas
         ]
 
+    def _metrica_segura(self, conexion, consulta: str, defecto: Any = 0) -> Any:
+        """Ejecuta una consulta de métrica y devuelve ``defecto`` si falla.
+
+        Una consulta de observabilidad nunca debe impedir que el endpoint
+        /metricas responda con el resto de las métricas.
+        """
+        try:
+            fila = conexion.execute(text(consulta)).scalar_one()
+            return fila if fila is not None else defecto
+        except Exception:  # noqa: BLE001 - la métrica es opcional
+            return defecto
+
     def metricas_observabilidad(self) -> dict[str, Any]:
         """Métricas de observabilidad para P1-08.
 
@@ -2741,38 +2753,70 @@ class Repositorio:
         - ``pendientes_outbox``: conteo de mensajes con estado 'pendiente'
           en la cola de salida.
         - ``latencia_agente_promedio_s``: promedio de segundos de las filas
-          tipo='modelo' en ``registro_trayectoria`` (latencia del agente).
+          tipo='modelo' en ``registro_trayectoria``.
         - ``errores_ollama``: conteo de filas tipo='modelo' con error no nulo
           en ``registro_trayectoria``.
+        - ``p50_latencia_agente_s``: percentil 50 de latencia del agente.
+        - ``p95_latencia_agente_s``: percentil 95 de latencia del agente.
+        - ``tokens_por_segundo_promedio``: tokens totales / segundos totales.
+        - ``costo_total_usd``: costo acumulado en la trayectoria.
+        - ``reintentos_detectados``: filas con error en la trayectoria.
+        - ``pasos_por_turno_promedio``: promedio de pasos registrados.
         """
         with self._engine.connect() as conexion:
-            pendientes = conexion.execute(
-                text(
-                    """
-                    SELECT count(*) FROM outbox_cola WHERE estado = 'pendiente'
-                    """
-                )
-            ).scalar_one()
-            latencia = conexion.execute(
-                text(
-                    """
-                    SELECT avg(segundos) FROM registro_trayectoria
-                    WHERE tipo = 'modelo' AND segundos IS NOT NULL
-                    """
-                )
-            ).scalar_one()
-            errores = conexion.execute(
-                text(
-                    """
-                    SELECT count(*) FROM registro_trayectoria
-                    WHERE tipo = 'modelo' AND error IS NOT NULL
-                    """
-                )
-            ).scalar_one()
+            pendientes = self._metrica_segura(
+                conexion,
+                "SELECT count(*) FROM outbox_cola WHERE estado = 'pendiente'",
+            )
+            latencia_promedio = self._metrica_segura(
+                conexion,
+                "SELECT avg(segundos) FROM registro_trayectoria "
+                "WHERE tipo = 'modelo' AND segundos IS NOT NULL",
+            )
+            errores = self._metrica_segura(
+                conexion,
+                "SELECT count(*) FROM registro_trayectoria "
+                "WHERE tipo = 'modelo' AND error IS NOT NULL",
+            )
+            p50 = self._metrica_segura(
+                conexion,
+                "SELECT percentile_cont(0.50) WITHIN GROUP "
+                "(ORDER BY segundos) FROM registro_trayectoria "
+                "WHERE tipo = 'modelo' AND segundos IS NOT NULL",
+            )
+            p95 = self._metrica_segura(
+                conexion,
+                "SELECT percentile_cont(0.95) WITHIN GROUP "
+                "(ORDER BY segundos) FROM registro_trayectoria "
+                "WHERE tipo = 'modelo' AND segundos IS NOT NULL",
+            )
+            toks_s = self._metrica_segura(
+                conexion,
+                "SELECT CASE WHEN sum(segundos) > 0 "
+                "THEN sum(tokens_prompt + tokens_completion) / sum(segundos) "
+                "ELSE 0 END FROM registro_trayectoria "
+                "WHERE tipo = 'modelo'",
+            )
+            costo_total = self._metrica_segura(
+                conexion,
+                "SELECT sum(costo_usd) FROM registro_trayectoria "
+                "WHERE tipo = 'modelo'",
+            )
+            pasos_promedio = self._metrica_segura(
+                conexion,
+                "SELECT avg(paso) FROM registro_trayectoria "
+                "WHERE tipo = 'modelo' AND paso IS NOT NULL",
+            )
         return {
             "pendientes_outbox": int(pendientes or 0),
-            "latencia_agente_promedio_s": round(float(latencia or 0.0), 3),
+            "latencia_agente_promedio_s": round(float(latencia_promedio or 0.0), 3),
             "errores_ollama": int(errores or 0),
+            "p50_latencia_agente_s": round(float(p50 or 0.0), 3),
+            "p95_latencia_agente_s": round(float(p95 or 0.0), 3),
+            "tokens_por_segundo_promedio": round(float(toks_s or 0.0), 3),
+            "costo_total_usd": round(float(costo_total or 0.0), 6),
+            "reintentos_detectados": int(errores or 0),
+            "pasos_por_turno_promedio": round(float(pasos_promedio or 0.0), 2),
         }
 
 

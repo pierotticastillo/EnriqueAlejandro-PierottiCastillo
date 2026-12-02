@@ -17,6 +17,7 @@ from agente.nucleo import crear_agente
 from agente.trayectoria import RegistradorTrayectoria
 from analisis.catalogo import CatalogoManuales
 from analisis.estado import EstadoBombas
+from src.correlation_id import CorrelationIdFilter
 from analisis.llm import crear_modelo
 from analisis.servicio import RecuperadorDiferido, ServicioAnalisis
 from analisis.vision import crear_cliente_vision
@@ -233,8 +234,12 @@ def main() -> None:
     settings = Settings()
     logging.basicConfig(
         level=settings.log_level.upper(),
-        format="%(asctime)s %(levelname)s %(name)s %(message)s",
+        format="%(asctime)s %(levelname)s %(name)s [cid=%(correlation_id)s] %(message)s",
     )
+    # Inyectar correlation_id en todos los logs para correlacionar trazas,
+    # métricas y logs por un único ID (Semana 6: tres señales unidas por IDs
+    # compartidos). El campo queda vacío cuando no hay correlation_id activo.
+    logging.getLogger().addFilter(CorrelationIdFilter())
 
     _verificar_lista_cerrada(settings)
 

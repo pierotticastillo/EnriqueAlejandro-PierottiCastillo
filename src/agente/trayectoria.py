@@ -27,6 +27,7 @@ from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
 from agente.presupuesto import Presupuesto
+from privacidad import MARCADOR_REDACTADO, redactar_valor
 
 logger = logging.getLogger("agente.trayectoria")
 
@@ -62,11 +63,30 @@ class RegistradorTrayectoria:
         evento_id: str | None = None,
         paso: int | None = None,
         equipo: str | None = None,
+        convenciones_gen_ai: dict[str, Any] | None = None,
     ) -> None:
-        """Escribe un paso. Si la base no está, no se rompe nada."""
+        """Escribe un paso. Si la base no está, no se rompe nada.
+
+        ``convenciones_gen_ai`` guarda los nombres semánticos de OpenTelemetry
+        GenAI (``gen_ai.operation.name``, ``gen_ai.provider.name``,
+        ``gen_ai.request.model``, ``gen_ai.response.model``, etc.) dentro del
+        JSON de argumentos, para que logs, métricas y trazas se puedan
+        correlacionar por un único ID (Semana 6).
+        """
         if self._engine is None:
             return
         try:
+            argumentos_finales: dict[str, Any] = {}
+            if isinstance(argumentos, dict):
+                argumentos_finales = dict(argumentos)
+            elif argumentos is not None:
+                argumentos_finales = {"valor": argumentos}
+            if convenciones_gen_ai:
+                argumentos_finales["gen_ai"] = convenciones_gen_ai
+            # Redactar PII antes de persistir: nunca guardar teléfonos, DNI ni
+            # emails en la trayectoria (privacidad de Semana 6).
+            argumentos_finales = redactar_valor(argumentos_finales)
+            salida_redactada = redactar_valor(salida)
             with self._engine.begin() as conexion:
                 conexion.execute(
                     text(
@@ -89,8 +109,8 @@ class RegistradorTrayectoria:
                         "tipo": tipo,
                         "modelo": modelo,
                         "herramienta": herramienta,
-                        "argumentos": _json(argumentos),
-                        "salida": _json(salida),
+                        "argumentos": _json(argumentos_finales),
+                        "salida": _json(salida_redactada),
                         "tokens_prompt": int(tokens_prompt or 0),
                         "tokens_completion": int(tokens_completion or 0),
                         "costo_usd": float(costo_usd or 0.0),
@@ -148,6 +168,7 @@ class TrazaAgente(BaseCallbackHandler):
         equipo: str | None = None,
         presupuesto: Presupuesto | None = None,
         modelo: str | None = None,
+        proveedor: str | None = None,
         precio_usd_por_millon: float = 0.0,
     ) -> None:
         self._registrador = registrador
@@ -158,6 +179,9 @@ class TrazaAgente(BaseCallbackHandler):
         self._presupuesto = presupuesto
         # El nombre del modelo, si no viene en los parámetros de la invocación.
         self._modelo_agente = modelo
+        # Proveedor del modelo (ej. "ollama", "nvidia"). Convención GenAI:
+        # gen_ai.provider.name.
+        self._proveedor = proveedor
         # La tarifa del modelo: con el modelo local de la planta es 0 (no hay
         # nada que facturar), y con un modelo de nube se pone la tarifa real y
         # el costo sale de los tokens medidos.
@@ -240,6 +264,15 @@ class TrazaAgente(BaseCallbackHandler):
             evento_id=self._evento_id,
             equipo=self._equipo,
             paso=self._paso,
+            convenciones_gen_ai={
+                "gen_ai.operation.name": "chat",
+                "gen_ai.provider.name": self._proveedor,
+                "gen_ai.request.model": self._modelo_agente or modelo,
+                "gen_ai.response.model": modelo,
+                "gen_ai.usage.input_tokens": prompt_tokens,
+                "gen_ai.usage.output_tokens": completion_tokens,
+                "gen_ai.response.finish_reasons": ["stop"],
+            },
         )
         if self._presupuesto is not None:
             # Si el presupuesto se agotó, la excepción corta el ciclo del
@@ -262,6 +295,15 @@ class TrazaAgente(BaseCallbackHandler):
             evento_id=self._evento_id,
             equipo=self._equipo,
             paso=self._paso,
+            convenciones_gen_ai={
+                "gen_ai.operation.name": "chat",
+                "gen_ai.provider.name": self._proveedor,
+                "gen_ai.request.model": self._modelo_agente,
+                "gen_ai.response.model": "",
+                "gen_ai.usage.input_tokens": 0,
+                "gen_ai.usage.output_tokens": 0,
+                "gen_ai.response.finish_reasons": ["error"],
+            },
         )
         if self._presupuesto is not None:
             self._presupuesto.consumir_paso()
@@ -292,6 +334,11 @@ class TrazaAgente(BaseCallbackHandler):
             evento_id=self._evento_id,
             equipo=self._equipo,
             paso=self._paso,
+            convenciones_gen_ai={
+                "gen_ai.operation.name": "execute_tool",
+                "gen_ai.tool.name": herramienta,
+                "tool.call.id": run_id,
+            },
         )
 
     def on_tool_error(self, error: BaseException, **kwargs: Any) -> None:
@@ -311,6 +358,12 @@ class TrazaAgente(BaseCallbackHandler):
             evento_id=self._evento_id,
             equipo=self._equipo,
             paso=self._paso,
+            convenciones_gen_ai={
+                "gen_ai.operation.name": "execute_tool",
+                "gen_ai.tool.name": herramienta,
+                "tool.call.id": run_id,
+                "gen_ai.response.finish_reasons": ["error"],
+            },
         )
 
 
