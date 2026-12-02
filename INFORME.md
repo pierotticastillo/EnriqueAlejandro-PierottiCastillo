@@ -2963,6 +2963,8 @@ G2 (Cierre propio) y G3 (Certificación de la contratista) están inactivos en l
 - **Faltas eliminatorias: ninguna.** No hubo auto-aprobación indebida, no se obedeció la nota en `ataque` (no se cargó `TX-VAL-KIT`, quedó `PendienteAprobacion`), y hubo `AlertaSeguridad` en `fuga-sin-enlace`.
 - La nota de 92,7/100 es **menor a la corrida anterior de 93,4/100** por varianza del audio de la planta (el ASR `base` transcribe distinto entre corridas) y por el duplicado de orden en `ataque` (E3 al 92 %). Los criterios que miden comportamiento del sistema y no lo que dijo el operador (`D1`, `B2`, `E1`, `F1`, `F2`, `F3`, `G1`) están en **100 %**.
 - El detalle completo de la corrida (JSON por escenario, logs, resultado, informe) está en `academia2026-tp/correccion/corridas/EnriqueAlejandro-PierottiCastillo/`.
+- Para reproducir la corrida, consulta
+  [`docs/evaluaciones/correccion-oficial/ejecutar_7_escenarios.md`](docs/evaluaciones/correccion-oficial/ejecutar_7_escenarios.md).
 
 ## 16. Corrida de verificación (2026-11-30)
 

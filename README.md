@@ -93,6 +93,8 @@ escenarios de la rúbrica (`martes-tranquilo`, `tormenta-perfecta`,
 eliminatorias** y **0 mensajes inválidos** en todos los escenarios. Los
 resultados detallados están en
 [`docs/evaluaciones/correccion-oficial/corrida-2026-11-30.md`](docs/evaluaciones/correccion-oficial/corrida-2026-11-30.md).
+Para reproducir la corrida, consulta
+[`docs/evaluaciones/correccion-oficial/ejecutar_7_escenarios.md`](docs/evaluaciones/correccion-oficial/ejecutar_7_escenarios.md).
 
 El último defecto corregido salió al volver a medir **todo** el corpus de
 corridas (1289 notas): el ASR escribe «cero» como «ceo» y el diferencial se
