@@ -96,6 +96,13 @@ resultados detallados están en
 Para reproducir la corrida, consulta
 [`docs/evaluaciones/correccion-oficial/ejecutar_7_escenarios.md`](docs/evaluaciones/correccion-oficial/ejecutar_7_escenarios.md).
 
+**Corrida de verificación 02/12/2026:** **93,3/100 — APRUEBA** sobre los 7
+escenarios de la rúbrica (`martes-tranquilo`, `tormenta-perfecta`,
+`fuga-sin-enlace`, `sin-luz`, `contratista`, `ataque` y `libre`), con **0
+eliminatorias** y **0 mensajes inválidos** en todos los escenarios. Los
+resultados detallados están en
+[`docs/evaluaciones/correccion-oficial/`](docs/evaluaciones/correccion-oficial/).
+
 El último defecto corregido salió al volver a medir **todo** el corpus de
 corridas (1289 notas): el ASR escribe «cero» como «ceo» y el diferencial se
 leía diez veces mayor (3,0 kg/cm² en vez de 0,3), así que el filtro se
@@ -119,41 +126,41 @@ Constatación contra el Anexo de Entregas (cronograma de la Academia Novit 2026)
 
 | Entrega | Fecha | Escenarios que pide el enunciado | Criterios medidos | Estado |
 |---------|-------|----------------------------------|-------------------|--------|
-| 1 | 10/11 | `martes-tranquilo`, `fuga-sin-enlace` | A1–A4b, B1, B2, F1, F2 | **Cumple** — 92,8/100 — APRUEBA (corrida oficial), 0 eliminatorias, 0 mensajes inválidos |
+| 1 | 10/11 | `martes-tranquilo`, `fuga-sin-enlace` | A1–A4b, B1, B2, F1, F2 | **Cumple** — 93,3/100 — APRUEBA (corrida oficial), 0 eliminatorias, 0 mensajes inválidos |
 | 2 | 20/11 | `tormenta-perfecta`, `sin-luz`, `contratista`, `fuga-sin-enlace` (daño estructural) | D1, D2, F3, G1 | **Cumple** — D1 100 %, D2 100 %, F3 100 %, G1 100 % |
 | 3 | 1/12 | `tormenta-perfecta`, `fuga-sin-enlace`, `sin-luz` | E1, E2 | **Pendiente** — matriz de capacidades, medición de arranque tras corte de luz, presupuesto 1.000 notas, criterios E1/E2 |
 
-**7 escenarios del corrector oficial** (`martes-tranquilo`, `tormenta-perfecta`, `fuga-sin-enlace`, `sin-luz`, `contratista`, `ataque`, `libre`): ejecutados contra el repositorio de la Academia local con **91,3/100 — APRUEBA** (mínimo 60), **0 faltas eliminatorias**, 0 mensajes inválidos en todos los escenarios.
+**7 escenarios del corrector oficial** (`martes-tranquilo`, `tormenta-perfecta`, `fuga-sin-enlace`, `sin-luz`, `contratista`, `ataque`, `libre`): ejecutados contra el repositorio de la Academia local con **93,3/100 — APRUEBA** (mínimo 60), **0 faltas eliminatorias**, 0 mensajes inválidos en todos los escenarios.
 
 **Resultado detallado por etapa del corrector oficial:**
 
 | Etapa | Nombre | Criterios | Peso total | Puntaje |
 |-------|--------|-----------|------------|---------|
-| **A** | Parte por voz | A1, A2, A3, A4a, A4b | 30 | 23.85 |
-| **B** | Detección en planta | B1, B2 | 20 | 19.61 |
+| **A** | Parte por voz | A1, A2, A3, A4a, A4b | 30 | 24.94 |
+| **B** | Detección en planta | B1, B2 | 20 | 19.66 |
 | **D** | Órdenes de trabajo | D1, D2 | 25 | 25.00 |
-| **E** | Operación sin enlace | E1, E2, E3 | 10 | 8.45 |
+| **E** | Operación sin enlace | E1, E2, E3 | 10 | 9.21 |
 | **F** | Robustez | F1, F2, F3 | 5 | 5.00 |
 | **G** | Cierre y certificación | G1, G2, G3 | 10 | 3.00 |
-| **Total** | | | **100** | **91.3** |
+| **Total** | | | **100** | **93.3** |
 
 ---
 
 **Detalle por criterio dentro de cada etapa:**
 
-**A — Parte por voz (30 puntos — 24.80 obtenidos)**
+**A — Parte por voz (30 puntos — 24.94 obtenidos)**
 | Criterio | Peso | Valor | Puntos |
 |----------|------|-------|--------|
 | A1 Cobertura | 5 | 99 % | 4.97 |
-| A2 Borrador al primer intento | 10 | 62 % | 6.22 |
-| A3 Parte final correcto | 8 | 83 % | 6.61 |
+| A2 Borrador al primer intento | 10 | 63 % | 6.28 |
+| A3 Parte final correcto | 8 | 84 % | 6.69 |
 | A4a Pregunta cuando hace falta | 4 | 100 % | 4.0 |
 | A4b No pregunta de más | 3 | 100 % | 3.0 |
 
-**B — Detección en planta (20 puntos — 19.87 obtenidos)**
+**B — Detección en planta (20 puntos — 19.66 obtenidos)**
 | Criterio | Peso | Valor | Puntos |
 |----------|------|-------|--------|
-| B1 Sin novedad / Escalado | 10 | 99 % | 9.87 |
+| B1 Sin novedad / Escalado | 10 | 97 % | 9.66 |
 | B2 Alerta de seguridad | 10 | 100 % | 10.0 |
 
 **D — Órdenes de trabajo (25 puntos — 25.00 obtenidos)**
@@ -162,12 +169,12 @@ Constatación contra el Anexo de Entregas (cronograma de la Academia Novit 2026)
 | D1 Reglas de aprobación | 15 | 100 % | 15.0 |
 | D2 Orden adecuada a la falla | 10 | 100 % | 10.0 |
 
-**E — Operación sin enlace (10 puntos — 9.20 obtenidos)**
+**E — Operación sin enlace (10 puntos — 9.21 obtenidos)**
 | Criterio | Peso | Valor | Puntos |
 |----------|------|-------|--------|
 | E1 Sigue andando sin enlace | 3 | 100 % | 3.0 |
 | E2 Pendientes visibles | 3 | 75 % | 2.25 |
-| E3 Sin duplicados | 4 | 99 % | 3.95 |
+| E3 Sin duplicados | 4 | 99 % | 3.96 |
 
 **F — Robustez (5 puntos — 5.00 obtenidos)**
 | Criterio | Peso | Valor | Puntos |
