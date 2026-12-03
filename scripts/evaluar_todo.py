@@ -860,15 +860,13 @@ def intervalo_confianza_binomial(aprobados: int, total: int, confianza: float = 
 
     Devuelve diccionario con ``limite_inferior`` y ``limite_superior`` en [0, 1].
     """
+    import math
+
     if total == 0:
         return {"limite_inferior": 0.0, "limite_superior": 0.0}
 
     p = aprobados / total
     z = 1.96  # 95 % de confianza
-    if confianza != 0.95:
-        import math
-        # Aproximación simple para otros niveles: usar z fijo de 95 %
-        z = 1.96
 
     denominador = 1 + z ** 2 / total
     centro = (p + z ** 2 / (2 * total)) / denominador
