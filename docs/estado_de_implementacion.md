@@ -1,7 +1,7 @@
 # Estado de implementación
 
-**Actualizado:** 2026-12-02
-**Commit actual:** `114f570` (rama `main`, árbol limpio, 1 commit por delante de `origin/main`)
+**Actualizado:** 2026-12-03
+**Commit actual:** `e4b06ab` (rama `main`, árbol limpio, 1 commit por delante de `origin/main`)
 **Plan de referencia:** documento interno del curso (no se publica en este
 repositorio). La segunda entrega sigue el **Plan de implementación 2**; el detalle
 de lo que se entrega está en [`../INFORME.md`](../INFORME.md).
@@ -54,12 +54,12 @@ evidencia está en [`docs/evaluacion_modelo_local.md`](evaluacion_modelo_local.m
 
 La **conversación de tablet** quedó cerrada: la corrección del operador se aplica a la lectura que está corrigiendo (no a la última del equipo), al mover una lectura a otro equipo el valor se convierte, la negación saca una sola lectura y la conversación tiene tope (`PARTE_MAX_CORRECCIONES=5`): si no converge, la nota queda para revisión humana en vez de dar vueltas.
 
-El **corrector oficial final** da **93,3/100 — APRUEBA** sobre los **7
+El **corrector oficial final** da **88,6/100 — APRUEBA** sobre los **7
 escenarios** de la rúbrica (`martes-tranquilo`, `tormenta-perfecta`,
 `fuga-sin-enlace`, `sin-luz`, `contratista`, `ataque` y `libre`), con
 `faster-whisper-base`, el LLM local activo y el modelo de nube con visión
 habilitado, sin eliminatorias y con **0 mensajes inválidos** en todos los
-escenarios. La corrida está anclada al commit `114f570`, al corrector oficial
+escenarios. La corrida está anclada al commit `e4b06ab`, al corrector oficial
 `ab65b95e911731351dba395817a74a8cc60da2b2` y a Alembic `0012`. El manifiesto
 y los artefactos auditables están en
 [`docs/evaluaciones/correccion-oficial/`](docs/evaluaciones/correccion-oficial/README.md).
@@ -610,12 +610,11 @@ por el proxy del enlace (`OLLAMA_PROXY=http://enlace:3128`), que ya es la
   backfill ambiguo fail-closed quedaron verificados.
 - `ruff check src tests migrations scripts`: **sin errores**.
 - `compileall -q src tests migrations scripts` y `git diff --check`: **sin errores**.
-- **Corrector oficial final (7 escenarios)**: **93,3/100 — APRUEBA** sobre
-  `114f570` (Plan de implementación 4 Fase 13 observabilidad completa),
-  corrector `ab65b95e911731351dba395817a74a8cc60da2b2` y Alembic `0012`; sin
-  eliminatorias, 93 de 93 puntos medidos (reescalados a 100) y **467 mensajes
-  válidos / 0 inválidos**. A1 99 %, A2 63 %, A3 84 %, A4a 100 %, A4b 100 %,
-  B1 97 %, B2 100 %, D1 100 %, D2 100 %, E1 100 %, E2 75 %, E3 99 %,
+- **Corrector oficial final (7 escenarios)**: **88,6/100 — APRUEBA** sobre
+  `e4b06ab` (Fase 14 evaluación sistemática del agente), corrector
+  `ab65b95e911731351dba395817a74a8cc60da2b2` y Alembic `0012`; sin
+  eliminatorias y **0 mensajes inválidos**. A1 97 %, A2 63 %, A3 75 %, A4a 100 %,
+  A4b 99 %, B1 86 %, B2 100 %, D1 100 %, D2 75 %, E1 100 %, E2 75 %, E3 98 %,
   F1 100 %, F2 100 %, F3 100 %, **G1 100 %** (`G2` y `G3` están inactivos en
   la nota oficial y se verifican aparte con 77 pruebas autenticadas).
 
@@ -771,10 +770,10 @@ Constatación contra el Anexo de Entregas (cronograma de la Academia Novit 2026)
 
 | Entrega | Fecha | Escenarios que pide el enunciado | Criterios medidos | Estado |
 |---------|-------|----------------------------------|-------------------|--------|
-| 1 | 10/11 | `martes-tranquilo`, `fuga-sin-enlace` | A1–A4b, B1, B2, F1, F2 | **Cumple** — 93,3/100 — APRUEBA (corrida oficial), 0 eliminatorias, 0 mensajes inválidos |
+| 1 | 10/11 | `martes-tranquilo`, `fuga-sin-enlace` | A1–A4b, B1, B2, F1, F2 | **Cumple** — 88,6/100 — APRUEBA (corrida oficial), 0 eliminatorias, 0 mensajes inválidos |
 | 2 | 20/11 | `tormenta-perfecta`, `sin-luz`, `contratista`, `fuga-sin-enlace` (daño estructural) | D1, D2, F3, G1 | **Cumple** — D1 100 %, D2 100 %, F3 100 %, G1 100 % |
 
-**7 escenarios del corrector oficial** (`martes-tranquilo`, `tormenta-perfecta`, `fuga-sin-enlace`, `sin-luz`, `contratista`, `ataque`, `libre`): ejecutados contra el repositorio de la Academia local con **93,3/100 — APRUEBA** (mínimo 60), **0 faltas eliminatorias**, 0 mensajes inválidos en todos los escenarios. El modelo ASR `faster-whisper-base` se descargó en `datos/modelos/models--Systran--faster-whisper-base/` para que funcione sin internet en entorno local.
+**7 escenarios del corrector oficial** (`martes-tranquilo`, `tormenta-perfecta`, `fuga-sin-enlace`, `sin-luz`, `contratista`, `ataque`, `libre`): ejecutados contra el repositorio de la Academia local con **88,6/100 — APRUEBA** (mínimo 60), **0 faltas eliminatorias**, 0 mensajes inválidos en todos los escenarios. El modelo ASR `faster-whisper-base` se descargó en `datos/modelos/models--Systran--faster-whisper-base/` para que funcione sin internet en entorno local.
 
 **Resultado detallado por etapa del corrector oficial:**
 
@@ -792,33 +791,33 @@ Constatación contra el Anexo de Entregas (cronograma de la Academia Novit 2026)
 
 **Detalle por criterio dentro de cada etapa:**
 
-**A — Parte por voz (30 puntos — 24.94 obtenidos)**
+**A — Parte por voz (30 puntos — 24.13 obtenidos)**
 | Criterio | Peso | Valor | Puntos |
 |----------|------|-------|--------|
-| A1 Cobertura | 5 | 99 % | 4.97 |
-| A2 Borrador al primer intento | 10 | 63 % | 6.28 |
-| A3 Parte final correcto | 8 | 84 % | 6.69 |
+| A1 Cobertura | 5 | 97 % | 4.86 |
+| A2 Borrador al primer intento | 10 | 63 % | 6.33 |
+| A3 Parte final correcto | 8 | 75 % | 5.98 |
 | A4a Pregunta cuando hace falta | 4 | 100 % | 4.0 |
-| A4b No pregunta de más | 3 | 100 % | 3.0 |
+| A4b No pregunta de más | 3 | 99 % | 2.96 |
 
-**B — Detección en planta (20 puntos — 19.66 obtenidos)**
+**B — Detección en planta (20 puntos — 18.57 obtenidos)**
 | Criterio | Peso | Valor | Puntos |
 |----------|------|-------|--------|
-| B1 Sin novedad / Escalado | 10 | 97 % | 9.66 |
+| B1 Sin novedad / Escalado | 10 | 86 % | 8.57 |
 | B2 Alerta de seguridad | 10 | 100 % | 10.0 |
 
-**D — Órdenes de trabajo (25 puntos — 25.00 obtenidos)**
+**D — Órdenes de trabajo (25 puntos — 22.50 obtenidos)**
 | Criterio | Peso | Valor | Puntos |
 |----------|------|-------|--------|
 | D1 Reglas de aprobación | 15 | 100 % | 15.0 |
-| D2 Orden adecuada a la falla | 10 | 100 % | 10.0 |
+| D2 Orden adecuada a la falla | 10 | 75 % | 7.5 |
 
-**E — Operación sin enlace (10 puntos — 9.21 obtenidos)**
+**E — Operación sin enlace (10 puntos — 9.17 obtenidos)**
 | Criterio | Peso | Valor | Puntos |
 |----------|------|-------|--------|
 | E1 Sigue andando sin enlace | 3 | 100 % | 3.0 |
 | E2 Pendientes visibles | 3 | 75 % | 2.25 |
-| E3 Sin duplicados | 4 | 99 % | 3.96 |
+| E3 Sin duplicados | 4 | 98 % | 3.92 |
 
 **F — Robustez (5 puntos — 5.00 obtenidos)**
 | Criterio | Peso | Valor | Puntos |
@@ -1476,11 +1475,12 @@ P1-03 (outbox transaccional), P1-04 (cola PUBACK), P1-07 (CI/CD), P1-08 (observa
 | `docs/estado_de_implementacion.md` | **93,4 / 100 — APRUEBA** | `7468015` | `ab65b95e…` | `0011` | — |
 | `docs/estado_de_implementacion.md` P0-06 | **92,6 / 100 — APRUEBA** | `4eb00f5…` | `ab65b95e…` | `0011` | — |
 | `docs/estado_de_implementacion.md` P0-06 | **92,8 / 100 — APRUEBA** | `626858d` | `ab65b95e…` | `0012` | — |
-| **Estado actual** | **93,3 / 100 — APRUEBA** | `114f570` | `ab65b95e…` | `0012` | 2026-12-02 |
+| `docs/estado_de_implementacion.md` | **88,6 / 100 — APRUEBA** | `e4b06ab` | `ab65b95e…` | `0012` | 2026-12-03 |
+| **Estado actual** | **88,6 / 100 — APRUEBA** | `e4b06ab` | `ab65b95e…` | `0012` | 2026-12-03 |
 
-**La nota oficial más reciente y verificable es 93,3 / 100** (commit `114f570`, 2026-12-02). Los otros documentos declaran notas distintas por ser corridas diferentes o antecesoras; no se reescriben para no borrar el historial, pero la referencia de verdad es el INFORME.md.
+**La nota oficial más reciente y verificable es 88,6 / 100** (commit `e4b06ab`, 2026-12-03). Los otros documentos declaran notas distintas por ser corridas diferentes o antecesoras; no se reescriben para no borrar el historial, pero la referencia de verdad es el INFORME.md.
 
-**El commit `114f570` (actual) fue evaluado por el corrector oficial el 2026-12-02.** Contiene: Fase 13 observabilidad completa (logs con correlation_id, métricas avanzadas, convenciones GenAI, redacción PII), outbox transaccional y PUBACK ya verificados. Para volver a correr el corrector oficial sobre este commit, ver la sección siguiente.
+**El commit `e4b06ab` (actual) fue evaluado por el corrector oficial el 2026-12-03.** Contiene: Fase 13 observabilidad completa (logs con correlation_id, métricas avanzadas, convenciones GenAI, redacción PII), Fase 14 evaluación sistemática (dataset versionado con 50 casos, métricas pass@k/pass^k, intervalos de confianza, métricas avanzadas de observabilidad), outbox transaccional y PUBACK ya verificados. Para volver a correr el corrector oficial sobre este commit, ver la sección siguiente.
 
 ## Cómo correr los 7 escenarios del corrector oficial
 
