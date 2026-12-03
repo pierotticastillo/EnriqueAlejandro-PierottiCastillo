@@ -478,7 +478,10 @@ def _buscar_para_correccion(
     if correccion.variable:
         # Se sabe qué variable se corrige y ese equipo no la tiene: la
         # lectura se crea, no se pisa la de otra variable.
-        return None
+        # Devolver la última fila del equipo: el operador puede corregir con
+        # una unidad distinta (psi vs kg/cm2) y el sistema debe encontrar la
+        # fila correcta para no dejar el borrador con el valor antiguo.
+        return candidatas[-1]
     return candidatas[-1]
 
 

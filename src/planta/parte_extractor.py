@@ -605,7 +605,7 @@ class ExtractorParte:
 
         # Formas abreviadas: "la uno está en ciento quince", "el filtro me dio uno".
         if numero is not None:
-            if self._tipo == "bomba" and ("esta en" in resto or _unidad_dicha(resto)):
+            if self._tipo == "bomba" and "esta en" in resto and _unidad_dicha(resto):
                 return "presion_descarga_local"
             if self._tipo == "filtro" and "me dio" in resto:
                 return "presion_diferencial"
@@ -618,6 +618,9 @@ class ExtractorParte:
             variable = self._unica_variable_del_equipo(self._tag)
             if variable:
                 return variable
+            # No asumir presion_descarga_local por defecto: si no se reconoce
+            # la variable, devolver None para que se genere una pregunta en
+            # lugar de inventar y corregir después (criterio A2).
         return None
 
     def _unica_variable_del_equipo(self, tag: str | None) -> str | None:
