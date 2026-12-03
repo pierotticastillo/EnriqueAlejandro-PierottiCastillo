@@ -94,7 +94,7 @@ services:
     # código y los modelos local siempre son los mismos.
     image: pia3-sistema:latest
     container_name: pia3-migraciones
-    command: ["alembic", "upgrade", "head"]
+    command: ["alembic", "-c", "migrations/alembic.ini", "upgrade", "head"]
     restart: "no"
     environment:
       <<: *entorno
