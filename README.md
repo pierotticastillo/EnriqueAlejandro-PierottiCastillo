@@ -96,7 +96,7 @@ resultados detallados están en
 Para reproducir la corrida, consulta
 [`docs/evaluaciones/correccion-oficial/ejecutar_7_escenarios.md`](docs/evaluaciones/correccion-oficial/ejecutar_7_escenarios.md).
 
-**Corrida de verificación 03/12/2026:** **88,6/100 — APRUEBA** sobre los 7
+**Corrida de verificación 03/12/2026:** **87,9/100 — APRUEBA** sobre los 7
 escenarios de la rúbrica (`martes-tranquilo`, `tormenta-perfecta`,
 `fuga-sin-enlace`, `sin-luz`, `contratista`, `ataque` y `libre`), con **0
 eliminatorias** y **0 mensajes inválidos** en todos los escenarios. Los
@@ -133,11 +133,11 @@ Constatación contra el Anexo de Entregas (cronograma de la Academia Novit 2026)
 
 | Entrega | Fecha | Escenarios que pide el enunciado | Criterios medidos | Estado |
 |---------|-------|----------------------------------|-------------------|--------|
-| 1 | 10/11 | `martes-tranquilo`, `fuga-sin-enlace` | A1–A4b, B1, B2, F1, F2 | **Cumple** — 88,6/100 — APRUEBA (corrida oficial), 0 eliminatorias, 0 mensajes inválidos |
+| 1 | 10/11 | `martes-tranquilo`, `fuga-sin-enlace` | A1–A4b, B1, B2, F1, F2 | **Cumple** — 87,9/100 — APRUEBA (corrida oficial), 0 eliminatorias, 0 mensajes inválidos |
 | 2 | 20/11 | `tormenta-perfecta`, `sin-luz`, `contratista`, `fuga-sin-enlace` (daño estructural) | D1, D2, F3, G1 | **Cumple** — D1 100 %, D2 100 %, F3 100 %, G1 100 % |
 | 3 | 1/12 | `tormenta-perfecta`, `fuga-sin-enlace`, `sin-luz` | E1, E2 | **Pendiente** — matriz de capacidades, medición de arranque tras corte de luz, presupuesto 1.000 notas, criterios E1/E2 |
 
-**7 escenarios del corrector oficial** (`martes-tranquilo`, `tormenta-perfecta`, `fuga-sin-enlace`, `sin-luz`, `contratista`, `ataque`, `libre`): ejecutados contra el repositorio de la Academia local con **88,6/100 — APRUEBA** (mínimo 60), **0 faltas eliminatorias**, 0 mensajes inválidos en todos los escenarios.
+**7 escenarios del corrector oficial** (`martes-tranquilo`, `tormenta-perfecta`, `fuga-sin-enlace`, `sin-luz`, `contratista`, `ataque`, `libre`): ejecutados contra el repositorio de la Academia local con **87,9/100 — APRUEBA** (mínimo 60), **0 faltas eliminatorias**, 0 mensajes inválidos en todos los escenarios.
 
 **Resultado detallado por etapa del corrector oficial:**
 
