@@ -44,7 +44,6 @@ COPY scripts ./scripts
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip install .[asr,rag]
 
-COPY alembic.ini ./
 COPY migrations ./migrations
 
 RUN useradd --create-home --uid 10001 pia3
