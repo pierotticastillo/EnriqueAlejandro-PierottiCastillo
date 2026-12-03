@@ -2807,6 +2807,42 @@ class Repositorio:
                 "SELECT avg(paso) FROM registro_trayectoria "
                 "WHERE tipo = 'modelo' AND paso IS NOT NULL",
             )
+            # --- Métricas avanzadas de Semana 6 (Fase 13, O2) ---
+            # TTFT promedio: tiempo al primer token de las llamadas al modelo.
+            ttft_promedio = self._metrica_segura(
+                conexion,
+                "SELECT avg((argumentos->>'ttft_ms')::float / 1000.0) FROM registro_trayectoria "
+                "WHERE tipo = 'modelo' AND argumentos ? 'ttft_ms'",
+            )
+            # Reservas resueltas: órdenes tipo='orden' con estado resuelto/completado.
+            reservas_resueltas = self._metrica_segura(
+                conexion,
+                "SELECT count(*) FROM registro_trayectoria "
+                "WHERE tipo = 'orden' AND (argumentos->>'estado') IN ('resuelto', 'completado', 'certificada', 'cerrada')",
+            )
+            if reservas_resueltas and reservas_resueltas > 0:
+                costo_por_reserva = float(costo_total or 0.0) / float(reservas_resueltas)
+            else:
+                costo_por_reserva = 0.0
+            # Reintentos por tool: filas con error agrupadas por herramienta.
+            reintentos_por_tool = self._metrica_segura(
+                conexion,
+                "SELECT count(*) FROM registro_trayectoria "
+                "WHERE error IS NOT NULL AND herramienta IS NOT NULL",
+            )
+            # Derivaciones a humano: etapa de derivación humana.
+            derivaciones_humano = self._metrica_segura(
+                conexion,
+                "SELECT count(*) FROM registro_trayectoria "
+                "WHERE etapa = 'derivacion_humana' OR (argumentos->>'derivacion_humana')::boolean = true",
+            )
+            # Bloqueos de guardrail: etapa de guardrail o veredicto de bloqueo.
+            bloqueos_guardrail = self._metrica_segura(
+                conexion,
+                "SELECT count(*) FROM registro_trayectoria "
+                "WHERE etapa = 'guardrail' OR (argumentos->>'veredicto_guardrail') = 'bloqueado'",
+            )
+
         return {
             "pendientes_outbox": int(pendientes or 0),
             "latencia_agente_promedio_s": round(float(latencia_promedio or 0.0), 3),
@@ -2817,6 +2853,13 @@ class Repositorio:
             "costo_total_usd": round(float(costo_total or 0.0), 6),
             "reintentos_detectados": int(errores or 0),
             "pasos_por_turno_promedio": round(float(pasos_promedio or 0.0), 2),
+            # Métricas avanzadas Semana 6
+            "ttft_promedio_s": round(float(ttft_promedio or 0.0), 3),
+            "costo_por_reserva_resuelta_usd": round(float(costo_por_reserva), 6),
+            "reintentos_por_tool": int(reintentos_por_tool or 0),
+            "derivaciones_a_humano": int(derivaciones_humano or 0),
+            "bloqueos_guardrail": int(bloqueos_guardrail or 0),
+            "reservas_resueltas": int(reservas_resueltas or 0),
         }
 
 

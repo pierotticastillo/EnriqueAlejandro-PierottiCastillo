@@ -791,8 +791,25 @@ def main() -> int:
         )
 
     salida = Path(args.salida)
+
+    # Métricas pass@k / pass^k sobre el agregado de todas las baterías
+    total_casos = reporte["resumen"]["total_casos"]
+    aprobados = reporte["resumen"]["aprobados"]
+    reporte["metricas_pass_k"] = {
+        "k": 5,
+        "pass_at_5": round(calcular_pass_at_k(aprobados, total_casos, k=5), 4),
+        "pass_5": round(calcular_pass_k(aprobados, total_casos, k=5), 4),
+        "intervalo_confianza_95": intervalo_confianza_binomial(aprobados, total_casos, confianza=0.95),
+    }
+
     salida.write_text(json.dumps(reporte, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\nReporte escrito en: {salida}")
+    print(
+        f"  pass@5: {reporte['metricas_pass_k']['pass_at_5']} | "
+        f"pass^5: {reporte['metricas_pass_k']['pass_5']} | "
+        f"IC95: [{reporte['metricas_pass_k']['intervalo_confianza_95']['limite_inferior']:.3f}, "
+        f"{reporte['metricas_pass_k']['intervalo_confianza_95']['limite_superior']:.3f}]"
+    )
     return 0
 
 
@@ -810,6 +827,57 @@ def _commit_actual() -> str | None:
         return resultado.stdout.strip()
     except (subprocess.CalledProcessError, FileNotFoundError):
         return None
+
+
+# ------------------------------------------------------------------ pass@k / pass^k (Fase 14, E3)
+
+def calcular_pass_at_k(aprobados: int, total: int, k: int = 5) -> float:
+    """pass@k: probabilidad de que al menos uno de k intentos acierte.
+
+    Asume independencia entre intentos y tasa de acierto p = aprobados / total.
+    pass@k = 1 - (1 - p)^k
+    """
+    if total == 0:
+        return 0.0
+    p = aprobados / total
+    return 1.0 - (1.0 - p) ** k
+
+
+def calcular_pass_k(aprobados: int, total: int, k: int = 5) -> float:
+    """pass^k: probabilidad de que todos los k intentos acierten.
+
+    Asume independencia entre intentos y tasa de acierto p = aprobados / total.
+    pass^k = p^k
+    """
+    if total == 0:
+        return 0.0
+    p = aprobados / total
+    return p ** k
+
+
+def intervalo_confianza_binomial(aprobados: int, total: int, confianza: float = 0.95) -> dict[str, float]:
+    """Intervalo de confianza binomial (aproximación normal de Wilson).
+
+    Devuelve diccionario con ``limite_inferior`` y ``limite_superior`` en [0, 1].
+    """
+    if total == 0:
+        return {"limite_inferior": 0.0, "limite_superior": 0.0}
+
+    p = aprobados / total
+    z = 1.96  # 95 % de confianza
+    if confianza != 0.95:
+        import math
+        # Aproximación simple para otros niveles: usar z fijo de 95 %
+        z = 1.96
+
+    denominador = 1 + z ** 2 / total
+    centro = (p + z ** 2 / (2 * total)) / denominador
+    radio = (z / denominador) * math.sqrt((p * (1 - p) + z ** 2 / (4 * total)) / total)
+
+    return {
+        "limite_inferior": max(0.0, centro - radio),
+        "limite_superior": min(1.0, centro + radio),
+    }
 
 
 if __name__ == "__main__":
