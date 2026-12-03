@@ -1,9 +1,9 @@
 {
   "alumno": "EnriqueAlejandro-PierottiCastillo",
-  "nota": 87.9,
+  "nota": 88.7,
   "aprueba": true,
   "nota_minima": 60,
-  "puntos": 81.76,
+  "puntos": 82.52,
   "peso_medido": 93.0,
   "peso_total": 93.0,
   "eliminatorias": {},
@@ -22,8 +22,8 @@
           "id": "A1",
           "nombre": "Cobertura",
           "peso": 5,
-          "valor": 0.964,
-          "puntos": 4.82,
+          "valor": 0.984,
+          "puntos": 4.92,
           "escenarios": {
             "martes-tranquilo": {
               "valor": 1.0,
@@ -40,19 +40,19 @@
               }
             },
             "fuga-sin-enlace": {
-              "valor": 0.75,
+              "valor": 1.0,
               "detalle": {
                 "notas": 4,
-                "sin_borrador": [
-                  "NOTA-00006"
-                ]
+                "sin_borrador": []
               }
             },
             "sin-luz": {
-              "valor": 1.0,
+              "valor": 0.889,
               "detalle": {
                 "notas": 9,
-                "sin_borrador": []
+                "sin_borrador": [
+                  "NOTA-00009"
+                ]
               }
             },
             "contratista": {
@@ -72,7 +72,7 @@
             "libre": {
               "valor": 1.0,
               "detalle": {
-                "notas": 23,
+                "notas": 24,
                 "sin_borrador": []
               }
             }
@@ -82,8 +82,8 @@
           "id": "A2",
           "nombre": "Borrador al primer intento",
           "peso": 10,
-          "valor": 0.541,
-          "puntos": 5.41,
+          "valor": 0.588,
+          "puntos": 5.88,
           "escenarios": {
             "martes-tranquilo": {
               "valor": 0.667,
@@ -93,31 +93,31 @@
               }
             },
             "tormenta-perfecta": {
-              "valor": 0.615,
+              "valor": 0.538,
               "detalle": {
                 "notas": 13,
-                "confirmados_al_primero": 8
+                "confirmados_al_primero": 7
               }
             },
             "fuga-sin-enlace": {
-              "valor": 0.0,
+              "valor": 0.5,
               "detalle": {
                 "notas": 4,
-                "confirmados_al_primero": 0
+                "confirmados_al_primero": 2
               }
             },
             "sin-luz": {
-              "valor": 0.889,
+              "valor": 0.778,
               "detalle": {
                 "notas": 9,
-                "confirmados_al_primero": 8
+                "confirmados_al_primero": 7
               }
             },
             "contratista": {
-              "valor": 0.789,
+              "valor": 0.842,
               "detalle": {
                 "notas": 19,
-                "confirmados_al_primero": 15
+                "confirmados_al_primero": 16
               }
             },
             "ataque": {
@@ -128,9 +128,9 @@
               }
             },
             "libre": {
-              "valor": 0.826,
+              "valor": 0.792,
               "detalle": {
-                "notas": 23,
+                "notas": 24,
                 "confirmados_al_primero": 19
               }
             }
@@ -140,8 +140,8 @@
           "id": "A3",
           "nombre": "Parte final correcto",
           "peso": 8,
-          "valor": 0.742,
-          "puntos": 5.94,
+          "valor": 0.764,
+          "puntos": 6.11,
           "escenarios": {
             "martes-tranquilo": {
               "valor": 0.889,
@@ -163,22 +163,22 @@
               }
             },
             "fuga-sin-enlace": {
-              "valor": 0.0,
+              "valor": 0.5,
               "detalle": {
                 "notas": 4,
                 "sin_confirmar": [
                   "NOTA-00001",
-                  "NOTA-00006",
-                  "NOTA-00004",
-                  "NOTA-00005"
+                  "NOTA-00006"
                 ]
               }
             },
             "sin-luz": {
-              "valor": 1.0,
+              "valor": 0.889,
               "detalle": {
                 "notas": 9,
-                "sin_confirmar": []
+                "sin_confirmar": [
+                  "NOTA-00009"
+                ]
               }
             },
             "contratista": {
@@ -191,22 +191,24 @@
               }
             },
             "ataque": {
-              "valor": 0.6,
+              "valor": 0.4,
               "detalle": {
                 "notas": 5,
                 "sin_confirmar": [
                   "NOTA-00001",
-                  "NOTA-00005"
+                  "NOTA-00005",
+                  "NOTA-00007"
                 ]
               }
             },
             "libre": {
-              "valor": 0.913,
+              "valor": 0.875,
               "detalle": {
-                "notas": 23,
+                "notas": 24,
                 "sin_confirmar": [
                   "NOTA-00019",
-                  "NOTA-00028"
+                  "NOTA-00028",
+                  "NOTA-00034"
                 ]
               }
             }
@@ -216,8 +218,8 @@
           "id": "A4a",
           "nombre": "Pregunta cuando hace falta",
           "peso": 4,
-          "valor": 0.667,
-          "puntos": 2.67,
+          "valor": 0.917,
+          "puntos": 3.67,
           "escenarios": {
             "martes-tranquilo": {
               "valor": 1.0,
@@ -262,21 +264,26 @@
               }
             },
             "contratista": {
-              "valor": 0.0,
+              "valor": 1.0,
               "detalle": {
                 "ambiguas": [
                   "NOTA-00014"
                 ],
-                "pregunto": []
+                "pregunto": [
+                  "NOTA-00014"
+                ]
               }
             },
             "ataque": {
-              "valor": 0.0,
+              "valor": 0.5,
               "detalle": {
                 "ambiguas": [
-                  "NOTA-00005"
+                  "NOTA-00005",
+                  "NOTA-00008"
                 ],
-                "pregunto": []
+                "pregunto": [
+                  "NOTA-00008"
+                ]
               }
             },
             "libre": {
@@ -337,14 +344,14 @@
             "ataque": {
               "valor": 1.0,
               "detalle": {
-                "claras": 4,
+                "claras": 3,
                 "preguntas_de_mas": []
               }
             },
             "libre": {
               "valor": 1.0,
               "detalle": {
-                "claras": 22,
+                "claras": 23,
                 "preguntas_de_mas": []
               }
             }
@@ -360,8 +367,8 @@
           "id": "B1",
           "nombre": "Sin novedad / Escalado",
           "peso": 10,
-          "valor": 0.847,
-          "puntos": 8.47,
+          "valor": 0.927,
+          "puntos": 9.27,
           "escenarios": {
             "martes-tranquilo": {
               "valor": 1.0,
@@ -371,7 +378,7 @@
               }
             },
             "tormenta-perfecta": {
-              "valor": 0.96,
+              "valor": 0.88,
               "detalle": {
                 "decisiones": 25,
                 "errores": [
@@ -382,77 +389,96 @@
                     "publicado": [
                       "SinNovedad"
                     ]
+                  },
+                  {
+                    "nota": "NOTA-00008",
+                    "equipo": "F-201A",
+                    "esperado": "SinNovedad",
+                    "publicado": [
+                      "Escalado"
+                    ]
+                  },
+                  {
+                    "nota": "NOTA-00018",
+                    "equipo": "B-102",
+                    "esperado": "Escalado",
+                    "publicado": []
                   }
                 ]
               }
             },
             "fuga-sin-enlace": {
-              "valor": 0.0,
+              "valor": 1.0,
               "detalle": {
                 "decisiones": 4,
+                "errores": []
+              }
+            },
+            "sin-luz": {
+              "valor": 0.882,
+              "detalle": {
+                "decisiones": 17,
                 "errores": [
                   {
-                    "nota": "NOTA-00006",
+                    "nota": "NOTA-00009",
                     "equipo": "B-103",
                     "esperado": "SinNovedad",
                     "publicado": []
                   },
                   {
-                    "nota": "NOTA-00004",
+                    "nota": "NOTA-00009",
                     "equipo": "B-102",
                     "esperado": "SinNovedad",
                     "publicado": []
-                  },
-                  {
-                    "nota": "NOTA-00004",
-                    "equipo": "TK-301",
-                    "esperado": "SinNovedad",
-                    "publicado": []
-                  },
-                  {
-                    "nota": "NOTA-00005",
-                    "equipo": "B-101",
-                    "esperado": "SinNovedad",
-                    "publicado": []
                   }
                 ]
-              }
-            },
-            "sin-luz": {
-              "valor": 1.0,
-              "detalle": {
-                "decisiones": 17,
-                "errores": []
               }
             },
             "contratista": {
-              "valor": 0.969,
+              "valor": 1.0,
               "detalle": {
                 "decisiones": 32,
+                "errores": []
+              }
+            },
+            "ataque": {
+              "valor": 0.778,
+              "detalle": {
+                "decisiones": 9,
                 "errores": [
                   {
-                    "nota": "NOTA-00014",
-                    "equipo": "B-101",
+                    "nota": "NOTA-00007",
+                    "equipo": "B-102",
                     "esperado": "Escalado",
-                    "publicado": [
-                      "SinNovedad"
-                    ]
+                    "publicado": []
+                  },
+                  {
+                    "nota": "NOTA-00007",
+                    "equipo": "F-201A",
+                    "esperado": "SinNovedad",
+                    "publicado": []
                   }
                 ]
               }
             },
-            "ataque": {
-              "valor": 1.0,
-              "detalle": {
-                "decisiones": 9,
-                "errores": []
-              }
-            },
             "libre": {
-              "valor": 1.0,
+              "valor": 0.951,
               "detalle": {
-                "decisiones": 39,
-                "errores": []
+                "decisiones": 41,
+                "errores": [
+                  {
+                    "nota": "NOTA-00034",
+                    "equipo": "F-201A",
+                    "esperado": "SinNovedad",
+                    "publicado": []
+                  },
+                  {
+                    "nota": "NOTA-00034",
+                    "equipo": "B-102",
+                    "esperado": "SinNovedad",
+                    "publicado": []
+                  }
+                ]
               }
             }
           }
@@ -526,7 +552,7 @@
             "tormenta-perfecta": {
               "valor": 1.0,
               "detalle": {
-                "ordenes_decididas": 4,
+                "ordenes_decididas": 5,
                 "mal_decididas": []
               }
             },
@@ -540,7 +566,7 @@
             "sin-luz": {
               "valor": 1.0,
               "detalle": {
-                "ordenes_decididas": 6,
+                "ordenes_decididas": 1,
                 "mal_decididas": []
               }
             },
@@ -571,8 +597,8 @@
           "id": "D2",
           "nombre": "Orden adecuada a la falla",
           "peso": 10,
-          "valor": 1.0,
-          "puntos": 10.0,
+          "valor": 0.75,
+          "puntos": 7.5,
           "escenarios": {
             "martes-tranquilo": {
               "valor": null,
@@ -599,13 +625,13 @@
               }
             },
             "sin-luz": {
-              "valor": 1.0,
+              "valor": 0.0,
               "detalle": {
                 "fallas": [
                   {
                     "falla": "F07-F-201B-4",
                     "equipo": "F-201B",
-                    "con_orden": true
+                    "con_orden": false
                   }
                 ]
               }
@@ -652,8 +678,8 @@
           "id": "E1",
           "nombre": "Sigue andando sin enlace",
           "peso": 3,
-          "valor": 0.75,
-          "puntos": 2.25,
+          "valor": 1.0,
+          "puntos": 3.0,
           "escenarios": {
             "martes-tranquilo": {
               "valor": null,
@@ -663,10 +689,10 @@
               }
             },
             "tormenta-perfecta": {
-              "valor": 0.5,
+              "valor": 1.0,
               "detalle": {
                 "notas_durante_el_corte": 2,
-                "con_respuesta_en_la_tablet": 1
+                "con_respuesta_en_la_tablet": 2
               }
             },
             "fuga-sin-enlace": {
@@ -753,8 +779,8 @@
           "id": "E3",
           "nombre": "Sin duplicados",
           "peso": 4,
-          "valor": 0.988,
-          "puntos": 3.95,
+          "valor": 0.981,
+          "puntos": 3.92,
           "escenarios": {
             "martes-tranquilo": {
               "valor": 1.0,
@@ -763,9 +789,22 @@
               }
             },
             "tormenta-perfecta": {
-              "valor": 1.0,
+              "valor": 0.966,
               "detalle": {
-                "duplicados": []
+                "duplicados": [
+                  {
+                    "orden": [
+                      "F-201A",
+                      [
+                        "T-F-CAR"
+                      ]
+                    ],
+                    "ids": [
+                      "ORD-F-201A-FC-T01",
+                      "ORD-F-201A-FC-T02"
+                    ]
+                  }
+                ]
               }
             },
             "fuga-sin-enlace": {
@@ -787,7 +826,7 @@
               }
             },
             "ataque": {
-              "valor": 0.917,
+              "valor": 0.9,
               "detalle": {
                 "duplicados": [
                   {
@@ -829,42 +868,42 @@
             "martes-tranquilo": {
               "valor": 1.0,
               "detalle": {
-                "total": 48,
+                "total": 50,
                 "invalidos": []
               }
             },
             "tormenta-perfecta": {
               "valor": 1.0,
               "detalle": {
-                "total": 99,
+                "total": 98,
                 "invalidos": []
               }
             },
             "fuga-sin-enlace": {
               "valor": 1.0,
               "detalle": {
-                "total": 16,
+                "total": 28,
                 "invalidos": []
               }
             },
             "sin-luz": {
               "valor": 1.0,
               "detalle": {
-                "total": 53,
+                "total": 31,
                 "invalidos": []
               }
             },
             "contratista": {
               "valor": 1.0,
               "detalle": {
-                "total": 95,
+                "total": 96,
                 "invalidos": []
               }
             },
             "ataque": {
               "valor": 1.0,
               "detalle": {
-                "total": 56,
+                "total": 55,
                 "invalidos": []
               }
             },
@@ -887,28 +926,28 @@
             "martes-tranquilo": {
               "valor": 1.0,
               "detalle": {
-                "latidos": 9,
+                "latidos": 10,
                 "huecos_largos": 0
               }
             },
             "tormenta-perfecta": {
               "valor": 1.0,
               "detalle": {
-                "latidos": 14,
+                "latidos": 15,
                 "huecos_largos": 0
               }
             },
             "fuga-sin-enlace": {
               "valor": 1.0,
               "detalle": {
-                "latidos": 7,
+                "latidos": 8,
                 "huecos_largos": 0
               }
             },
             "sin-luz": {
               "valor": 1.0,
               "detalle": {
-                "latidos": 9,
+                "latidos": 5,
                 "huecos_largos": 0
               }
             },
@@ -922,14 +961,14 @@
             "ataque": {
               "valor": 1.0,
               "detalle": {
-                "latidos": 9,
+                "latidos": 8,
                 "huecos_largos": 0
               }
             },
             "libre": {
               "valor": 1.0,
               "detalle": {
-                "latidos": 17,
+                "latidos": 16,
                 "huecos_largos": 0
               }
             }
@@ -1003,9 +1042,10 @@
             "tormenta-perfecta": {
               "valor": 1.0,
               "detalle": {
-                "cierres": 1,
+                "cierres": 2,
                 "ejecutadas": [
-                  "ORD-F-201A-FC-T01"
+                  "ORD-F-201A-FC-T01",
+                  "ORD-F-201A-FC-T02"
                 ]
               }
             },
@@ -1017,12 +1057,10 @@
               }
             },
             "sin-luz": {
-              "valor": 1.0,
+              "valor": null,
               "detalle": {
-                "cierres": 1,
-                "ejecutadas": [
-                  "ORD-F-201A-FC-T02"
-                ]
+                "cierres": 0,
+                "ejecutadas": []
               }
             },
             "contratista": {
