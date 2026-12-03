@@ -54,12 +54,12 @@ evidencia está en [`docs/evaluacion_modelo_local.md`](evaluacion_modelo_local.m
 
 La **conversación de tablet** quedó cerrada: la corrección del operador se aplica a la lectura que está corrigiendo (no a la última del equipo), al mover una lectura a otro equipo el valor se convierte, la negación saca una sola lectura y la conversación tiene tope (`PARTE_MAX_CORRECCIONES=5`): si no converge, la nota queda para revisión humana en vez de dar vueltas.
 
-El **corrector oficial final** da **87,9/100 — APRUEBA** sobre los **7
+El **corrector oficial final** da **88,7/100 — APRUEBA** sobre los **7
 escenarios** de la rúbrica (`martes-tranquilo`, `tormenta-perfecta`,
 `fuga-sin-enlace`, `sin-luz`, `contratista`, `ataque` y `libre`), con
 `faster-whisper-base`, el LLM local activo y el modelo de nube con visión
 habilitado, sin eliminatorias y con **0 mensajes inválidos** en todos los
-escenarios. La corrida está anclada al commit `59d537c`, al corrector oficial
+escenarios. La corrida está anclada al commit `8e16526`, al corrector oficial
 `ab65b95e911731351dba395817a74a8cc60da2b2` y a Alembic `0012`. El manifiesto
 y los artefactos auditables están en
 [`docs/evaluaciones/correccion-oficial/`](docs/evaluaciones/correccion-oficial/README.md).

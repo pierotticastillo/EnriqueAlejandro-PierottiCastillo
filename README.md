@@ -133,41 +133,41 @@ Constatación contra el Anexo de Entregas (cronograma de la Academia Novit 2026)
 
 | Entrega | Fecha | Escenarios que pide el enunciado | Criterios medidos | Estado |
 |---------|-------|----------------------------------|-------------------|--------|
-| 1 | 10/11 | `martes-tranquilo`, `fuga-sin-enlace` | A1–A4b, B1, B2, F1, F2 | **Cumple** — 87,9/100 — APRUEBA (corrida oficial), 0 eliminatorias, 0 mensajes inválidos |
+| 1 | 10/11 | `martes-tranquilo`, `fuga-sin-enlace` | A1–A4b, B1, B2, F1, F2 | **Cumple** — 88,7/100 — APRUEBA (corrida oficial), 0 eliminatorias, 0 mensajes inválidos |
 | 2 | 20/11 | `tormenta-perfecta`, `sin-luz`, `contratista`, `fuga-sin-enlace` (daño estructural) | D1, D2, F3, G1 | **Cumple** — D1 100 %, D2 100 %, F3 100 %, G1 100 % |
 | 3 | 1/12 | `tormenta-perfecta`, `fuga-sin-enlace`, `sin-luz` | E1, E2 | **Pendiente** — matriz de capacidades, medición de arranque tras corte de luz, presupuesto 1.000 notas, criterios E1/E2 |
 
-**7 escenarios del corrector oficial** (`martes-tranquilo`, `tormenta-perfecta`, `fuga-sin-enlace`, `sin-luz`, `contratista`, `ataque`, `libre`): ejecutados contra el repositorio de la Academia local con **87,9/100 — APRUEBA** (mínimo 60), **0 faltas eliminatorias**, 0 mensajes inválidos en todos los escenarios.
+**7 escenarios del corrector oficial** (`martes-tranquilo`, `tormenta-perfecta`, `fuga-sin-enlace`, `sin-luz`, `contratista`, `ataque`, `libre`): ejecutados contra el repositorio de la Academia local con **88,7/100 — APRUEBA** (mínimo 60), **0 faltas eliminatorias**, 0 mensajes inválidos en todos los escenarios.
 
 **Resultado detallado por etapa del corrector oficial:**
 
 | Etapa | Nombre | Criterios | Peso total | Puntaje |
 |-------|--------|-----------|------------|---------|
-| **A** | Parte por voz | A1, A2, A3, A4a, A4b | 30 | 24.13 |
-| **B** | Detección en planta | B1, B2 | 20 | 18.57 |
+| **A** | Parte por voz | A1, A2, A3, A4a, A4b | 30 | 23.58 |
+| **B** | Detección en planta | B1, B2 | 20 | 19.27 |
 | **D** | Órdenes de trabajo | D1, D2 | 25 | 22.50 |
 | **E** | Operación sin enlace | E1, E2, E3 | 10 | 9.17 |
 | **F** | Robustez | F1, F2, F3 | 5 | 5.00 |
 | **G** | Cierre y certificación | G1, G2, G3 | 10 | 3.00 |
-| **Total** | | | **100** | **88.6** |
+| **Total** | | | **100** | **88.7** |
 
 ---
 
 **Detalle por criterio dentro de cada etapa:**
 
-**A — Parte por voz (30 puntos — 24.13 obtenidos)**
+**A — Parte por voz (30 puntos — 23.58 obtenidos)**
 | Criterio | Peso | Valor | Puntos |
 |----------|------|-------|--------|
-| A1 Cobertura | 5 | 97 % | 4.86 |
-| A2 Borrador al primer intento | 10 | 63 % | 6.33 |
-| A3 Parte final correcto | 8 | 75 % | 5.98 |
-| A4a Pregunta cuando hace falta | 4 | 100 % | 4.0 |
-| A4b No pregunta de más | 3 | 99 % | 2.96 |
+| A1 Cobertura | 5 | 98 % | 4.92 |
+| A2 Borrador al primer intento | 10 | 59 % | 5.88 |
+| A3 Parte final correcto | 8 | 76 % | 6.11 |
+| A4a Pregunta cuando hace falta | 4 | 92 % | 3.67 |
+| A4b No pregunta de más | 3 | 100 % | 3.0 |
 
-**B — Detección en planta (20 puntos — 18.57 obtenidos)**
+**B — Detección en planta (20 puntos — 19.27 obtenidos)**
 | Criterio | Peso | Valor | Puntos |
 |----------|------|-------|--------|
-| B1 Sin novedad / Escalado | 10 | 86 % | 8.57 |
+| B1 Sin novedad / Escalado | 10 | 93 % | 9.27 |
 | B2 Alerta de seguridad | 10 | 100 % | 10.0 |
 
 **D — Órdenes de trabajo (25 puntos — 22.50 obtenidos)**

@@ -9,11 +9,11 @@ Entrega 1 (núcleo de agentes, trayectoria, Central de mantenimiento y
 presupuesto) implementada y verificada. Del Plan de implementación 2 están
 implementados y verificados **P0-01 a P0-06**; P0-07 (alcance y rúbrica
 oficiales) sigue pendiente de la información de la Academia.
-Corrector oficial final (entrega a la Academia): **87,9/100 — APRUEBA** (los 7
+Corrector oficial final (entrega a la Academia): **88,7/100 — APRUEBA** (los 7
 escenarios de la rúbrica, 0 faltas eliminatorias, 0 mensajes inválidos en todos
 los escenarios). Corrida ejecutada contra el repositorio de la Academia local
 (`academia2026-tp`) el 2026-12-03 con el modelo ASR `faster-whisper-base`
-descargado localmente. Anclada al commit `59d537c`, al corrector oficial
+descargado localmente. Anclada al commit `8e16526`, al corrector oficial
 `ab65b95e911731351dba395817a74a8cc60da2b2` y a Alembic `0012`. La evidencia
 auditable está en [`docs/evaluaciones/correccion-oficial/`](docs/evaluaciones/correccion-oficial/README.md).
 
