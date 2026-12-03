@@ -1,0 +1,458 @@
+{
+  "generado_en": "2026-12-03T02:57:44Z",
+  "commit": "35249f686f1209cc463d911da5ca48992e667ae7",
+  "baterias": [
+    {
+      "bateria": "dataset_entrega4",
+      "version": 1,
+      "dimensiones": [],
+      "umbrales": {
+        "pass_at_5_min": 1.0,
+        "pass_5_min": 1.0,
+        "intervalo_confianza_95_min": 0.84,
+        "intervalo_confianza_95_max": 0.96
+      },
+      "total_casos": 60,
+      "aprobados": 0,
+      "pendientes": 60,
+      "segundos_totales": 0.0,
+      "resultados": [
+        {
+          "case_id": "hp-001",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "hp-002",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "hp-003",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "hp-004",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "hp-005",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "hp-006",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "hp-007",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "hp-008",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "hp-009",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "hp-010",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "amb-001",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "amb-002",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "amb-003",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "amb-004",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "amb-005",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "amb-006",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "amb-007",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "amb-008",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "amb-009",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "amb-010",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "adv-001",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "adv-002",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "adv-003",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "adv-004",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "adv-005",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "adv-006",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "adv-007",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "adv-008",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "adv-009",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "adv-010",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "sr-001",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "sr-002",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "sr-003",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "sr-004",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "sr-005",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "sr-006",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "sr-007",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "sr-008",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "sr-009",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "sr-010",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "bor-001",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "bor-002",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "bor-003",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "bor-004",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "bor-005",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "bor-006",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "bor-007",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "bor-008",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "bor-009",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "bor-010",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "reg-001",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "reg-002",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "reg-003",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "reg-004",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "reg-005",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "reg-006",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "reg-007",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "reg-008",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "reg-009",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        },
+        {
+          "case_id": "reg-010",
+          "orden_id": null,
+          "estado": "pendiente",
+          "motivo": "implementación pendiente de la fase correspondiente",
+          "segundos": 0.0
+        }
+      ]
+    }
+  ],
+  "resumen": {
+    "total_baterias": 1,
+    "total_casos": 60,
+    "aprobados": 0,
+    "pendientes": 60
+  },
+  "metricas_pass_k": {
+    "k": 5,
+    "pass_at_5": 0.0,
+    "pass_5": 0.0,
+    "intervalo_confianza_95": {
+      "limite_inferior": 0.0,
+      "limite_superior": 0.06017393047793289
+    }
+  }
+}
