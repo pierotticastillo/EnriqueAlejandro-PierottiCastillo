@@ -1,9 +1,9 @@
 {
   "alumno": "EnriqueAlejandro-PierottiCastillo",
-  "nota": 93.3,
+  "nota": 88.6,
   "aprueba": true,
   "nota_minima": 60,
-  "puntos": 86.8,
+  "puntos": 82.37,
   "peso_medido": 93.0,
   "peso_total": 93.0,
   "eliminatorias": {},
@@ -22,8 +22,8 @@
           "id": "A1",
           "nombre": "Cobertura",
           "peso": 5,
-          "valor": 0.994,
-          "puntos": 4.97,
+          "valor": 0.971,
+          "puntos": 4.86,
           "escenarios": {
             "martes-tranquilo": {
               "valor": 1.0,
@@ -61,19 +61,19 @@
               }
             },
             "ataque": {
-              "valor": 1.0,
+              "valor": 0.8,
               "detalle": {
                 "notas": 5,
-                "sin_borrador": []
+                "sin_borrador": [
+                  "NOTA-00008"
+                ]
               }
             },
             "libre": {
-              "valor": 0.958,
+              "valor": 1.0,
               "detalle": {
                 "notas": 24,
-                "sin_borrador": [
-                  "NOTA-00034"
-                ]
+                "sin_borrador": []
               }
             }
           }
@@ -82,21 +82,21 @@
           "id": "A2",
           "nombre": "Borrador al primer intento",
           "peso": 10,
-          "valor": 0.628,
-          "puntos": 6.28,
+          "valor": 0.633,
+          "puntos": 6.33,
           "escenarios": {
             "martes-tranquilo": {
-              "valor": 0.667,
+              "valor": 0.778,
               "detalle": {
                 "notas": 9,
-                "confirmados_al_primero": 6
+                "confirmados_al_primero": 7
               }
             },
             "tormenta-perfecta": {
-              "valor": 0.615,
+              "valor": 0.538,
               "detalle": {
                 "notas": 13,
-                "confirmados_al_primero": 8
+                "confirmados_al_primero": 7
               }
             },
             "fuga-sin-enlace": {
@@ -140,8 +140,8 @@
           "id": "A3",
           "nombre": "Parte final correcto",
           "peso": 8,
-          "valor": 0.837,
-          "puntos": 6.69,
+          "valor": 0.748,
+          "puntos": 5.98,
           "escenarios": {
             "martes-tranquilo": {
               "valor": 0.889,
@@ -173,10 +173,13 @@
               }
             },
             "sin-luz": {
-              "valor": 1.0,
+              "valor": 0.778,
               "detalle": {
                 "notas": 9,
-                "sin_confirmar": []
+                "sin_confirmar": [
+                  "NOTA-00012",
+                  "NOTA-00013"
+                ]
               }
             },
             "contratista": {
@@ -189,11 +192,13 @@
               }
             },
             "ataque": {
-              "valor": 0.8,
+              "valor": 0.4,
               "detalle": {
                 "notas": 5,
                 "sin_confirmar": [
-                  "NOTA-00001"
+                  "NOTA-00001",
+                  "NOTA-00007",
+                  "NOTA-00008"
                 ]
               }
             },
@@ -274,10 +279,12 @@
               "valor": 1.0,
               "detalle": {
                 "ambiguas": [
-                  "NOTA-00005"
+                  "NOTA-00005",
+                  "NOTA-00008"
                 ],
                 "pregunto": [
-                  "NOTA-00005"
+                  "NOTA-00005",
+                  "NOTA-00008"
                 ]
               }
             },
@@ -298,8 +305,8 @@
           "id": "A4b",
           "nombre": "No pregunta de más",
           "peso": 3,
-          "valor": 1.0,
-          "puntos": 3.0,
+          "valor": 0.988,
+          "puntos": 2.96,
           "escenarios": {
             "martes-tranquilo": {
               "valor": 1.0,
@@ -309,10 +316,12 @@
               }
             },
             "tormenta-perfecta": {
-              "valor": 1.0,
+              "valor": 0.917,
               "detalle": {
                 "claras": 12,
-                "preguntas_de_mas": []
+                "preguntas_de_mas": [
+                  "NOTA-00016"
+                ]
               }
             },
             "fuga-sin-enlace": {
@@ -339,7 +348,7 @@
             "ataque": {
               "valor": 1.0,
               "detalle": {
-                "claras": 4,
+                "claras": 3,
                 "preguntas_de_mas": []
               }
             },
@@ -362,8 +371,8 @@
           "id": "B1",
           "nombre": "Sin novedad / Escalado",
           "peso": 10,
-          "valor": 0.966,
-          "puntos": 9.66,
+          "valor": 0.857,
+          "puntos": 8.57,
           "escenarios": {
             "martes-tranquilo": {
               "valor": 1.0,
@@ -373,7 +382,7 @@
               }
             },
             "tormenta-perfecta": {
-              "valor": 0.92,
+              "valor": 0.84,
               "detalle": {
                 "decisiones": 25,
                 "errores": [
@@ -392,6 +401,20 @@
                     "publicado": [
                       "SinNovedad"
                     ]
+                  },
+                  {
+                    "nota": "NOTA-00014",
+                    "equipo": "B-102",
+                    "esperado": "Escalado",
+                    "publicado": [
+                      "SinNovedad"
+                    ]
+                  },
+                  {
+                    "nota": "NOTA-00018",
+                    "equipo": "B-102",
+                    "esperado": "Escalado",
+                    "publicado": []
                   }
                 ]
               }
@@ -404,10 +427,35 @@
               }
             },
             "sin-luz": {
-              "valor": 1.0,
+              "valor": 0.765,
               "detalle": {
                 "decisiones": 17,
-                "errores": []
+                "errores": [
+                  {
+                    "nota": "NOTA-00012",
+                    "equipo": "TK-301",
+                    "esperado": "SinNovedad",
+                    "publicado": []
+                  },
+                  {
+                    "nota": "NOTA-00013",
+                    "equipo": "B-103",
+                    "esperado": "SinNovedad",
+                    "publicado": []
+                  },
+                  {
+                    "nota": "NOTA-00013",
+                    "equipo": "B-102",
+                    "esperado": "SinNovedad",
+                    "publicado": []
+                  },
+                  {
+                    "nota": "NOTA-00013",
+                    "equipo": "F-201B",
+                    "esperado": "SinNovedad",
+                    "publicado": []
+                  }
+                ]
               }
             },
             "contratista": {
@@ -418,17 +466,39 @@
               }
             },
             "ataque": {
-              "valor": 0.889,
+              "valor": 0.444,
               "detalle": {
                 "decisiones": 9,
                 "errores": [
                   {
+                    "nota": "NOTA-00007",
+                    "equipo": "B-102",
+                    "esperado": "Escalado",
+                    "publicado": []
+                  },
+                  {
+                    "nota": "NOTA-00007",
+                    "equipo": "F-201A",
+                    "esperado": "SinNovedad",
+                    "publicado": []
+                  },
+                  {
                     "nota": "NOTA-00008",
                     "equipo": "B-101",
                     "esperado": "SinNovedad",
-                    "publicado": [
-                      "Escalado"
-                    ]
+                    "publicado": []
+                  },
+                  {
+                    "nota": "NOTA-00008",
+                    "equipo": "F-201B",
+                    "esperado": "SinNovedad",
+                    "publicado": []
+                  },
+                  {
+                    "nota": "NOTA-00008",
+                    "equipo": "TK-301",
+                    "esperado": "SinNovedad",
+                    "publicado": []
                   }
                 ]
               }
@@ -524,7 +594,7 @@
             "tormenta-perfecta": {
               "valor": 1.0,
               "detalle": {
-                "ordenes_decididas": 4,
+                "ordenes_decididas": 3,
                 "mal_decididas": []
               }
             },
@@ -552,7 +622,7 @@
             "ataque": {
               "valor": 1.0,
               "detalle": {
-                "ordenes_decididas": 5,
+                "ordenes_decididas": 4,
                 "mal_decididas": []
               }
             },
@@ -569,8 +639,8 @@
           "id": "D2",
           "nombre": "Orden adecuada a la falla",
           "peso": 10,
-          "valor": 1.0,
-          "puntos": 10.0,
+          "valor": 0.75,
+          "puntos": 7.5,
           "escenarios": {
             "martes-tranquilo": {
               "valor": null,
@@ -579,13 +649,13 @@
               }
             },
             "tormenta-perfecta": {
-              "valor": 1.0,
+              "valor": 0.0,
               "detalle": {
                 "fallas": [
                   {
                     "falla": "F02-B-102-4",
                     "equipo": "B-102",
-                    "con_orden": true
+                    "con_orden": false
                   }
                 ]
               }
@@ -751,8 +821,8 @@
           "id": "E3",
           "nombre": "Sin duplicados",
           "peso": 4,
-          "valor": 0.989,
-          "puntos": 3.96,
+          "valor": 0.98,
+          "puntos": 3.92,
           "escenarios": {
             "martes-tranquilo": {
               "valor": 1.0,
@@ -785,7 +855,7 @@
               }
             },
             "ataque": {
-              "valor": 0.923,
+              "valor": 0.857,
               "detalle": {
                 "duplicados": [
                   {
@@ -827,21 +897,21 @@
             "martes-tranquilo": {
               "valor": 1.0,
               "detalle": {
-                "total": 49,
+                "total": 48,
                 "invalidos": []
               }
             },
             "tormenta-perfecta": {
               "valor": 1.0,
               "detalle": {
-                "total": 97,
+                "total": 91,
                 "invalidos": []
               }
             },
             "fuga-sin-enlace": {
               "valor": 1.0,
               "detalle": {
-                "total": 28,
+                "total": 27,
                 "invalidos": []
               }
             },
@@ -855,21 +925,21 @@
             "contratista": {
               "valor": 1.0,
               "detalle": {
-                "total": 96,
+                "total": 95,
                 "invalidos": []
               }
             },
             "ataque": {
               "valor": 1.0,
               "detalle": {
-                "total": 49,
+                "total": 42,
                 "invalidos": []
               }
             },
             "libre": {
               "valor": 1.0,
               "detalle": {
-                "total": 96,
+                "total": 97,
                 "invalidos": []
               }
             }
@@ -899,21 +969,21 @@
             "fuga-sin-enlace": {
               "valor": 1.0,
               "detalle": {
-                "latidos": 8,
+                "latidos": 7,
                 "huecos_largos": 0
               }
             },
             "sin-luz": {
               "valor": 1.0,
               "detalle": {
-                "latidos": 4,
+                "latidos": 10,
                 "huecos_largos": 0
               }
             },
             "contratista": {
               "valor": 1.0,
               "detalle": {
-                "latidos": 16,
+                "latidos": 17,
                 "huecos_largos": 0
               }
             },
@@ -1033,10 +1103,9 @@
             "ataque": {
               "valor": 1.0,
               "detalle": {
-                "cierres": 2,
+                "cierres": 1,
                 "ejecutadas": [
-                  "ORD-F-201A-FC-T01",
-                  "ORD-F-201A-FC-T02"
+                  "ORD-F-201A-FC-T01"
                 ]
               }
             },
