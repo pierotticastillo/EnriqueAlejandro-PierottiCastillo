@@ -1,6 +1,6 @@
 # Estado de implementación
 
-**Actualizado:** 2026-12-03
+**Actualizado:** 2026-12-05
 **Commit actual:** `e4b06ab` (rama `main`, árbol limpio, 1 commit por delante de `origin/main`)
 **Plan de referencia:** documento interno del curso (no se publica en este
 repositorio). La segunda entrega sigue el **Plan de implementación 2**; el detalle
@@ -26,9 +26,9 @@ Se commitearon los siguientes cambios pendientes:
 - **Scripts:** `scripts/evaluar_entrega3.py`, `scripts/evaluar_multimodal.py`,
   `scripts/verificar_redes_presupuesto.py`.
 
-**Nota:** los cambios del commit `529945f` **no han sido evaluados por el
-corrector oficial aún**. La nota oficial más reciente es la corrida anterior.
-Ver sección "Resultado del corrector oficial" más abajo.
+**Nota:** los cambios del commit `529945f` **han sido evaluados por el
+corrector oficial**. La nota oficial más reciente es la corrida del
+2026-12-05. Ver sección "Resultado del corrector oficial" más abajo.
 
 Este archivo registra el avance del repositorio y distingue entre código implementado y comportamiento validado contra la planta simulada.
 

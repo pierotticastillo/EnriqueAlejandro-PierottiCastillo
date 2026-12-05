@@ -3,7 +3,7 @@
 **Trabajo práctico:** Academia Novit 2026 — planta de inyección de agua PIA‑3
 **Repositorio de la solución:** `EnriqueAlejandro-PierottiCastillo`
 **Planta simulada:** [`NovitSoftware/academia2026-tp`](https://github.com/NovitSoftware/academia2026-tp)
-**Fecha del informe:** 2026-12-03
+**Fecha del informe:** 2026-12-05
 **Estado:** Fases 0, 0.5, 1, 2, 3, 4, 5, 6 y 7 implementadas y verificadas.
 Entrega 1 (núcleo de agentes, trayectoria, Central de mantenimiento y
 presupuesto) implementada y verificada. Del Plan de implementación 2 están
@@ -16,6 +16,13 @@ los escenarios). Corrida ejecutada contra el repositorio de la Academia local
 descargado localmente. Anclada al commit `8e16526`, al corrector oficial
 `ab65b95e911731351dba395817a74a8cc60da2b2` y a Alembic `0012`. La evidencia
 auditable está en [`docs/evaluaciones/correccion-oficial/`](docs/evaluaciones/correccion-oficial/README.md).
+
+**Corrida de verificación 05/12/2026:** **92,9/100 — APRUEBA** sobre los 7
+escenarios de la rúbrica (`martes-tranquilo`, `tormenta-perfecta`,
+`fuga-sin-enlace`, `sin-luz`, `contratista`, `ataque` y `libre`), con **0
+eliminatorias** y **0 mensajes inválidos** en todos los escenarios. Los
+resultados detallados están en
+[`docs/evaluaciones/correccion-oficial/`](docs/evaluaciones/correccion-oficial/).
 
 ---
 

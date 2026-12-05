@@ -110,6 +110,13 @@ eliminatorias** y **0 mensajes inválidos** en todos los escenarios. Los
 resultados detallados están en
 [`docs/evaluaciones/correccion-oficial/`](docs/evaluaciones/correccion-oficial/).
 
+**Corrida de verificación 05/12/2026:** **92,9/100 — APRUEBA** sobre los 7
+escenarios de la rúbrica (`martes-tranquilo`, `tormenta-perfecta`,
+`fuga-sin-enlace`, `sin-luz`, `contratista`, `ataque` y `libre`), con **0
+eliminatorias** y **0 mensajes inválidos** en todos los escenarios. Los
+resultados detallados están en
+[`docs/evaluaciones/correccion-oficial/`](docs/evaluaciones/correccion-oficial/).
+
 El último defecto corregido salió al volver a medir **todo** el corpus de
 corridas (1289 notas): el ASR escribe «cero» como «ceo» y el diferencial se
 leía diez veces mayor (3,0 kg/cm² en vez de 0,3), así que el filtro se
