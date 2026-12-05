@@ -579,6 +579,24 @@ TEST_DATABASE_URL=postgresql+psycopg://pia3:pia3@localhost:55432/pia3 pytest
 > `POSTGRES_PORT=55600` en el `.env` y el `DATABASE_URL` apuntando al mismo
 > puerto.
 
+### Nota: puerto MQTT del broker en la planta simulada (academia2026-tp)
+
+En `academia2026-tp/docker-compose.yml`, el servicio `broker` (eclipse-mosquitto) **no publica el puerto 1883 en el host**:
+
+```yaml
+services:
+  broker:
+    image: eclipse-mosquitto:2.0.20
+    volumes:
+      - ./planta/broker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    # Puerto 1883 no se puede bindear en Windows (permiso de socket). La comunicación
+    # interna entre contenedores usa broker:1883 por la red planta-lan.
+    networks: [planta-lan, control]
+    restart: unless-stopped
+```
+
+Esto es intencional: en Windows el puerto 1883 no se puede bindear por restricciones de permiso de socket. La comunicación entre contenedores usa `broker:1883` por la red interna `planta-lan`, por lo que el sistema PIA-3 no necesita publicar ese puerto en el host.
+
 Los tests cubren doble `evento_sistema.id`, doble `orden.id`, doble
 `idempotency_key.clave`, `alerta_seguridad.tipo` fuera de S1–S4,
 `certificacion.decision` inválida y `orden.estado` fuera del enum.
@@ -1177,6 +1195,170 @@ Las principales están documentadas en `.env.example`:
 | `RAG_PESO_LEXICO` | `0.8` | peso de BM25 en el ranking híbrido |
 | `RAG_HILOS` | `1` | hilos del embedder ONNX (no abrir un hilo por núcleo) |
 | `RAG_MEMORIA_DIAS` | `90` | retención de la conversación de tablet |
+
+---
+
+## Despliegue y evaluación paso a paso
+
+Esta sección es el instructivo rápido para levantar todo el entorno, ejecutar los tests y correr la corrección oficial de los 7 escenarios.
+
+### 1. Prerrequisitos
+
+| Herramienta | Versión mínima | Nota |
+|-------------|----------------|------|
+| Docker Engine | 24+ | |
+| Docker Compose | v2 | |
+| Ollama | 0.40+ | Debe correr en el host: `ollama serve` |
+| Modelo Ollama | `qwen2.5:3b-instruct` | `ollama pull qwen2.5:3b-instruct` |
+| Repositorio de la planta | `academia2026-tp` | Debe estar clonado al lado de este repo |
+
+### 2. Levantar la planta simulada (academia2026-tp)
+
+Desde el directorio de la planta simulada:
+
+```bash
+# Crear la red externa compartida (una sola vez)
+docker network create planta-lan
+
+# Levantar la planta (sim, broker, enlace, visor, https)
+cd /ruta/a/academia2026-tp
+docker compose up -d --build
+
+# Verificar que la API responde
+curl.exe -s http://localhost:8100/api/planta
+```
+
+La planta expone:
+- API REST: `http://localhost:8100`
+- MQTT: `localhost:1883` (desde la red `planta-lan`: `broker:1883`)
+- Red compartida: `planta-lan`
+
+### 3. Preparar este repositorio (solución PIA-3)
+
+Desde el directorio de este repositorio:
+
+```bash
+cd /ruta/a/EnriqueAlejandro-PierottiCastillo
+
+# Copiar el archivo de entorno y ajustar credenciales
+cp .env.example .env
+```
+
+Variables clave a revisar en `.env`:
+
+| Variable | Valor sugerido | Nota |
+|----------|----------------|------|
+| `POSTGRES_PORT` | `55432` (o `55600` si 55432 está reservado en Windows) | Puerto host de PostgreSQL |
+| `PLANTA_API_URL` | `http://sim:8100` | Usar `sim:8100` dentro de `planta-lan` |
+| `MQTT_HOST` | `broker` | Dentro de `planta-lan` |
+| `MQTT_PORT` | `1883` | Dentro de `planta-lan` |
+| `ENLACE_CHECK_URL` | `http://enlace:8081/estado` | Dentro de `planta-lan` |
+| `CENTRAL_PUERTO` | `8200` | Puerto de la Central de mantenimiento |
+| `LLM_ACTIVO` | `true` | Requiere Ollama con `qwen2.5:3b-instruct` |
+| `OLLAMA_URL` | `http://host.docker.internal:11434` | Ollama en el host |
+| `CENTRAL_CREDENCIALES` | JSON con tokens | Requerido; sin credenciales las APIs responden 401 |
+| `NVIDIA_API_KEY` | (vacío) | Solo si se usa visión; el sistema funciona sin ella |
+
+> ⚠️ No commitees el `.env`. Está en `.gitignore`.
+
+### 4. Levantar la solución PIA-3
+
+```bash
+docker compose up -d --build
+```
+
+Esto levanta:
+- `postgres` — PostgreSQL 16 + pgvector (puerto 55432 en el host)
+- `migraciones` — aplica Alembic `0012` antes de arrancar el sistema
+- `sistema` — latido, MQTT, ASR, extracción, análisis, órdenes
+- `mcp` — servidor MCP con 8 tools de solo lectura
+
+Verificar salud:
+```bash
+docker ps -a --filter "name=pia3-"
+curl.exe -s http://localhost:8100/api/planta   # planta debe responder
+curl.exe -s http://localhost:11434/api/tags    # Ollama debe listar qwen2.5:3b-instruct
+```
+
+### 5. Ejecutar tests
+
+```bash
+# Tests con base de datos (PostgreSQL en localhost:55432)
+TEST_DATABASE_URL=postgresql+psycopg://pia3:cambiar_en_local@localhost:55432/pia3 pytest
+
+# Tests sin base (rápidos)
+pytest -m "not db"
+```
+
+Resultado esperado: **0 fallas** (algunas pruebas se omiten si no hay base de datos).
+
+### 6. Ejecutar la corrección oficial (7 escenarios)
+
+Desde el repositorio de la planta simulada (`academia2026-tp`):
+
+```bash
+# Ejecutar los 7 escenarios del corrector oficial
+python correccion/corregir.py ^
+  --repo "C:\ruta\a\EnriqueAlejandro-PierottiCastillo" ^
+  --escenarios martes-tranquilo tormenta-perfecta fuga-sin-enlace sin-luz contratista ataque libre ^
+  --salida "docs/evaluaciones/correccion-oficial/"
+```
+
+En PowerShell, usar `^` para continuar línea o escribir todo en una sola línea.
+
+El corrector:
+1. Verifica que la planta esté arriba.
+2. Construye la imagen Docker de la solución PIA-3.
+3. Para cada escenario: baja contenedores PIA-3 previos, levanta, ejecuta el escenario con su reloj simulado, espera el periodo de gracia (60 s), captura logs y métricas, y baja los contenedores antes del siguiente.
+4. Al final, genera `resultado.json` e `informe.md` con la nota total.
+
+### 7. Monitorear la corrida en tiempo real
+
+Mientras el corrector corre, escribir el avance en:
+
+```powershell
+Get-Content "docs/evaluaciones/correccion-oficial-ejecucion/ejecucion.log" -Wait
+```
+
+Salir con `Ctrl+C`: eso solo cierra la vista del log, **no detiene la corrida**.
+
+Para ver el log de un escenario específico:
+
+```powershell
+Get-Content "docs/evaluaciones/correccion-oficial/ataque.log" -Tail 50
+```
+
+### 8. En caso de corte: cómo retomar
+
+Cada escenario guarda su JSON independiente. Si la corrida se interrumpe, relanzar solo los escenarios que falten:
+
+```powershell
+python correccion\corregir.py `
+  --repo "C:\Users\pierotticastillo\Documents\GitHub\EnriqueAlejandro-PierottiCastillo" `
+  --escenarios <escenario1> <escenario2> ... `
+  --salida "docs\evaluaciones\correccion-oficial\"
+```
+
+Luego recalcular la nota sin volver a correr la planta:
+
+```powershell
+python correccion\puntuar.py "docs/evaluaciones/correccion-oficial/" --rubrica correccion/rubrica.yaml
+```
+
+### 9. Limpiar entorno al terminar
+
+```bash
+# Desde este repositorio
+docker compose down -v --remove-orphans
+
+# Desde la planta simulada
+cd /ruta/a/academia2026-tp
+docker compose down -v --remove-orphans
+```
+
+### 10. Presupuesto de entrega 3 (módulo 4.4)
+
+El documento [`docs/presupuesto_1000_notas_entrega3.md`](docs/presupuesto_1000_notas_entrega3.md) contiene el presupuesto detallado para 1.000 notas: datos reales de las 7 corridas del corrector oficial, estimación de costo por nota (USD 0,09–0,60 según escenario), presupuesto de tokens y estrategias de caching y reducción de contexto. Está referenciado desde la sección **Criterios E1 y E2 — Entrega 3** de este README.
 
 ## Estructura
 
