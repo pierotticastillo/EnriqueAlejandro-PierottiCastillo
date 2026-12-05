@@ -171,13 +171,15 @@ def _evaluar_caso(
             "TX-T02 válvulas gastadas, TX-T03 rodamiento dañado, TX-T04 bajo nivel de aceite, "
             "TX-T05 resbalamiento de correas, TX-T06 desalineación de acople, TX-T07 cavitación, "
             "TX-T08 lectura de instrumento inconsistente, TX-T09 pérdida con proyección, "
-            "TX-T10 sobretemperatura del motor, TX-T11 contaminación del aceite, TX-T12 sobrepresión."
+            "TX-T10 sobretemperatura del motor, TX-T11 contaminación del aceite, "
+            "TX-T12 sobrepresión."
         )
     elif tipo_equipo == "filtro":
         tipo_instruccion = (
             "\nCatálogo de fallas de filtro (FC-T##): FC-T01 cartuchos colmatados, "
             "FC-T02 cartucho roto o mal asentado, FC-T03 pérdida por junta de tapa, "
-            "FC-T04 lectura de presión diferencial inconsistente, FC-T05 presión diferencial alta por caudal alto, "
+            "FC-T04 lectura de presión diferencial inconsistente, "
+            "FC-T05 presión diferencial alta por caudal alto, "
             "FC-T06 aire en el recipiente."
         )
     prompt = (

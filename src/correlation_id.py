@@ -18,15 +18,14 @@ from __future__ import annotations
 
 import contextvars
 import logging
-from typing import Optional
 
 #: Contexto de ejecución que transporta el correlation_id de la solicitud actual.
-correlation_id_ctx: contextvars.ContextVar[Optional[str]] = contextvars.ContextVar(
+correlation_id_ctx: contextvars.ContextVar[str | None] = contextvars.ContextVar(
     "correlation_id", default=None
 )
 
 
-def set_correlation_id(valor: Optional[str]) -> contextvars.Token:
+def set_correlation_id(valor: str | None) -> contextvars.Token:
     """Establece el correlation_id para el contexto actual y devuelve un token
     para restaurar el valor anterior."""
     return correlation_id_ctx.set(valor)
@@ -37,7 +36,7 @@ def reset_correlation_id(token: contextvars.Token) -> None:
     correlation_id_ctx.reset(token)
 
 
-def get_correlation_id() -> Optional[str]:
+def get_correlation_id() -> str | None:
     """Devuelve el correlation_id del contexto actual, o ``None`` si no hay."""
     return correlation_id_ctx.get()
 

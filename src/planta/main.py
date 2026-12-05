@@ -17,11 +17,11 @@ from agente.nucleo import crear_agente
 from agente.trayectoria import RegistradorTrayectoria
 from analisis.catalogo import CatalogoManuales
 from analisis.estado import EstadoBombas
-from correlation_id import CorrelationIdFilter
 from analisis.llm import crear_modelo
 from analisis.servicio import RecuperadorDiferido, ServicioAnalisis
 from analisis.vision import crear_cliente_vision
 from config import Settings
+from correlation_id import CorrelationIdFilter
 from db.repositorio import Repositorio
 from db.session import crear_engine
 from deteccion.sensores import DetectorSensores
@@ -254,7 +254,9 @@ def main() -> None:
     # ningún logger rompa el formato si correlation_id falta.
     for handler in logging.getLogger().handlers:
         handler.setFormatter(
-            _SafeFormatter("%(asctime)s %(levelname)s %(name)s [cid=%(correlation_id)s] %(message)s")
+            _SafeFormatter(
+                "%(asctime)s %(levelname)s %(name)s [cid=%(correlation_id)s] %(message)s"
+            )
         )
     # Inyectar correlation_id en todos los logs para correlacionar trazas,
     # métricas y logs por un único ID (Semana 6: tres señales unidas por IDs

@@ -799,7 +799,9 @@ def main() -> int:
         "k": 5,
         "pass_at_5": round(calcular_pass_at_k(aprobados, total_casos, k=5), 4),
         "pass_5": round(calcular_pass_k(aprobados, total_casos, k=5), 4),
-        "intervalo_confianza_95": intervalo_confianza_binomial(aprobados, total_casos, confianza=0.95),
+        "intervalo_confianza_95": intervalo_confianza_binomial(
+            aprobados, total_casos, confianza=0.95
+        ),
     }
 
     salida.write_text(json.dumps(reporte, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -855,7 +857,9 @@ def calcular_pass_k(aprobados: int, total: int, k: int = 5) -> float:
     return p ** k
 
 
-def intervalo_confianza_binomial(aprobados: int, total: int, confianza: float = 0.95) -> dict[str, float]:
+def intervalo_confianza_binomial(
+    aprobados: int, total: int, confianza: float = 0.95
+) -> dict[str, float]:
     """Intervalo de confianza binomial (aproximación normal de Wilson).
 
     Devuelve diccionario con ``limite_inferior`` y ``limite_superior`` en [0, 1].

@@ -2818,7 +2818,8 @@ class Repositorio:
             reservas_resueltas = self._metrica_segura(
                 conexion,
                 "SELECT count(*) FROM registro_trayectoria "
-                "WHERE tipo = 'orden' AND (argumentos->>'estado') IN ('resuelto', 'completado', 'certificada', 'cerrada')",
+                "WHERE tipo = 'orden' AND (argumentos->>'estado') IN "
+                "('resuelto', 'completado', 'certificada', 'cerrada')",
             )
             if reservas_resueltas and reservas_resueltas > 0:
                 costo_por_reserva = float(costo_total or 0.0) / float(reservas_resueltas)
@@ -2834,7 +2835,8 @@ class Repositorio:
             derivaciones_humano = self._metrica_segura(
                 conexion,
                 "SELECT count(*) FROM registro_trayectoria "
-                "WHERE etapa = 'derivacion_humana' OR (argumentos->>'derivacion_humana')::boolean = true",
+                "WHERE etapa = 'derivacion_humana' "
+                "OR (argumentos->>'derivacion_humana')::boolean = true",
             )
             # Bloqueos de guardrail: etapa de guardrail o veredicto de bloqueo.
             bloqueos_guardrail = self._metrica_segura(

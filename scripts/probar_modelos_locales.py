@@ -8,7 +8,6 @@ from __future__ import annotations
 import json
 import time
 from urllib import request
-from urllib.error import URLError
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
 
@@ -31,7 +30,8 @@ PROMPT_TOOLS = (
     "Necesito consultar el historial de sensores del equipo B-101. "
     "Usa la herramienta adecuada para obtener los datos. "
     "Responde SOLO con JSON: {\"tool\": \"nombre_de_la_tool\", \"argumentos\": {}}. "
-    "Tools disponibles: busqueda_rag, historial_sensores, historial_ordenes, inventario, lista_materiales, catalogo_tareas, busqueda_manuales, equipos."
+    "Tools disponibles: busqueda_rag, historial_sensores, historial_ordenes, "
+    "inventario, lista_materiales, catalogo_tareas, busqueda_manuales, equipos."
 )
 
 

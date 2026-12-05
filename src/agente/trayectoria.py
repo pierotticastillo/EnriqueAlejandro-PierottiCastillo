@@ -27,7 +27,7 @@ from sqlalchemy import text
 from sqlalchemy.engine import Engine
 
 from agente.presupuesto import Presupuesto
-from privacidad import MARCADOR_REDACTADO, redactar_valor
+from privacidad import redactar_valor
 
 logger = logging.getLogger("agente.trayectoria")
 
