@@ -48,7 +48,7 @@ def base_temporal() -> Iterator[str]:
 
 def _config(monkeypatch, database_url: str) -> Config:
     monkeypatch.setenv("DATABASE_URL", database_url)
-    return Config(str(RAIZ / "alembic.ini"))
+    return Config(str(RAIZ / "migrations" / "alembic.ini"))
 
 
 def _version(database_url: str) -> str:
