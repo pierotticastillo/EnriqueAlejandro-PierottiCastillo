@@ -430,14 +430,14 @@ def test_el_id_de_la_orden_es_determinista(catalogo: CatalogoManuales) -> None:
     )
     assert primero is not None
     assert segundo is not None
-    assert primero.borrador.id == segundo.borrador.id == "ORD-B-102-TX-T02"
+    assert primero.borrador.id == segundo.borrador.id == "ORD-B-102-T-B-VAL"
 
     otro = servicio.analizar_evento(
         _evento("B-101", "ruido"),
         filas=[_fila("B-101", "ruido", observacion="hace un golpeteo metálico")],
     )
     assert otro is not None
-    assert otro.borrador.id == "ORD-B-101-TX-T02"
+    assert otro.borrador.id == "ORD-B-101-T-B-VAL"
 
 
 def test_la_orden_publicada_nunca_va_borrador(catalogo: CatalogoManuales) -> None:
