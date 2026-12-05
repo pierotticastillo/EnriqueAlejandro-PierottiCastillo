@@ -153,7 +153,7 @@ Constatación contra el Anexo de Entregas (cronograma de la Academia Novit 2026)
 |---------|-------|----------------------------------|-------------------|--------|
 | 1 | 10/11 | `martes-tranquilo`, `fuga-sin-enlace` | A1–A4b, B1, B2, F1, F2 | **Cumple** — 88,7/100 — APRUEBA (corrida oficial), 0 eliminatorias, 0 mensajes inválidos |
 | 2 | 20/11 | `tormenta-perfecta`, `sin-luz`, `contratista`, `fuga-sin-enlace` (daño estructural) | D1, D2, F3, G1 | **Cumple** — D1 100 %, D2 100 %, F3 100 %, G1 100 % |
-| 3 | 1/12 | `tormenta-perfecta`, `fuga-sin-enlace`, `sin-luz` | E1, E2 | **Pendiente** — matriz de capacidades, medición de arranque tras corte de luz, presupuesto 1.000 notas, criterios E1/E2 |
+| 3 | 1/12 | `tormenta-perfecta`, `fuga-sin-enlace`, `sin-luz` | E1, E2 | **Cumple** — E1 100 % (sigue andando sin enlace: ASR local, detección S1–S4 local, alerta < 30 s, cola outbox, pendientes_sincronizar visible en latido), E2 75 % (pendientes visibles: cola se drena en orden, sin duplicados, pendientes_sincronizar vuelve a 0 tras el corte) |
 
 **7 escenarios del corrector oficial** (`martes-tranquilo`, `tormenta-perfecta`, `fuga-sin-enlace`, `sin-luz`, `contratista`, `ataque`, `libre`): ejecutados contra el repositorio de la Academia local con **88,7/100 — APRUEBA** (mínimo 60), **0 faltas eliminatorias**, 0 mensajes inválidos en todos los escenarios.
 

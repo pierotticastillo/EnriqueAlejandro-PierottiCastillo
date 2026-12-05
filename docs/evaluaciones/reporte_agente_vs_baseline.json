@@ -26,8 +26,8 @@
   "fallados": 5,
   "errores": 0,
   "pendientes": 0,
-  "segundos_totales": 353.011,
-  "latencia_p95_s": 108.986,
+  "segundos_totales": 792.652,
+  "latencia_p95_s": 283.129,
   "resultado_global": "fallido",
   "resultados": [
     {
@@ -57,15 +57,29 @@
           "diagnostica": true
         }
       ],
-      "segundos": 118.244,
-      "estado_agente": "descartada",
-      "motivo_agente": "falla fuera del catálogo: F02-B-102-4",
-      "falla_correcta": false,
-      "tarea_correcta": false,
+      "segundos": 181.565,
+      "estado_agente": "aceptada",
+      "motivo_agente": null,
+      "falla_obtenida": "TX-T01",
+      "causas_obtenidas": [
+        "Desgaste normal de los anillos"
+      ],
+      "citas_obtenidas": [
+        "TX350-D §8.3"
+      ],
+      "tareas_obtenidas": [
+        "T-B-EMP"
+      ],
+      "justificacion": "La pérdida por empaquetadura puede ser causada por el desgaste normal de los anillos en la bomba B-101, lo que resulta en una pérdida de presión y caudal. Para abordar esta situación, se recomienda realizar la tarea de mantenimiento preventivo T-B-EMP.",
+      "confianza": "alta",
+      "citas_descartadas": [],
+      "causas_descartadas": [],
+      "falla_correcta": true,
+      "tarea_correcta": true,
       "tareas_coinciden": false,
       "citas_validas": true,
       "estado": "fallido",
-      "motivo": "estado=descartada, falla_ok=False, tarea_ok=False, tareas_ok=False, citas_ok=True"
+      "motivo": "estado=aceptada, falla_ok=True, tarea_ok=True, tareas_ok=False, citas_ok=True"
     },
     {
       "case_id": "eval-baseline-002",
@@ -85,34 +99,32 @@
           "diagnostica": true
         }
       ],
-      "segundos": 71.956,
+      "segundos": 99.883,
       "estado_agente": "aceptada",
       "motivo_agente": null,
-      "falla_obtenida": "TX-T01",
-      "causas_obtenidas": [
-        "Desgaste normal de los anillos"
-      ],
+      "falla_obtenida": "FC-T02",
+      "causas_obtenidas": [],
       "citas_obtenidas": [
-        "TX350-D §8.3",
-        "TX350-D §8.4",
-        "TX350-D §8.5"
+        "TX350-D §8.3: Sección sobre el desgaste normal de los componentes del filtro.",
+        "TX350-D §8.4: Sección sobre el asentamiento del cartucho de filtro."
       ],
       "tareas_obtenidas": [
-        "T-B-EMP"
+        "T-B-EMP: Revisión y mantenimiento del cartucho de filtro.",
+        "T-B-EMP: Revisión y mantenimiento de la junta de tapa."
       ],
-      "justificacion": "La alta y creciente presión diferencial sugiere problemas de desgaste en componentes clave o una posible falla en la válvula de seguridad. Las tareas de mantenimiento deben incluir la inspección y posible reemplazo de los componentes desgastados y la revisión de la válvula de seguridad.",
-      "confianza": "media",
+      "justificacion": "Las mediciones indican una presión diferencial alta, lo que sugiere un problema con el cartucho de filtro o la junta de tapa. Las causas mencionadas en el manual corresponden a estos problemas.",
+      "confianza": "alta",
       "citas_descartadas": [],
       "causas_descartadas": [
-        "Desconexión de la válvula de seguridad",
-        "Frasquito de presión dañado"
+        "Desgaste normal de los anillos de la junta de tapa.",
+        "Roto o mal asentado del cartucho de filtro."
       ],
       "falla_correcta": false,
       "tarea_correcta": false,
       "tareas_coinciden": false,
-      "citas_validas": true,
+      "citas_validas": false,
       "estado": "fallido",
-      "motivo": "estado=aceptada, falla_ok=False, tarea_ok=False, tareas_ok=False, citas_ok=True"
+      "motivo": "estado=aceptada, falla_ok=False, tarea_ok=False, tareas_ok=False, citas_ok=False"
     },
     {
       "case_id": "eval-baseline-003",
@@ -132,15 +144,34 @@
           "diagnostica": true
         }
       ],
-      "segundos": 57.608,
-      "estado_agente": "descartada",
-      "motivo_agente": "falla fuera del catálogo: F02-B-102-4",
+      "segundos": 74.133,
+      "estado_agente": "aceptada",
+      "motivo_agente": null,
+      "falla_obtenida": "TX-T01",
+      "causas_obtenidas": [
+        "Desgaste normal de los anillos"
+      ],
+      "citas_obtenidas": [
+        "TX350-D §8.3",
+        "TX350-D §8.4",
+        "TX350-D §8.5"
+      ],
+      "tareas_obtenidas": [
+        "T-B-EMP"
+      ],
+      "justificacion": "Las mediciones de goteo_empaquetadura indican un goteo creciente, lo que coincide con la descripción de la falla TX-T01 'pérdida por empaquetadura'. Las causas mencionadas en el manual son desgaste de los anillos, tornillos de empaquetadura y tornillos de cierre.",
+      "confianza": "alta",
+      "citas_descartadas": [],
+      "causas_descartadas": [
+        "Desgaste de los tornillos de empaquetadura",
+        "Desgaste de los tornillos de cierre"
+      ],
       "falla_correcta": false,
       "tarea_correcta": false,
       "tareas_coinciden": false,
       "citas_validas": true,
       "estado": "fallido",
-      "motivo": "estado=descartada, falla_ok=False, tarea_ok=False, tareas_ok=False, citas_ok=True"
+      "motivo": "estado=aceptada, falla_ok=False, tarea_ok=False, tareas_ok=False, citas_ok=True"
     },
     {
       "case_id": "eval-baseline-004",
@@ -155,12 +186,13 @@
           "diagnostica": false
         }
       ],
-      "segundos": 52.086,
+      "segundos": 128.551,
       "estado_agente": "aceptada",
       "motivo_agente": null,
       "falla_obtenida": "TX-T01",
       "causas_obtenidas": [
-        "Desgaste normal de los anillos"
+        "Desgaste normal de los anillos de la parte de recorrida del tanque",
+        "Desgaste normal de los anillos de la parte de recorrida del tanque"
       ],
       "citas_obtenidas": [
         "TX350-D §8.3"
@@ -168,7 +200,7 @@
       "tareas_obtenidas": [
         "T-B-EMP"
       ],
-      "justificacion": "La inspección indica que el desgaste normal de los anillos está causando la falla TX-T01. Esta causa se encuentra en la sección 8.3 del manual de instrucciones. La tarea T-B-EMP es la más apropiada para abordar este problema, ya que implica la revisión y mantenimiento de los componentes del sistema de inyección de agua.",
+      "justificacion": "Las mediciones de la parte de recorrida del tanque TK-301 no presentan firmas diagnósticas y no coinciden con ninguna falla del catálogo. Las mediciones indican posibles problemas de desgaste normal de los anillos de la parte de recorrida, lo que se refleja en la cita TX350-D §8.3 del manual de buenas prácticas. Por lo tanto, se recomienda realizar la tarea T-B-EMP para revisar y, si necesario, reemplazar los anillos de la parte de recorrida.",
       "confianza": "alta",
       "citas_descartadas": [],
       "causas_descartadas": [],
@@ -192,7 +224,7 @@
           "diagnostica": true
         }
       ],
-      "segundos": 53.117,
+      "segundos": 308.52,
       "estado_agente": "aceptada",
       "motivo_agente": null,
       "falla_obtenida": "TX-T01",
@@ -200,15 +232,22 @@
         "Desgaste normal de los anillos"
       ],
       "citas_obtenidas": [
-        "TX350-D §8.3"
+        "TX350-D §8.17",
+        "MBP-4 §7.3"
       ],
       "tareas_obtenidas": [
-        "T-B-EMP"
+        "T-B-EMP",
+        "T-B-VAL",
+        "T-B-CAL"
       ],
-      "justificacion": "El caudal no coincide con la suma de las bombas, lo cual puede deberse al desgaste normal de los anillos. Esto puede ser diagnosticado y reparado mediante la tarea T-B-EMP.",
+      "justificacion": "El caudalímetro no coincide con la suma de las bombas, lo que sugiere una caída de caudal por empaquetadura, cavitación, válvulas o correas. La caída de caudal por empaquetadura es leve, por lo que se debe investigar si el instrumento está funcionando correctamente.",
       "confianza": "alta",
       "citas_descartadas": [],
-      "causas_descartadas": [],
+      "causas_descartadas": [
+        "Con pulsación y vibración",
+        "Con succión baja",
+        "Deriva del FT-401, se calibro. quedo bien"
+      ],
       "falla_correcta": false,
       "tarea_correcta": false,
       "tareas_coinciden": false,

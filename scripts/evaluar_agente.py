@@ -145,7 +145,13 @@ def _evaluar_caso(
         return resultado
 
     # Armar el prompt para el agente a partir de la entrada compartida
-    prompt_partes: list[str] = []
+    equipo = caso.get("equipo", "?")
+    tipo_equipo = caso.get("tipo_equipo", "?")
+    prompt_partes: list[str] = [
+        f"Equipo: {equipo} ({tipo_equipo})",
+        "",
+        "Mediciones de la parte de recorrida:",
+    ]
     for fila in entrada:
         variable = fila.get("variable", "?")
         valor = fila.get("valor", "?")
@@ -157,9 +163,30 @@ def _evaluar_caso(
             f"- {variable}: {valor} {unidad} ({direccion}) — {desc}"
             + (" [diagnostica]" if diagnostica else "")
         )
+    # Instrucciones de diagnóstico para el agente
+    tipo_instruccion = ""
+    if tipo_equipo == "bomba":
+        tipo_instruccion = (
+            "\nCatálogo de fallas de bomba (TX-T##): TX-T01 pérdida por empaquetadura, "
+            "TX-T02 válvulas gastadas, TX-T03 rodamiento dañado, TX-T04 bajo nivel de aceite, "
+            "TX-T05 resbalamiento de correas, TX-T06 desalineación de acople, TX-T07 cavitación, "
+            "TX-T08 lectura de instrumento inconsistente, TX-T09 pérdida con proyección, "
+            "TX-T10 sobretemperatura del motor, TX-T11 contaminación del aceite, TX-T12 sobrepresión."
+        )
+    elif tipo_equipo == "filtro":
+        tipo_instruccion = (
+            "\nCatálogo de fallas de filtro (FC-T##): FC-T01 cartuchos colmatados, "
+            "FC-T02 cartucho roto o mal asentado, FC-T03 pérdida por junta de tapa, "
+            "FC-T04 lectura de presión diferencial inconsistente, FC-T05 presión diferencial alta por caudal alto, "
+            "FC-T06 aire en el recipiente."
+        )
     prompt = (
         "Analiza las siguientes mediciones de una parte de recorrida y propone "
-        "la falla del catálogo, causas probables, tareas y citas correspondientes:\n"
+        "la falla del catálogo, causas probables, tareas y citas correspondientes.\n"
+        + tipo_instruccion
+        + "\n\nIMPORTANTE: Si las mediciones no tienen firma diagnóstica (diagnostica=false) "
+        "o no coinciden con ninguna falla del catálogo, responde con falla=null y "
+        "tareas=[] (abstención). No inventes fallas.\n"
         + "\n".join(prompt_partes)
         + "\n\nResponde con una propuesta estructurada:\n"
         + "falla, causas, citas, tareas y justificación."
