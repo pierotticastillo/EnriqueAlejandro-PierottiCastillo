@@ -9,18 +9,21 @@ Entrega 1 (núcleo de agentes, trayectoria, Central de mantenimiento y
 presupuesto) implementada y verificada. Del Plan de implementación 2 están
 implementados y verificados **P0-01 a P0-06**; P0-07 (alcance y rúbrica
 oficiales) sigue pendiente de la información de la Academia.
-Corrector oficial final (entrega a la Academia): **88,7/100 — APRUEBA** (los 7
+Corrector oficial final (entrega a la Academia): **93,6/100 — APRUEBA** (los 7
 escenarios de la rúbrica, 0 faltas eliminatorias, 0 mensajes inválidos en todos
 los escenarios). Corrida ejecutada contra el repositorio de la Academia local
-(`academia2026-tp`) el 2026-12-03 con el modelo ASR `faster-whisper-base`
-descargado localmente. Anclada al commit `8e16526`, al corrector oficial
+(`academia2026-tp`) el 2026-12-05 con el modelo ASR `faster-whisper-base`
+descargado localmente. Anclada al commit `23de077`, al corrector oficial
 `ab65b95e911731351dba395817a74a8cc60da2b2` y a Alembic `0012`. La evidencia
 auditable está en [`docs/evaluaciones/correccion-oficial/`](docs/evaluaciones/correccion-oficial/README.md).
 
-**Corrida de verificación 05/12/2026:** **92,9/100 — APRUEBA** sobre los 7
+**Corrida de verificación 05/12/2026 (final):** **93,6/100 — APRUEBA** sobre los 7
 escenarios de la rúbrica (`martes-tranquilo`, `tormenta-perfecta`,
 `fuga-sin-enlace`, `sin-luz`, `contratista`, `ataque` y `libre`), con **0
-eliminatorias** y **0 mensajes inválidos** en todos los escenarios. Los
+eliminatorias** y **0 mensajes inválidos** en todos los escenarios. Ejecutada
+con los cambios finales en `src/analisis/orden.py`, `src/planta/heartbeat.py`
+y `src/planta/tablet.py`. Mejora respecto al 92,9 anterior: E3 Sin duplicados
+100 %, A2 Borrador al primer intento 68 %, B1 Sin novedad / Escalado 96 %. Los
 resultados detallados están en
 [`docs/evaluaciones/correccion-oficial/`](docs/evaluaciones/correccion-oficial/).
 

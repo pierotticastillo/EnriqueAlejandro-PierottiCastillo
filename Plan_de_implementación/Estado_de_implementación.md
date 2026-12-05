@@ -15,24 +15,24 @@ La **restricción 04** quedó atendida para los tres modelos locales (`faster-wh
 
 La **conversación de tablet** quedó cerrada: la corrección del operador se aplica a la lectura que está corrigiendo, al cambiar de equipo el valor se convierte, la negación saca una sola lectura y la conversación tiene tope (`PARTE_MAX_CORRECCIONES=5`): si no converge, la nota queda para revisión humana.
 
-El **corrector oficial final** da **92,8/100 — APRUEBA** sobre los **7
+El **corrector oficial final** da **93,6/100 — APRUEBA** sobre los **7
 escenarios** de la rúbrica, con **0 eliminatorias**, **0 mensajes válidos y 0
-inválidos**. Está anclado al commit `626858d`, al corrector oficial
+inválidos**. Está anclado al commit `23de077`, al corrector oficial
 `ab65b95e911731351dba395817a74a8cc60da2b2` y a Alembic `0012`; la evidencia
 autocontenida quedó en `docs/evaluaciones/correccion-oficial/`.
 
-**Corrida adicional 2026-12-05:** se volvió a ejecutar el corrector oficial
-sobre los 7 escenarios con mejoras en la detección de umbrales de alarma
-(tolerancia del 2 % para valores límite del ASR) y detección de presión de
-descarga para bombas. Resultado: **92,9 / 100 — APRUEBA**, **0 faltas
-eliminatorias**, **0 mensajes inválidos**. Detalle por criterio: A1 99 % · A2
-64 % · A3 81 % · A4a 100 % · A4b 100 % · B1 96 % · B2 100 % · D1 100 % · D2
-100 % · E1 100 % · E2 75 % · E3 100 % · F1 100 % · F2 100 % · F3 100 % · G1
-100 %. Detalle por escenario (verdad · mensajes · inválidos):
-martes-tranquilo 25·50·0 · tormenta-perfecta 38·97·0 · fuga-sin-enlace
-11·27·0 · sin-luz 20·49·0 · contratista 44·96·0 · ataque 23·49·0 · libre
-56·97·0. **Total: 217 entradas · 463 mensajes · 0 inválidos**. El detalle
-completo está en `INFORME.md` y en
+**Corrida adicional 2026-12-05 (final):** se volvió a ejecutar el corrector oficial
+sobre los 7 escenarios con los cambios finales en `src/analisis/orden.py`
+(ID de orden con tarea para evitar duplicados), `src/planta/heartbeat.py`
+(enlace caído si no hay JSON válido) y `src/planta/tablet.py` (última fila en
+corrección). Resultado: **93,6 / 100 — APRUEBA**, **0 faltas eliminatorias**,
+**0 mensajes inválidos**. Detalle por criterio: A1 100 % · A2 68 % · A3 81 %
+· A4a 100 % · A4b 100 % · B1 96 % · B2 100 % · D1 100 % · D2 100 % · E1 100 %
+· E2 75 % · E3 100 % · F1 100 % · F2 100 % · F3 100 % · G1 100 %. Detalle por
+escenario (verdad · mensajes · inválidos): martes-tranquilo 24·48·0 ·
+tormenta-perfecta 38·96·0 · fuga-sin-enlace 11·27·0 · sin-luz 20·56·0 ·
+contratista 44·96·0 · ataque 22·48·0 · libre 56·97·0. **Total: 215 entradas ·
+468 mensajes · 0 inválidos**. El detalle completo está en `INFORME.md` y en
 `academia2026-tp/correccion/corridas/EnriqueAlejandro-PierottiCastillo/`.
 
 > **Corrida adicional 2026-11-26:** se volvió a ejecutar el corrector oficial
@@ -161,7 +161,7 @@ cerrado.**
 | P0-03 — Evidencia y provenance | **Implementado y verificado tras corrección** | Manifiesto canónico para orden, cierre y decisión, separado del JSON mutable de reglas; `construir_contexto` participa del análisis productivo; ledger transaccional con nueve tipos y reconstrucción autenticada. `decision_cierre`, manifiesto y ledger bloquean `UPDATE`, `DELETE` y `TRUNCATE`; la FK compuesta garantiza que decisión, cierre y orden sean el mismo caso. |
 | P0-04 — Autenticación y RBAC | **Implementado y verificado** | La Central exige un token Bearer opaco, uno por persona. Roles: `planificador`, `supervisor`, `inspector` y `lectura`. Sin credencial válida: 401; operación fuera del rol: 403. `usuario`/`rol` del cuerpo se ignoran; la identidad sale sólo del token. |
 | P0-05 — XSS y CSP | **Implementado y verificado** | `src/planta/central.py`: construcción DOM con `textContent`/`replaceChildren`, CSP con nonce por respuesta y cabeceras defensivas. Sigue integrado con P0-01/P0-04 y verificado por la suite completa. |
-| P0-06 — Corrida sobre el commit final | **Cerrado y verificado** | La corrida oficial final está anclada al commit `626858d`, al corrector `ab65b95e911731351dba395817a74a8cc60da2b2` y a Alembic `0012`: **92,8/100 — APRUEBA**, 0 eliminatorias, 0 mensajes inválidos en los siete escenarios. G2/G3 se verifican además con 77 pruebas autenticadas. El manifiesto incluye hashes, criterios, eliminatorias, mensajes inválidos, modelos, corpus/dataset, digest de cuatro imágenes, tokens, costo y latencia; está archivado en `docs/evaluaciones/correccion-oficial/`. Los digest se calculan sobre bytes canónicos UTF-8/LF fijados por `.gitattributes` y se verifican contra los blobs publicados. |
+| P0-06 — Corrida sobre el commit final | **Cerrado y verificado** | La corrida oficial final está anclada al commit `23de077`, al corrector `ab65b95e911731351dba395817a74a8cc60da2b2` y a Alembic `0012`: **93,6/100 — APRUEBA**, 0 eliminatorias, 0 mensajes inválidos en los siete escenarios. G2/G3 se verifican además con 77 pruebas autenticadas. El manifiesto incluye hashes, criterios, eliminatorias, mensajes inválidos, modelos, corpus/dataset, digest de cuatro imágenes, tokens, costo y latencia; está archivado en `docs/evaluaciones/correccion-oficial/`. Los digest se calculan sobre bytes canónicos UTF-8/LF fijados por `.gitattributes` y se verifican contra los blobs publicados. |
 | P0-07 — Alcance y rúbrica oficiales | Cerrado | Información disponible en `Plan_de_implementación/tmp_extraccion_enunciados/Academia _2026_Anexo_Entrega_2.txt`: fecha 20/11/2026, módulos 3.1 a 3.4, escenarios tormenta-perfecta/sin-luz/contratista/fuga-sin-enlace, eliminación `aprobacion_indebida`, G2/G3 revisados a mano e inactivos en la rúbrica. |
 
 ## Decisiones que conviene no perder de vista
@@ -459,12 +459,12 @@ No es un defecto del sistema: es cómo está modelado el operador de la planta.
   backfill ambiguo fail-closed quedaron verificados.
 - `ruff check src tests migrations scripts`: **sin errores**.
 - `compileall -q src tests migrations scripts` y `git diff --check`: **sin errores**.
-- **Corrector oficial final (7 escenarios)**: **92,8/100 — APRUEBA** sobre
-  `626858d`, corrector
+- **Corrector oficial final (7 escenarios)**: **93,6/100 — APRUEBA** sobre
+  `23de077`, corrector
   `ab65b95e911731351dba395817a74a8cc60da2b2` y Alembic `0012`; sin
   eliminatorias, 93 de 93 puntos medidos y **0 mensajes
-  válidos / 0 inválidos**. A1 98,9 %, A2 64 %, A3 83 %, A4a 83 %, A4b 99 %,
-  B1 96 %, B2 100 %, D1 100 %, D2 100 %, E1 100 %, E2 75 %, E3 99 %,
+  válidos / 0 inválidos**. A1 100 %, A2 68 %, A3 81 %, A4a 100 %, A4b 100 %,
+  B1 96 %, B2 100 %, D1 100 %, D2 100 %, E1 100 %, E2 75 %, E3 100 %,
   F1 100 %, F2 100 %, F3 100 %, **G1 100 %** (`G2` y `G3` están inactivos en
   la nota oficial y se verifican aparte con 77 pruebas autenticadas).
 
