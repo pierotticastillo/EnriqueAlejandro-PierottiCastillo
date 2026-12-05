@@ -41,7 +41,7 @@ jobs:
         env:
           DATABASE_URL: postgresql+psycopg://pia3:pia3@localhost:5432/pia3
         run: |
-          alembic -c migrations/alembic.ini upgrade head
+          cd migrations && alembic upgrade head
 
       - name: Run tests
         env:
