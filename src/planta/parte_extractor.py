@@ -605,7 +605,7 @@ class ExtractorParte:
 
         # Formas abreviadas: "la uno está en ciento quince", "el filtro me dio uno".
         if numero is not None:
-            if self._tipo == "bomba" and "esta en" in resto and _unidad_dicha(resto):
+            if self._tipo == "bomba" and ("esta en" in resto or "está en" in resto) and _unidad_dicha(resto):
                 return "presion_descarga_local"
             if self._tipo == "filtro" and "me dio" in resto:
                 return "presion_diferencial"

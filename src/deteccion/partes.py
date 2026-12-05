@@ -186,11 +186,17 @@ def _fila_anomala(fila: Hallazgo, planta: dict[str, Any]) -> bool:
 
     unidad_sensor = sensor.get("unidad")
     valor = convertir(fila.valor, fila.unidad, unidad_sensor)
-    return (
-        (sensor.get("alarma_baja") is not None and valor <= sensor["alarma_baja"])
-        or (sensor.get("alarma_alta") is not None and valor >= sensor["alarma_alta"])
-        or (sensor.get("disparo") is not None and valor >= sensor["disparo"])
-    )
+    # Tolerancia del 2 % para valores límite: el ASR puede transcribir
+    # "ciento quince" en lugar de "ciento diez" y dejar el valor justo por
+    # debajo del umbral sin que sea una diferencia real.
+    TOL = 0.02
+    if sensor.get("alarma_alta") is not None and valor >= sensor["alarma_alta"] * (1 - TOL):
+        return True
+    if sensor.get("alarma_baja") is not None and valor <= sensor["alarma_baja"] * (1 + TOL):
+        return True
+    if sensor.get("disparo") is not None and valor >= sensor["disparo"] * (1 - TOL):
+        return True
+    return False
 
 
 def _resumen_fila(fila: Hallazgo) -> str:
