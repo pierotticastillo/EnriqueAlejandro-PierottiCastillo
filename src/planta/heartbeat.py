@@ -73,10 +73,16 @@ def comprobar_enlace(settings: Settings) -> bool:
     try:
         datos = respuesta.json()
     except ValueError:
-        return True
+        # Sin JSON válido, no se puede confirmar que el enlace esté arriba:
+        # se asume caído para que los avisos por radio queden en cola y
+        # pendientes_sincronizar se vea durante el corte (Entrega 3, E2).
+        return False
     if isinstance(datos, dict) and isinstance(datos.get("arriba"), bool):
         return bool(datos["arriba"])
-    return True
+    # El endpoint respondió pero sin el campo "arriba": no se puede afirmar
+    # que el enlace esté disponible, así que se asume caído y los avisos
+    # por radio quedan en cola hasta que se confirme lo contrario.
+    return False
 
 
 class Heartbeat:

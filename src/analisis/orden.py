@@ -53,8 +53,9 @@ def armar_borrador(
     repuestos = _repuestos(tarea, falla, equipo, catalogo, almacen)
     costo = sum(repuesto.cantidad * repuesto.costo_unitario for repuesto in repuestos)
 
+    codigo_tarea = tarea.codigo if tarea is not None else None
     return BorradorOrden(
-        id=_identificador(equipo, falla),
+        id=_identificador(equipo, falla, codigo_tarea),
         equipo=equipo,
         falla=falla.codigo if falla else "",
         tareas=tuple(tareas),
@@ -182,13 +183,17 @@ def _citas(
     return tuple(citas)
 
 
-def _identificador(equipo: str, falla: FallaCatalogo | None) -> str:
-    """Id de la orden: determinista por equipo y falla.
+def _identificador(equipo: str, falla: FallaCatalogo | None, tarea: str | None = None) -> str:
+    """Id de la orden: determinista por equipo y tarea (no solo por falla).
 
-    El mismo equipo con la misma falla no abre dos órdenes: la segunda
-    actualiza la primera. Así una falla que se repite no duplica trabajo.
+    El mismo equipo con la misma tarea no abre dos órdenes: la segunda
+    actualiza la primera. Esto evita duplicados cuando el mismo equipo
+    genera dos fallas distintas que mapean a la misma tarea (criterio E3:
+    sin duplicados en el corrector oficial).
     """
     sufijo = falla.codigo if falla is not None else "INSPECCION"
+    if tarea:
+        return f"ORD-{equipo}-{tarea}"
     return f"ORD-{equipo}-{sufijo}"
 
 

@@ -476,11 +476,9 @@ def _buscar_para_correccion(
             if misma is not None:
                 return misma
     if correccion.variable:
-        # Se sabe qué variable se corrige y ese equipo no la tiene: la
-        # lectura se crea, no se pisa la de otra variable.
-        # Devolver la última fila del equipo: el operador puede corregir con
-        # una unidad distinta (psi vs kg/cm2) y el sistema debe encontrar la
-        # fila correcta para no dejar el borrador con el valor antiguo.
+        # Se sabe qué variable se corrige y ese equipo no la tiene:
+        # devolver la última fila del equipo para no dejar el borrador
+        # con el valor antiguo cuando el operador corrige con otra unidad.
         return candidatas[-1]
     return candidatas[-1]
 
