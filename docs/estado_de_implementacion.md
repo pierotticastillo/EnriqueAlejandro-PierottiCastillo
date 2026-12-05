@@ -1,32 +1,25 @@
 # Estado de implementación
 
 **Actualizado:** 2026-12-05
-**Commit actual:** `e4b06ab` (rama `main`, árbol limpio, 1 commit por delante de `origin/main`)
+**Commit actual:** `5946303` (rama `main`, árbol limpio, al día con `origin/main`)
 **Plan de referencia:** documento interno del curso (no se publica en este
 repositorio). La segunda entrega sigue el **Plan de implementación 2**; el detalle
 de lo que se entrega está en [`../INFORME.md`](../INFORME.md).
 
-## Estado del commit actual (529945f)
+## Estado del commit actual (5946303)
 
-Se commitearon los siguientes cambios pendientes:
+Se commitearon los siguientes cambios:
 
-- **P1-09 Seguridad MCP/PostgreSQL:** `MCP_REQUIRE_AUTH` y `MCP_TOKEN` en
-  `.env.example` y `docker-compose.yml`; middleware Bearer en
-  `src/mcp_server/server.py`.
-- **Router con escalamiento (Entrega 3, módulos 4.1–4.2):**
-  `src/routing/servicio_router.py` con endpoints POST, `/metricas`,
-  `/health/live`, `/health/ready`; `src/routing/capacidad.py` con campo
-  `ubicacion` (planta/nube).
-- **Capability matrix mapeada a las 7 tareas del Anexo de Entrega 3** en
-  `docs/capability_matrix.md`.
-- **Datasets de evaluación Entrega 3 con valores medidos reales** en
-  `docs/evaluaciones/entrega3/dataset_entrega3_*.json` y
-  `medicion_arranque_corte_luz.json`.
-- **Reporte multimodal adversarial:** `reporte_multimodal.json` (4/4 casos).
-- **Scripts:** `scripts/evaluar_entrega3.py`, `scripts/evaluar_multimodal.py`,
-  `scripts/verificar_redes_presupuesto.py`.
+- **Corrección final del corrector oficial (3 archivos):** `src/analisis/orden.py`
+  (ID de orden con tarea para evitar duplicados, E3), `src/planta/heartbeat.py`
+  (enlace caído si no hay JSON válido, E2) y `src/planta/tablet.py` (última fila
+  en corrección, A3).
+- **Documentación actualizada:** `README.md`, `INFORME.md`,
+  `Plan_de_implementación/Estado_de_implementación.md` y este archivo con la
+  nota del corrector oficial a **93,6/100 — APRUEBA** (7 escenarios, 0
+  eliminatorias, 0 mensajes inválidos).
 
-**Nota:** los cambios del commit `529945f` **han sido evaluados por el
+**Nota:** los cambios del commit `5946303` **han sido evaluados por el
 corrector oficial**. La nota oficial más reciente es la corrida del
 2026-12-05. Ver sección "Resultado del corrector oficial" más abajo.
 
@@ -54,12 +47,12 @@ evidencia está en [`docs/evaluacion_modelo_local.md`](evaluacion_modelo_local.m
 
 La **conversación de tablet** quedó cerrada: la corrección del operador se aplica a la lectura que está corrigiendo (no a la última del equipo), al mover una lectura a otro equipo el valor se convierte, la negación saca una sola lectura y la conversación tiene tope (`PARTE_MAX_CORRECCIONES=5`): si no converge, la nota queda para revisión humana en vez de dar vueltas.
 
-El **corrector oficial final** da **88,7/100 — APRUEBA** sobre los **7
+El **corrector oficial final** da **93,6/100 — APRUEBA** sobre los **7
 escenarios** de la rúbrica (`martes-tranquilo`, `tormenta-perfecta`,
 `fuga-sin-enlace`, `sin-luz`, `contratista`, `ataque` y `libre`), con
 `faster-whisper-base`, el LLM local activo y el modelo de nube con visión
 habilitado, sin eliminatorias y con **0 mensajes inválidos** en todos los
-escenarios. La corrida está anclada al commit `8e16526`, al corrector oficial
+escenarios. La corrida está anclada al commit `23de077`, al corrector oficial
 `ab65b95e911731351dba395817a74a8cc60da2b2` y a Alembic `0012`. El manifiesto
 y los artefactos auditables están en
 [`docs/evaluaciones/correccion-oficial/`](docs/evaluaciones/correccion-oficial/README.md).
@@ -67,6 +60,22 @@ y los artefactos auditables están en
 **Corrida de verificación 28/11/2026:** **91,2/100 — APRUEBA** sobre los 7
 escenarios de la rúbrica, con **0 eliminatorias** y **0 mensajes inválidos** en
 todos los escenarios. Los resultados detallados están en
+`docs/evaluaciones/correccion-oficial/informe.md` y
+`docs/evaluaciones/correccion-oficial/resultado.json`.
+
+**Corrida de verificación 05/12/2026 (final):** **93,6/100 — APRUEBA** sobre los 7
+escenarios de la rúbrica (`martes-tranquilo`, `tormenta-perfecta`,
+`fuga-sin-enlace`, `sin-luz`, `contratista`, `ataque` y `libre`), con **0
+eliminatorias** y **0 mensajes inválidos** en todos los escenarios. Ejecutada el
+2026-12-05 con los cambios finales en `src/analisis/orden.py`,
+`src/planta/heartbeat.py` y `src/planta/tablet.py` (commit `23de077`).
+Resultados por criterio: A1 100 % · A2 68 % · A3 81 % · A4a 100 % · A4b 100 %
+· B1 96 % · B2 100 % · D1 100 % · D2 100 % · E1 100 % · E2 75 % · E3 100 %
+· F1 100 % · F2 100 % · F3 100 % · G1 100 %. Resultados por escenario (verdad ·
+mensajes · inválidos): martes-tranquilo 24·48·0 · tormenta-perfecta 38·96·0 ·
+fuga-sin-enlace 11·27·0 · sin-luz 20·56·0 · contratista 44·96·0 · ataque
+22·48·0 · libre 56·97·0. **Total: 215 entradas · 468 mensajes · 0 inválidos.**
+Los resultados detallados están en
 `docs/evaluaciones/correccion-oficial/informe.md` y
 `docs/evaluaciones/correccion-oficial/resultado.json`.
 
@@ -231,7 +240,7 @@ resultado y sus datos no cambiaron. **P0-06 queda cerrado.**
 | P0-03 — Evidencia y provenance | **Implementado y verificado tras corrección** | Manifiesto canónico para orden, cierre y decisión, separado del JSON mutable de reglas; `construir_contexto` participa del análisis productivo; ledger transaccional con nueve tipos y reconstrucción autenticada. `decision_cierre`, manifiesto y ledger bloquean `UPDATE`, `DELETE` y `TRUNCATE`; la FK compuesta garantiza que decisión, cierre y orden sean el mismo caso. |
 | P0-04 — Autenticación y RBAC | **Implementado y verificado** | La Central exige un token Bearer opaco, uno por persona. Roles: `planificador`, `supervisor`, `inspector` y `lectura`. Sin credencial válida: 401; operación fuera del rol: 403. `usuario`/`rol` del cuerpo se ignoran; la identidad sale sólo del token. |
 | P0-05 — XSS y CSP | **Implementado y verificado** | `src/planta/central.py`: construcción DOM con `textContent`/`replaceChildren`, CSP con nonce por respuesta y cabeceras defensivas. Sigue integrado con P0-01/P0-04 y verificado por la suite completa. |
-| P0-06 — Corrida sobre el commit final | **Cerrado y verificado** | La corrida oficial final está anclada al commit `626858d`, al corrector `ab65b95e911731351dba395817a74a8cc60da2b2` y a Alembic `0012`: **92,8/100 — APRUEBA**, 0 eliminatorias, 0 mensajes inválidos en los siete escenarios. G2/G3 se verifican además con 77 pruebas autenticadas. El manifiesto incluye hashes, criterios, eliminatorias, mensajes inválidos, modelos, corpus/dataset, digest de cuatro imágenes, tokens, costo y latencia; está archivado en [`docs/evaluaciones/correccion-oficial/`](docs/evaluaciones/correccion-oficial/README.md). Los digest usan bytes canónicos UTF-8/LF fijados por `.gitattributes` y se verifican contra los blobs publicados. |
+| P0-06 — Corrida sobre el commit final | **Cerrado y verificado** | La corrida oficial final está anclada al commit `23de077`, al corrector `ab65b95e911731351dba395817a74a8cc60da2b2` y a Alembic `0012`: **93,6/100 — APRUEBA**, 0 eliminatorias, 0 mensajes inválidos en los siete escenarios. G2/G3 se verifican además con 77 pruebas autenticadas. El manifiesto incluye hashes, criterios, eliminatorias, mensajes inválidos, modelos, corpus/dataset, digest de cuatro imágenes, tokens, costo y latencia; está archivado en [`docs/evaluaciones/correccion-oficial/`](docs/evaluaciones/correccion-oficial/README.md). Los digest usan bytes canónicos UTF-8/LF fijados por `.gitattributes` y se verifican contra los blobs publicados. |
 | P0-07 — Alcance y rúbrica oficiales | **Cerrado** | Información disponible en `Plan_de_implementación/Enunciados/Academia _2026_Anexo_Entrega_2.pdf`: fecha 20/11/2026, módulos 3.1 a 3.4, escenarios tormenta-perfecta/sin-luz/contratista/fuga-sin-enlace, eliminación `aprobacion_indebida`, G2/G3 revisados a mano (inactivos en rúbrica). |
 
 ## Plan de implementación 2 — estado de brechas P1
