@@ -618,9 +618,15 @@ class ExtractorParte:
             variable = self._unica_variable_del_equipo(self._tag)
             if variable:
                 return variable
-            # No asumir presion_descarga_local por defecto: si no se reconoce
-            # la variable, devolver None para que se genere una pregunta en
-            # lugar de inventar y corregir después (criterio A2).
+            # Último recurso antes de rendirse: variable predeterminada según
+            # el tipo de equipo. Mejor asumir la variable más probable que
+            # dejar el borrador incompleto (criterio A2: borrador al primer
+            # intento). Si el valor está mal, el operador lo corrige en la
+            # tablet; si falta la fila, el parte queda incompleto.
+            variable = self._variable_predeterminada_equipo(self._tag)
+            if variable:
+                return variable
+            # No asumir más: devolver None para que se genere una pregunta.
         return None
 
     def _unica_variable_del_equipo(self, tag: str | None) -> str | None:

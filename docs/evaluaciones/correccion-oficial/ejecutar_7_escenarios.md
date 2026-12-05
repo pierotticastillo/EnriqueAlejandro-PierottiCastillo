@@ -111,6 +111,22 @@ python correccion/corregir.py --repo "C:\ruta\a\EnriqueAlejandro-PierottiCastill
    - Baja contenedores PIA-3 para el siguiente escenario
 4. Genera un informe final con puntajes por criterio y escenario
 
+### Ver el progreso en vivo (Windows / PowerShell)
+
+Mientras el corrector corre, escribe el avance en:
+
+```bash
+docs/evaluaciones/correccion-oficial-ejecucion/ejecucion.log
+```
+
+Para verlo en tiempo real desde PowerShell (parado en este repo):
+
+```powershell
+Get-Content "docs/evaluaciones/correccion-oficial-ejecucion/ejecucion.log" -Wait
+```
+
+Salí con `Ctrl+C` cuando quieras: eso solo cierra la vista del log, **no detiene la corrida**.
+
 ---
 
 ## 5. Problemas conocidos y cómo evitarlos

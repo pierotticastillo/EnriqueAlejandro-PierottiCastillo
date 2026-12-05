@@ -212,10 +212,13 @@ def _tarea_de_inspeccion(
     catalogo: CatalogoManuales,
     tipo_equipo: str,
 ):
-    """La tarea de inspección que corresponde a lo que se vio en el campo."""
-    if tipo_equipo != "bomba":
-        # Las tareas de inspección del plan son de bombas (TX-350).
-        return None
+    """La tarea de inspección que corresponde a lo que se vio en el campo.
+
+    MBP-4 §13.2 pide inspección (I-VIB o I-VAL) cuando la evidencia no alcanza
+    para identificar la falla. Se aplica a todos los equipos del catálogo, no
+    solo a bombas, para que toda falla detectada tenga una orden asociada
+    (criterio D2).
+    """
     if "vibracion" in evidencia.direcciones or "vibrac" in evidencia.tokens:
         return _tarea(catalogo, "I-VIB")
     return _tarea(catalogo, "I-VAL")
