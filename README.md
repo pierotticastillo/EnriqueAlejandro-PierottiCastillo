@@ -285,19 +285,19 @@ El corrector oficial (`corregir.py`) maneja por sí mismo el ciclo de vida de lo
 | `fuga-sin-enlace` | Sí — Implementado (Fase 6: ASR local, detección S1–S4 local, alerta < 30 s, cola outbox) | Sí — Implementado (cola se drena en orden, sin duplicados, pendientes_sincronizar visible en latido) | 111.5 s promedio (mín 111.14 s, máx 111.99 s, 3 iteraciones) | USD 0.09–0.18 (escenario realista, 30% con foto) |
 | `sin-luz` | Sí — Implementado (Fase 6: ASR local, detección S1–S4 local, alerta < 30 s, cola outbox) | Sí — Implementado (cola se drena en orden, sin duplicados, pendientes_sincronizar visible en latido) | 111.5 s promedio (mín 111.14 s, máx 111.99 s, 3 iteraciones) | USD 0.09–0.18 (escenario realista, 30% con foto) |
 
-**Presupuesto detallado:** [`docs/evaluaciones/entrega3/presupuesto_1000_notas_entrega3.md`](docs/evaluaciones/entrega3/presupuesto_1000_notas_entrega3.md) — incluye datos reales de las 7 corridas del corrector oficial, estimación de costo por nota (USD 0,09–0,60 según escenario), presupuesto de tokens y estrategias de caching y reducción de contexto.
+**Presupuesto detallado:** [`docs/presupuesto_1000_notas_entrega3.md`](docs/presupuesto_1000_notas_entrega3.md) — incluye datos reales de las 7 corridas del corrector oficial, estimación de costo por nota (USD 0,09–0,60 según escenario), presupuesto de tokens y estrategias de caching y reducción de contexto.
 
 ### Archivos de evaluación (Entrega 3)
 
 | Tarea | Dataset | Modelo | Métricas |
 |---|---|---|---|
-| Transcripción | `docs/evaluaciones/entrega3/dataset_entrega3_transcripcion.json` | `faster-whisper-base` | acierto, latencia, costo, memoria |
-| Extracción del parte | `docs/evaluaciones/entrega3/dataset_entrega3_extraccion_parte.json` | `Qwen2.5-0.5B-Instruct` | acierto, latencia, costo, memoria |
-| Interpretación de respuestas | `docs/evaluaciones/entrega3/dataset_entrega3_interpretacion_respuestas.json` | `Qwen2.5-3B-Instruct` | acierto, latencia, costo, memoria |
-| Alerta de seguridad | `docs/evaluaciones/entrega3/dataset_entrega3_alerta.json` | Determinista (sin LLM) | acierto, latencia, costo, memoria |
-| Análisis de anomalía | `docs/evaluaciones/entrega3/dataset_entrega3_analisis.json` | `Qwen2.5-3B-Instruct` + RAG | acierto, latencia, costo, memoria |
-| Visión | `docs/evaluaciones/entrega3/dataset_entrega3_vision.json` | `nemotron-3-nano-omni-30b-a3b` | acierto, latencia, costo, memoria |
-| Cierre y certificación | `docs/evaluaciones/entrega3/dataset_entrega3_cierre.json` | Determinista + humano | acierto, latencia, costo, memoria |
+| Transcripción | `docs/evaluaciones/dataset_entrega3_transcripcion.json` | `faster-whisper-base` | acierto, latencia, costo, memoria |
+| Extracción del parte | `docs/evaluaciones/dataset_entrega3_extraccion_parte.json` | `Qwen2.5-0.5B-Instruct` | acierto, latencia, costo, memoria |
+| Interpretación de respuestas | `docs/evaluaciones/dataset_entrega3_interpretacion_respuestas.json` | `Qwen2.5-3B-Instruct` | acierto, latencia, costo, memoria |
+| Alerta de seguridad | `docs/evaluaciones/dataset_entrega3_alerta.json` | Determinista (sin LLM) | acierto, latencia, costo, memoria |
+| Análisis de anomalía | `docs/evaluaciones/dataset_entrega3_analisis.json` | `Qwen2.5-3B-Instruct` + RAG | acierto, latencia, costo, memoria |
+| Visión | `docs/evaluaciones/dataset_entrega3_vision.json` | `nemotron-3-nano-omni-30b-a3b` | acierto, latencia, costo, memoria |
+| Cierre y certificación | `docs/evaluaciones/dataset_entrega3_cierre.json` | Determinista + humano | acierto, latencia, costo, memoria |
 
 ---
 

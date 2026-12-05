@@ -53,13 +53,13 @@
 
 | Tarea del anexo | Modelo asignado (lista cerrada) | Dataset de evaluación | Acierto medido | Latencia media | Memoria pico | Costo total | Estado |
 |---|---|---|---|---|---|---|---|
-| Transcripción | `faster-whisper-base` | `docs/evaluaciones/entrega3/dataset_entrega3_transcripcion.json` | 0.00 | 0.0 s | 0 MB | USD 0.00 | Medido (faster-whisper no instalado en este entorno) |
-| Extracción del parte | `Qwen2.5-0.5B-Instruct` (económico) | `docs/evaluaciones/entrega3/dataset_entrega3_extraccion_parte.json` | 0.00 | 3.95 s | 400 MB | USD 0.00 | Medido (Ollama respondió pero sin JSON válido) |
-| Interpretación de respuestas | `Qwen2.5-3B-Instruct` (generalista) | `docs/evaluaciones/entrega3/dataset_entrega3_interpretacion_respuestas.json` | 0.70 | 6.79 s | 2100 MB | USD 0.00 | Medido (Ollama local) |
-| Alerta de seguridad (S1–S4) | Determinista (sin LLM) | `docs/evaluaciones/entrega3/dataset_entrega3_alerta.json` | 1.00 | 0.5 s | 50 MB | USD 0.00 | Implementado y verificado (B2 100 %) |
-| Análisis de anomalía | `Qwen2.5-3B-Instruct` + RAG | `docs/evaluaciones/entrega3/dataset_entrega3_analisis.json` | 0.60 | 6.47 s | 2100 MB | USD 0.00 | Medido (Ollama local) |
-| Visión | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` | `docs/evaluaciones/entrega3/dataset_entrega3_vision.json` | 0.50 | 0.0 s | 0 MB | USD 0.00 | Fail-safe (sin NVIDIA API key en este entorno) |
-| Cierre y certificación | Determinista + decisión humana | `docs/evaluaciones/entrega3/dataset_entrega3_cierre.json` | 1.00 | 1.0 s | 100 MB | USD 0.00 | Implementado y verificado (G1 100 %) |
+| Transcripción | `faster-whisper-base` | `docs/evaluaciones/dataset_entrega3_transcripcion.json` | 0.00 | 0.0 s | 0 MB | USD 0.00 | Medido (faster-whisper no instalado en este entorno) |
+| Extracción del parte | `Qwen2.5-0.5B-Instruct` (económico) | `docs/evaluaciones/dataset_entrega3_extraccion_parte.json` | 0.00 | 3.95 s | 400 MB | USD 0.00 | Medido (Ollama respondió pero sin JSON válido) |
+| Interpretación de respuestas | `Qwen2.5-3B-Instruct` (generalista) | `docs/evaluaciones/dataset_entrega3_interpretacion_respuestas.json` | 0.70 | 6.79 s | 2100 MB | USD 0.00 | Medido (Ollama local) |
+| Alerta de seguridad (S1–S4) | Determinista (sin LLM) | `docs/evaluaciones/dataset_entrega3_alerta.json` | 1.00 | 0.5 s | 50 MB | USD 0.00 | Implementado y verificado (B2 100 %) |
+| Análisis de anomalía | `Qwen2.5-3B-Instruct` + RAG | `docs/evaluaciones/dataset_entrega3_analisis.json` | 0.60 | 6.47 s | 2100 MB | USD 0.00 | Medido (Ollama local) |
+| Visión | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` | `docs/evaluaciones/dataset_entrega3_vision.json` | 0.50 | 0.0 s | 0 MB | USD 0.00 | Fail-safe (sin NVIDIA API key en este entorno) |
+| Cierre y certificación | Determinista + decisión humana | `docs/evaluaciones/dataset_entrega3_cierre.json` | 1.00 | 1.0 s | 100 MB | USD 0.00 | Implementado y verificado (G1 100 %) |
 
 > La matriz de capacidades publicada arriba cubre las 8 dimensiones del curso (tool calling, structured output, reasoning, visión, audio, contexto, velocidad, costo). Este mapeo la vincula explícitamente con las 7 tareas que pide el Anexo de Entrega 3. Los valores de acierto, latencia, memoria y costo se obtienen ejecutando `python scripts/evaluar_entrega3.py` contra los modelos reales de la lista cerrada.
 

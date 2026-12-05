@@ -26,7 +26,7 @@ Este directorio agrupa toda la documentación del proyecto PIA-3 (Sistema agént
 | Carpeta | Commit solución | Corrector | Alembic | Resultado |
 |---------|----------------|-----------|---------|-----------|
 | `docs/evaluaciones/correccion-oficial/` | `23de077` (actual) | `ab65b95` | `0012` | **93,6 / 100 — APRUEBA** |
-| `docs/evaluaciones/correccion-oficial-plan3/` | `626858d` | `ab65b95` | `0012` | 92,8 / 100 — APRUEBA |
+
 
 **Cómo ejecutar los 7 escenarios:**
 
@@ -46,10 +46,10 @@ python correccion/corregir.py ^
 
 | Archivo | Contenido | Ruta |
 |---------|-----------|------|
-| Presupuesto 1.000 notas | Costo estimado, tokens, visión NVIDIA, reducción de contexto | `docs/evaluaciones/entrega3/presupuesto_1000_notas_entrega3.md` |
-| Índice de datasets | 7 datasets de evaluación por tarea | `docs/evaluaciones/entrega3/datasets_entrega3_indice.md` |
-| Caching y reducción de contexto | Estrategias de ahorro de tokens | `docs/evaluaciones/entrega3/caching_reduccion_contexto_entrega3.md` |
-| Medición arranque tras corte de luz | Tiempo de arranque medido | `docs/evaluaciones/entrega3/medicion_arranque_corte_luz.json` |
+| Presupuesto 1.000 notas | Costo estimado, tokens, visión NVIDIA, reducción de contexto | `docs/presupuesto_1000_notas_entrega3.md` |
+| Índice de datasets | 7 datasets de evaluación por tarea | `docs/evaluaciones/datasets_entrega3_indice.md` |
+| Caching y reducción de contexto | Estrategias de ahorro de tokens | `docs/evaluaciones/caching_reduccion_contexto_entrega3.md` |
+| Medición arranque tras corte de luz | Tiempo de arranque medido | `docs/evaluaciones/medicion_arranque_corte_luz.json` |
 
 ---
 

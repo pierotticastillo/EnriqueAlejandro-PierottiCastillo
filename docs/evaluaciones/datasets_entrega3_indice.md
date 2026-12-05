@@ -1,6 +1,6 @@
 # Índice maestro de datasets — Entrega 3
 
-Índice de los 7 datasets de evaluación de la Entrega 3 (módulos 4.1 a 4.4), ubicados en `docs/evaluaciones/entrega3/`.
+Índice de los 7 datasets de evaluación de la Entrega 3 (módulos 4.1 a 4.4), ubicados en `docs/evaluaciones/`.
 
 | # | Tarea | Archivo | Modelo | Métricas | Estado |
 |---|-------|---------|--------|----------|--------|
@@ -25,4 +25,4 @@
 Estos datasets son referenciados desde:
 - `README.md` — sección "Criterios E1 y E2 — Entrega 3 (módulos 4.1 a 4.4)", tabla de mediciones.
 - `docs/capability_matrix.md` — matriz de capacidades por tarea.
-- `docs/evaluaciones/entrega3/presupuesto_1000_notas_entrega3.md` — sección 10, archivos relacionados.
+- `docs/presupuesto_1000_notas_entrega3.md` — sección 10, archivos relacionados.

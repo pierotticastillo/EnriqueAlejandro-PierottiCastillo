@@ -175,10 +175,10 @@ with engine.connect() as c:
 
 | Archivo | Descripción | Ruta |
 |---------|-------------|------|
-| Datasets de Entrega 3 | 7 datasets de evaluación por tarea | `docs/evaluaciones/entrega3/dataset_entrega3_*.json` |
-| Índice maestro de datasets | Índice de los 7 datasets de Entrega 3 | `docs/evaluaciones/entrega3/datasets_entrega3_indice.md` |
-| Estrategias de caching y contexto | Reducción de costo | `docs/evaluaciones/entrega3/caching_reduccion_contexto_entrega3.md` |
-| Medición de arranque tras corte de luz | Tiempo de arranque (120.34 s promedio) | `docs/evaluaciones/entrega3/medicion_arranque_corte_luz.json` |
+| Datasets de Entrega 3 | 7 datasets de evaluación por tarea | `docs/evaluaciones/dataset_entrega3_*.json` |
+| Índice maestro de datasets | Índice de los 7 datasets de Entrega 3 | `docs/evaluaciones/datasets_entrega3_indice.md` |
+| Estrategias de caching y contexto | Reducción de costo | `docs/evaluaciones/caching_reduccion_contexto_entrega3.md` |
+| Medición de arranque tras corte de luz | Tiempo de arranque (120.34 s promedio) | `docs/evaluaciones/medicion_arranque_corte_luz.json` |
 | Script de medición de arranque | Medición de tiempo de arranque | `scripts/medir_arranque_corte_luz.py` |
 | README del repositorio | Costo medido de llamada de visión | `README.md` §9.8 |
 | Informe técnico | Estado general y costos | `INFORME.md` |

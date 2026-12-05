@@ -752,11 +752,11 @@ El Anexo de Entrega 3 pide: matriz de capacidades con dataset de evaluación por
 
 | Punto del anexo | Estado | Evidencia |
 |---|---|---|
-| Matriz de capacidades por tarea | Documentado (datos estimados) | `docs/evaluaciones/entrega3/dataset_entrega3_*.json` (7 datasets), `Plan_de_implementación/datasets_entrega3_indice.md` |
+| Matriz de capacidades por tarea | Documentado (datos estimados) | `docs/evaluaciones/dataset_entrega3_*.json` (7 datasets) |
 | Router con escalamiento | Implementado | `src/routing/` (ítem 3.1 Plan 3), README §Qué corre en planta y qué en nube |
-| Ejecución local (4.3) | Medido | `docs/evaluaciones/entrega3/medicion_arranque_corte_luz.json` (promedio 120.34 s, 3 iteraciones) |
+| Ejecución local (4.3) | Medido | `docs/evaluaciones/medicion_arranque_corte_luz.json` (promedio 120.34 s, 3 iteraciones) |
 | Operación sin enlace | Implementado | `outbox_cola`, `pendientes_sincronizar`, `enlace_ok` en latido; aviso por radio en cola si enlace caído |
-| Costos (4.4) | Metodología definida | `docs/evaluaciones/entrega3/presupuesto_1000_notas_entrega3.md` (datos reales de 7 corridas del corrector oficial) |
+| Costos (4.4) | Metodología definida | `docs/presupuesto_1000_notas_entrega3.md` (datos reales de 7 corridas del corrector oficial) |
 | Registro de cada decisión | Implementado | `registro_trayectoria` (migración 0007) |
 | Criterios E1 y E2 | Documentado y probado | README §Criterios E1 y E2; 3 escenarios ejecutados (tormenta-perfecta 89.0, fuga-sin-enlace 86.5, sin-luz 98.5) |
 
@@ -1094,7 +1094,7 @@ Estos son los únicos puntos donde los md del proyecto no cubren aún lo que pid
 
 **Entrega 3 — mediciones oficiales faltantes:**
 - Tiempo de arranque tras corte de luz (`scripts/medir_arranque_corte_luz.py` pendiente).
-- Costo por nota y por orden, presupuesto para 1.000 notas (`docs/evaluaciones/entrega3/presupuesto_1000_notas_entrega3.md` sin valores finales).
+- Costo por nota y por orden, presupuesto para 1.000 notas (`docs/presupuesto_1000_notas_entrega3.md` sin valores finales).
 - Tabla de mediciones en README para los 3 escenarios (`tormenta-perfecta`, `fuga-sin-enlace`, `sin-luz`) muestra "Pendiente de medición oficial".
 - Criterios E1/E2 sin valores medidos oficiales.
 
