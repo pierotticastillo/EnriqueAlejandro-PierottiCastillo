@@ -23,7 +23,7 @@ Ambas carpetas contienen corridas oficiales con los mismos 7 escenarios (`martes
 
 | Carpeta | Commit solución | Corrector | Alembic | Resultado |
 |---------|-----------------|-----------|---------|-----------|
-| `correccion-oficial/` | `4eb00f5` | `ab65b95` | `0011` | 92,6/100 — APRUEBA (entorno de producción) |
+| `correccion-oficial/` | `23de077` | `ab65b95` | `0012` | **93,6/100 — APRUEBA** (corrida final, 05/12/2026) |
 | `correccion-oficial-plan3/` | `626858d` | `ab65b95` | `0012` | 92,8/100 — APRUEBA (corrida local reproducible) |
 
 Para volver a correr los 7 escenarios del corrector oficial, usar:
