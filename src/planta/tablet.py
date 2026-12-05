@@ -477,9 +477,12 @@ def _buscar_para_correccion(
                 return misma
     if correccion.variable:
         # Se sabe qué variable se corrige y ese equipo no la tiene:
-        # devolver la última fila del equipo para no dejar el borrador
-        # con el valor antiguo cuando el operador corrige con otra unidad.
-        return candidatas[-1]
+        # no hay una fila existente para esta variable, así que no se
+        # puede corregir sobre una lectura de otra variable. Devolver
+        # None para que el llamador cree una fila nueva (por ejemplo,
+        # cuando el operador introduce un goteo que aún no estaba en el
+        # borrador).
+        return None
     return candidatas[-1]
 
 
