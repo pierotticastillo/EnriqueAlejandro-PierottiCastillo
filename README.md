@@ -1883,6 +1883,9 @@ activo y el modelo de nube con visión habilitado.
 | libre | 56 | 97 | 0 |
 | **Total** | **215** | **468** | **0** |
 
-El detalle completo (JSON por escenario, logs, resultado y informe) está en
-`docs/evaluaciones/correccion-oficial/`. La sección §15 de
-`INFORME.md` tiene el desglose por criterio y escenario.
+El detalle completo (JSON por escenario, logs, resultado e informe) está en
+[`docs/evaluaciones/correccion-oficial/`](docs/evaluaciones/correccion-oficial/).
+El desglose por criterio y escenario está en
+[`docs/evaluaciones/correccion-oficial/informe.md`](docs/evaluaciones/correccion-oficial/informe.md)
+y en
+[`docs/evaluaciones/correccion-oficial/resultado.json`](docs/evaluaciones/correccion-oficial/resultado.json).
