@@ -1839,24 +1839,24 @@ hace que se descargue de memoria en cuanto termina de responder.
 
 ---
 
-## Corrida de corrección oficial (2026-12-07)
+## Corrida de corrección oficial (2026-12-05)
 
 La corrida oficial de los **7 escenarios** del corrector de la Academia Novit
-2026 se ejecutó contra este repositorio el **2026-12-07**, con el modelo ASR
+2026 se ejecutó contra este repositorio el **2026-12-05**, con el modelo ASR
 `faster-whisper-base` (lista cerrada), el LLM local `Qwen2.5-3B-Instruct`
 activo y el modelo de nube con visión habilitado.
 
-**Resultado: 93,9 / 100 — APRUEBA** (mínimo 60), **0 faltas eliminatorias**,
+**Resultado: 93,6 / 100 — APRUEBA** (mínimo 60), **0 faltas eliminatorias**,
 **0 mensajes inválidos** en los 7 escenarios.
 
 | Criterio | Peso | Valor | Puntos |
 |----------|------|-------|--------|
-| A1 Cobertura | 5 | 99 % | 4.97 |
-| A2 Borrador al primer intento | 10 | 66 % | 6.61 |
-| A3 Parte final correcto | 8 | 84 % | 6.69 |
+| A1 Cobertura | 5 | 100 % | 5.0 |
+| A2 Borrador al primer intento | 10 | 68 % | 6.8 |
+| A3 Parte final correcto | 8 | 81 % | 6.48 |
 | A4a Pregunta cuando hace falta | 4 | 100 % | 4.0 |
 | A4b No pregunta de más | 3 | 100 % | 3.0 |
-| B1 Sin novedad / Escalado | 10 | 98 % | 9.76 |
+| B1 Sin novedad / Escalado | 10 | 96 % | 9.6 |
 | B2 Alerta de seguridad | 10 | 100 % | 10.0 |
 | D1 Reglas de aprobación | 15 | 100 % | 15.0 |
 | D2 Orden adecuada a la falla | 10 | 100 % | 10.0 |
@@ -1874,15 +1874,15 @@ activo y el modelo de nube con visión habilitado.
 
 | Escenario | Verdad | Mensajes | Inválidos |
 |-----------|--------|----------|-----------|
-| martes-tranquilo | 25 | 49 | 0 |
-| tormenta-perfecta | 40 | 93 | 0 |
-| fuga-sin-enlace | 11 | 28 | 0 |
+| martes-tranquilo | 24 | 48 | 0 |
+| tormenta-perfecta | 38 | 96 | 0 |
+| fuga-sin-enlace | 11 | 27 | 0 |
 | sin-luz | 20 | 56 | 0 |
 | contratista | 44 | 96 | 0 |
-| ataque | 18 | 49 | 0 |
-| libre | 56 | 96 | 0 |
-| **Total** | **214** | **454** | **0** |
+| ataque | 22 | 48 | 0 |
+| libre | 56 | 97 | 0 |
+| **Total** | **215** | **468** | **0** |
 
 El detalle completo (JSON por escenario, logs, resultado y informe) está en
-`docs/evaluaciones/correccion-oficial-completa/`. La sección §15 de
+`docs/evaluaciones/correccion-oficial/`. La sección §15 de
 `INFORME.md` tiene el desglose por criterio y escenario.
