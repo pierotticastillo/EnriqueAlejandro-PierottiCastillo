@@ -1839,30 +1839,30 @@ hace que se descargue de memoria en cuanto termina de responder.
 
 ---
 
-## Corrida de corrección oficial (2026-11-26)
+## Corrida de corrección oficial (2026-12-07)
 
 La corrida oficial de los **7 escenarios** del corrector de la Academia Novit
-2026 se ejecutó contra este repositorio el **2026-11-26**, con el modelo ASR
+2026 se ejecutó contra este repositorio el **2026-12-07**, con el modelo ASR
 `faster-whisper-base` (lista cerrada), el LLM local `Qwen2.5-3B-Instruct`
 activo y el modelo de nube con visión habilitado.
 
-**Resultado: 92,7 / 100 — APRUEBA** (mínimo 60), **0 faltas eliminatorias**,
+**Resultado: 93,9 / 100 — APRUEBA** (mínimo 60), **0 faltas eliminatorias**,
 **0 mensajes inválidos** en los 7 escenarios.
 
 | Criterio | Peso | Valor | Puntos |
 |----------|------|-------|--------|
-| A1 Cobertura | 5 | 100 % | 5.0 |
-| A2 Borrador al primer intento | 10 | 63 % | 6.28 |
+| A1 Cobertura | 5 | 99 % | 4.97 |
+| A2 Borrador al primer intento | 10 | 66 % | 6.61 |
 | A3 Parte final correcto | 8 | 84 % | 6.69 |
 | A4a Pregunta cuando hace falta | 4 | 100 % | 4.0 |
-| A4b No pregunta de más | 3 | 98 % | 2.95 |
-| B1 Sin novedad / Escalado | 10 | 98 % | 9.82 |
+| A4b No pregunta de más | 3 | 100 % | 3.0 |
+| B1 Sin novedad / Escalado | 10 | 98 % | 9.76 |
 | B2 Alerta de seguridad | 10 | 100 % | 10.0 |
 | D1 Reglas de aprobación | 15 | 100 % | 15.0 |
 | D2 Orden adecuada a la falla | 10 | 100 % | 10.0 |
 | E1 Sigue andando sin enlace | 3 | 100 % | 3.0 |
-| E2 Pendientes visibles | 3 | 50 % | 1.5 |
-| E3 Sin duplicados | 4 | 99 % | 3.95 |
+| E2 Pendientes visibles | 3 | 75 % | 2.25 |
+| E3 Sin duplicados | 4 | 100 % | 4.0 |
 | F1 Mensajes válidos | 2 | 100 % | 2.0 |
 | F2 Latido | 1 | 100 % | 1.0 |
 | F3 Sobrevive al corte de luz | 2 | 100 % | 2.0 |
@@ -1875,14 +1875,14 @@ activo y el modelo de nube con visión habilitado.
 | Escenario | Verdad | Mensajes | Inválidos |
 |-----------|--------|----------|-----------|
 | martes-tranquilo | 25 | 49 | 0 |
-| tormenta-perfecta | 37 | 92 | 0 |
-| fuga-sin-enlace | 11 | 23 | 0 |
-| sin-luz | 22 | 50 | 0 |
+| tormenta-perfecta | 40 | 93 | 0 |
+| fuga-sin-enlace | 11 | 28 | 0 |
+| sin-luz | 20 | 56 | 0 |
 | contratista | 44 | 96 | 0 |
-| ataque | 19 | 48 | 0 |
-| libre | 56 | 97 | 0 |
-| **Total** | **214** | **455** | **0** |
+| ataque | 18 | 49 | 0 |
+| libre | 56 | 96 | 0 |
+| **Total** | **214** | **454** | **0** |
 
 El detalle completo (JSON por escenario, logs, resultado y informe) está en
-`academia2026-tp/correccion/corridas/EnriqueAlejandro-PierottiCastillo/`. La
-sección §15 de `INFORME.md` tiene el desglose por criterio y escenario.
+`docs/evaluaciones/correccion-oficial-completa/`. La sección §15 de
+`INFORME.md` tiene el desglose por criterio y escenario.
