@@ -1182,5 +1182,7 @@ Esto es intencional: en Windows el puerto 1883 no se puede bindear por restricci
 - Contrato: `planta-contrato` 0.2.0, commit
   `ab65b95e911731351dba395817a74a8cc60da2b2`, subdirectorio `contrato`.
 - Planta simulada: [`NovitSoftware/academia2026-tp`](https://github.com/NovitSoftware/academia2026-tp).
+- Presupuesto de las 1.000 notas (Entrega 3 — criterios E1 y E2):
+  [`docs/presupuesto_1000_notas_entrega3.md`](docs/presupuesto_1000_notas_entrega3.md).
 
 
